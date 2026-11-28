@@ -1566,7 +1566,7 @@ html.film {
     --paper: #100f0d;
     --ink: #ece7df;
     --muted: #9b948a;
-    --line: rgba(236, 231, 223, .16);
+    --line: color-mix(in srgb, var(--ink) 16%, transparent);
     --glass: var(--white-05)
 }
 
@@ -2451,7 +2451,7 @@ html.no-gl .stop {
     /* the sheet rewrites the theme colours: everything in it turns to ink */
     --ink: #1b1a18;
     --muted: #6d665b;
-    --line: rgba(27, 26, 24, .3);
+    --line: color-mix(in srgb, var(--ink) 30%, transparent);
     --accent: #9c2b1c;
     position: relative;
     margin-top: 22px;
@@ -3725,7 +3725,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
 .loyalty {
     --ink: #ece7df;
     --muted: #9b948a;
-    --line: rgba(236, 231, 223, .16);
+    --line: color-mix(in srgb, var(--ink) 16%, transparent);
     color: var(--ink);
     background: var(--very-dark)
 }
@@ -4506,7 +4506,7 @@ html.film .micro figcaption strong {
 .pass-body {
     --ink: #ece7df;
     --muted: #9b948a;
-    --line: rgba(236, 231, 223, .16);
+    --line: color-mix(in srgb, var(--ink) 16%, transparent);
     position: relative;
     display: flex;
     flex-direction: column;

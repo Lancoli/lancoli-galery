@@ -33,7 +33,7 @@
     filter:
         drop-shadow(0 -2px 0 var(--leaf-edge))
         drop-shadow(0 2px 0 var(--leaf-edge))
-        drop-shadow(0 0 16px rgba(23, 23, 23, .2))
+        drop-shadow(0 0 16px color-mix(in srgb, var(--ink) 20%, transparent))
 }
 
 /* top to bottom: grid, paper texture, colour */
