@@ -949,7 +949,8 @@ a.atelier strong::after {
     transition: transform var(--t-slow) var(--ease-out)
 }
 
-/* a cover blurred until it is only a gradient, for the tiles that carry one (--img).
+/* a cover blurred until it is only a gradient, for the tiles that carry one (--img):
+   a 128 px copy (covers/blur/) is enough once blurred.
    It overflows the tile so the blur does not lighten at the edges.
    --tile-blur: lower it to let the image show through */
 .tile::before {
@@ -970,7 +971,7 @@ a.atelier strong::after {
 
 /* 1 and 6: blurred cover; 2 to 5: the original flat colours */
 .tile:nth-child(1) {
-    --img: url("../assets/covers/web/full-circle-revolution.webp");
+    --img: url("../assets/covers/blur/full-circle-revolution.webp");
     --a: var(--accent-orange);
     --b: var(--accent-orange-dark);
     clip-path: polygon(0 0, 72% 0, 100% 12%, 100% 88%, 74% 100%, 0 100%);
@@ -1002,7 +1003,7 @@ a.atelier strong::after {
 }
 
 .tile:nth-child(6) {
-    --img: url("../assets/covers/web/convalescence.webp");
+    --img: url("../assets/covers/blur/convalescence.webp");
     --a: #41474d;
     --b: #b9c6c2;
     border-radius: var(--radius-xl) var(--radius-lg) var(--radius-xl) var(--radius-lg)
