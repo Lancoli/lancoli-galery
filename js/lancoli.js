@@ -305,7 +305,14 @@
         });
 
         resize();
-        frame = requestAnimationFrame(step);
+        // the lines start once the page has painted: the text comes first, the decor after
+        const start = () => setTimeout(() => {
+            if (frame || document.hidden) return;
+            last = performance.now();
+            frame = requestAnimationFrame(step);
+        }, 400);
+        if (document.readyState === 'complete') start();
+        else window.addEventListener('load', start, { once: true });
     })();
 
     // Long pages: sections appear as the page scrolls down
