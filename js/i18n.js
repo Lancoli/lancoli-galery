@@ -38,6 +38,8 @@
     // in French the HTML is already right: the text is only touched for another language
     if (lang !== FALLBACK) {
         document.querySelectorAll('[data-i18n]').forEach((node) => { node.textContent = t(node.dataset.i18n); });
+        // the <title> key sits on <html> so the tag stays a plain <title>
+        if (document.documentElement.dataset.i18nTitle) document.title = t(document.documentElement.dataset.i18nTitle);
         document.querySelectorAll('[data-i18n-html]').forEach((node) => { node.innerHTML = t(node.dataset.i18nHtml); });
         document.querySelectorAll('[data-i18n-attr]').forEach((node) => {
             node.dataset.i18nAttr.split(';').forEach((pair) => {
