@@ -120,19 +120,19 @@
     --aura-4: #cfe3ff;
     --aura-5: #ffd6e5;
     /* Z-index hierarchy */
+    --z-behind: -1;
     --z-base: 0;
-    --z-content: 1;
-    --z-background: 2;
-    --z-dropdown: 5;
-    --z-header: 20;
+    --z-content: 10;
+    --z-background: 20;
+    --z-dropdown: 30;
     --z-overlay: 40;
-    --z-overlay-content: 41;
-    --z-modal: 90;
-    --z-modal-backdrop: 95;
-    --z-curtain-backdrop: 99;
-    --z-curtain: 100;
+    --z-modal: 50;
+    --z-curtain: 60;
     --ease: cubic-bezier(.77, 0, .18, 1);
     --ease-out: cubic-bezier(.16, 1, .3, 1);
+    --t-fast: .2s;
+    --t-medium: .35s;
+    --t-slow: .5s;
 }
 body[data-chapter="2"] {
     --aura-1: #ffe2c2;
@@ -203,7 +203,7 @@ main.page {
 .aura {
     position: fixed;
     inset: 0;
-    z-index: -2;
+    z-index: var(--z-behind);
     overflow: hidden;
     pointer-events: none;
     background: var(--paper)
@@ -216,7 +216,7 @@ main.page {
     border-radius: 50%;
     background: radial-gradient(circle at center, var(--c) 0%, transparent 68%);
     opacity: .85;
-    transition: background 1.2s ease;
+    transition: background var(--t-slow) ease;
     animation: drift var(--t, 26s) ease-in-out infinite alternate;
     will-change: transform
 }
@@ -237,7 +237,7 @@ main.page {
 .flock {
     position: fixed;
     inset: 0;
-    z-index: -1;
+    z-index: var(--z-behind);
     width: 100%;
     height: 100%;
     pointer-events: none
@@ -274,7 +274,7 @@ main.page {
     letter-spacing: -.05em;
     opacity: 0;
     transform: translateY(20px);
-    transition: opacity .4s ease, transform .6s var(--ease-out)
+    transition: opacity var(--t-medium) ease, transform var(--t-slow) var(--ease-out)
 }
 
 .js .curtain {
@@ -287,7 +287,7 @@ html::after {
     content: "";
     position: fixed;
     inset: 0;
-    z-index: var(--z-curtain-backdrop);
+    z-index: var(--z-curtain);
     background: var(--muted);
     transform: scaleY(0);
     transform-origin: top;
@@ -300,24 +300,24 @@ html::after {
 
 .js.is-ready::after {
     transform: scaleY(0);
-    transition: transform .9s var(--ease) .27s
+    transition: transform var(--t-slow) var(--ease) .27s
 }
 
 .js.is-leaving::after {
     transform: scaleY(1);
     transform-origin: bottom;
-    transition: transform .55s var(--ease)
+    transition: transform var(--t-slow) var(--ease)
 }
 
 .js.is-ready .curtain {
     transform: scaleY(0);
-    transition: transform .9s var(--ease) .15s
+    transition: transform var(--t-slow) var(--ease) .15s
 }
 
 .js.is-leaving .curtain {
     transform: scaleY(1);
     transform-origin: bottom;
-    transition: transform .6s var(--ease) .1s
+    transition: transform var(--t-slow) var(--ease) .1s
 }
 
 .js.is-leaving .curtain-label {
@@ -352,19 +352,19 @@ html::after {
 header {
     position: sticky;
     top: 0;
-    z-index: var(--z-header);
+    z-index: var(--z-background);
     padding: 24px 0 16px;
     background: var(--nav-glass, var(--white-16));
     -webkit-backdrop-filter: blur(18px) saturate(1.35) brightness(var(--nav-lift, 1.03));
     backdrop-filter: blur(18px) saturate(1.35) brightness(var(--nav-lift, 1.03));
     border-bottom: 1px solid var(--nav-edge, var(--white-70));
     box-shadow: inset 0 1px 0 var(--nav-edge, var(--white-70)), 0 12px 30px -20px var(--ink-30);
-    transition: padding .5s var(--ease-out), background .5s ease;
+    transition: padding var(--t-slow) var(--ease-out), background var(--t-slow) ease;
     overflow-anchor: none
 }
 
 header .logo {
-    transition: font-size .5s var(--ease-out)
+    transition: font-size var(--t-slow) var(--ease-out)
 }
 
 /* once the page is scrolled, the bar tightens */
@@ -437,7 +437,7 @@ nav a:not(.pill)::after {
     background: currentColor;
     transform: scaleX(0);
     transform-origin: right;
-    transition: transform .5s var(--ease)
+    transition: transform var(--t-slow) var(--ease)
 }
 
 nav a:not(.pill):hover::after,
@@ -453,7 +453,7 @@ nav a[aria-current="page"]::after {
     border-radius: 999px;
     padding: 10px 15px;
     white-space: nowrap;
-    transition: background .3s ease, color .3s ease
+    transition: background var(--t-medium) ease, color var(--t-medium) ease
 }
 
 .pill:hover {
@@ -493,7 +493,7 @@ nav a[aria-current="page"]::after {
     background: var(--ink);
     transform: scaleX(calc(var(--step) / 3));
     transform-origin: left;
-    transition: transform 1.2s var(--ease-out) .6s
+    transition: transform var(--t-slow) var(--ease-out) .6s
 }
 
 .js:not(.is-ready) .chapter-bar::after {
@@ -618,7 +618,7 @@ nav a[aria-current="page"]::after {
     border: 1px solid var(--line);
     border-radius: 14px;
     color: var(--ink);
-    transition: border-color .2s, background-color .2s
+    transition: border-color var(--t-fast), background-color var(--t-fast)
 }
 
 a.atelier:hover,
@@ -699,7 +699,7 @@ a.atelier strong::after {
     width: 210px;
     height: 210px;
     border-radius: 50%;
-    transition: transform .6s var(--ease-out)
+    transition: transform var(--t-slow) var(--ease-out)
 }
 
 .cta:focus-visible {
@@ -762,18 +762,18 @@ a.atelier strong::after {
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     box-shadow: 0 18px 40px -18px var(--ink-35);
-    transition: transform .6s var(--ease-out), color .45s ease .05s, box-shadow .6s ease
+    transition: transform var(--t-slow) var(--ease-out), color var(--t-medium) ease .05s, box-shadow var(--t-slow) ease
 }
 
 .cta-core::before {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: -1;
+    z-index: var(--z-behind);
     border-radius: 50%;
     background: var(--ink);
     transform: scale(0);
-    transition: transform .6s var(--ease)
+    transition: transform var(--t-slow) var(--ease)
 }
 
 .cta-label {
@@ -803,7 +803,7 @@ a.atelier strong::after {
     text-align: center;
     font-size: 13px;
     line-height: 12px;
-    transition: transform .55s var(--ease)
+    transition: transform var(--t-slow) var(--ease)
 }
 
 .cta-arrow::after {
@@ -891,7 +891,7 @@ a.atelier strong::after {
     aspect-ratio: .44/1;
     background: linear-gradient(145deg, var(--a), var(--b));
     clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-    transition: transform .6s var(--ease-out)
+    transition: transform var(--t-slow) var(--ease-out)
 }
 
 /* a cover blurred until it is only a gradient, for the tiles that carry one (--img).
@@ -903,7 +903,7 @@ a.atelier strong::after {
     inset: -30%;
     background: var(--img, none) var(--pos, center) / cover no-repeat;
     filter: blur(var(--tile-blur, 34px)) saturate(1.25);
-    transition: transform .8s var(--ease-out)
+    transition: transform var(--t-slow) var(--ease-out)
 }
 
 .tile:hover::before {
@@ -968,7 +968,7 @@ a.atelier strong::after {
     font: 10px Arial, sans-serif;
     letter-spacing: .12em;
     cursor: pointer;
-    transition: color .3s ease, border-color .3s ease
+    transition: color var(--t-medium) ease, border-color var(--t-medium) ease
 }
 
 .lang button[aria-pressed="true"] {
@@ -1024,7 +1024,7 @@ a.atelier strong::after {
     letter-spacing: .14em;
     text-transform: uppercase;
     cursor: pointer;
-    transition: color .45s ease
+    transition: color var(--t-medium) ease
 }
 
 .view-switch button[aria-pressed="true"] {
@@ -1048,7 +1048,7 @@ a.atelier strong::after {
     border-radius: 999px;
     background: var(--ink);
     transform: translateX(var(--pill-x, 0));
-    transition: transform .6s var(--ease), width .6s var(--ease)
+    transition: transform var(--t-slow) var(--ease), width var(--t-slow) var(--ease)
 }
 
 .view-switch.is-instant::before {
@@ -1056,7 +1056,7 @@ a.atelier strong::after {
 }
 
 .works-stage>* {
-    transition: opacity .45s ease
+    transition: opacity var(--t-medium) ease
 }
 
 .works-stage.is-switching>* {
@@ -1125,7 +1125,7 @@ a.atelier strong::after {
     background: var(--glass);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
-    transition: transform .4s var(--ease-out), box-shadow .4s ease
+    transition: transform var(--t-medium) var(--ease-out), box-shadow var(--t-medium) ease
 }
 
 .work:hover {
@@ -1150,7 +1150,7 @@ a.atelier strong::after {
     z-index: var(--z-content);
     user-select: none;
     -webkit-user-drag: none;
-    transition: transform 1s var(--ease-out)
+    transition: transform var(--t-slow) var(--ease-out)
 }
 
 .work:hover .work-image img {
@@ -1250,13 +1250,13 @@ a.atelier strong::after {
 
 .next-title span {
     background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
-    transition: background-size .8s var(--ease)
+    transition: background-size var(--t-slow) var(--ease)
 }
 
 .next-title i {
     font-style: normal;
     font-size: .5em;
-    transition: transform .6s var(--ease-out)
+    transition: transform var(--t-slow) var(--ease-out)
 }
 
 .next:hover .next-title span {
@@ -1413,7 +1413,7 @@ a.atelier strong::after {
     background: var(--glass);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
-    transition: transform .4s var(--ease-out), box-shadow .4s ease
+    transition: transform var(--t-medium) var(--ease-out), box-shadow var(--t-medium) ease
 }
 
 a.project-card:hover {
@@ -1445,7 +1445,7 @@ a.project-card:focus-visible {
 /* base zoom 1.35: pushes the composite image's black bars out of frame */
 .project-cover img {
     transform: scale(1.35);
-    transition: transform 1.2s var(--ease-out)
+    transition: transform var(--t-slow) var(--ease-out)
 }
 
 .project-card:hover .project-cover img {
@@ -1530,7 +1530,7 @@ a.project-card:focus-visible {
 
 .project-more i {
     font-style: normal;
-    transition: transform .6s var(--ease-out)
+    transition: transform var(--t-slow) var(--ease-out)
 }
 
 .project-card--soon {
@@ -1667,7 +1667,7 @@ main.horla input {
     background: var(--horla-glass-strongest);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
-    transition: border-color .6s ease
+    transition: border-color var(--t-slow) ease
 }
 
 /* Stage 1: the entrance */
@@ -1680,7 +1680,7 @@ main.horla input {
     align-items: flex-start;
     max-width: 46%;
     padding-bottom: 4vh;
-    transition: opacity .7s ease, translate 1s var(--ease-out), visibility 0s .7s
+    transition: opacity var(--t-slow) ease, translate var(--t-slow) var(--ease-out), visibility 0s var(--t-slow)
 }
 
 .horla-intro h1 {
@@ -1721,7 +1721,7 @@ main.horla input {
     color: var(--ink);
     text-align: left;
     cursor: pointer;
-    transition: background .35s ease, color .35s ease
+    transition: background var(--t-medium) ease, color var(--t-medium) ease
 }
 
 .horla-start small {
@@ -1729,7 +1729,7 @@ main.horla input {
     margin-top: 3px;
     font-size: 9px;
     color: var(--muted);
-    transition: color .35s ease
+    transition: color var(--t-medium) ease
 }
 
 .horla-start-icon {
@@ -1791,7 +1791,7 @@ main.horla input {
     background: none;
     color: var(--muted);
     cursor: pointer;
-    transition: color .3s ease, border-color .3s ease
+    transition: color var(--t-medium) ease, border-color var(--t-medium) ease
 }
 
 .horla-who:hover,
@@ -1817,7 +1817,7 @@ main.horla input {
     white-space: nowrap;
     pointer-events: none;
     opacity: 0;
-    transition: opacity .6s ease
+    transition: opacity var(--t-slow) ease
 }
 
 .tape-cue.is-on {
@@ -1857,7 +1857,7 @@ html.horla-live .tape-cue {
     inset: 0;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 1.2s ease 2s, visibility 0s 2s
+    transition: opacity var(--t-slow) ease 2s, visibility 0s 2s
 }
 
 html.horla-live .horla-world {
@@ -1897,7 +1897,7 @@ html.horla-live .horla-world {
     background: var(--horla-glass-stronger);
     color: var(--ink);
     cursor: pointer;
-    transition: background .3s ease, color .3s ease
+    transition: background var(--t-medium) ease, color var(--t-medium) ease
 }
 
 .world-tab:hover,
@@ -1939,7 +1939,7 @@ html.horla-live .horla-world {
     border: 3px solid var(--accent);
     background: var(--paper);
     box-shadow: 0 0 0 4px var(--horla-glass);
-    transition: transform .4s var(--ease-out), background .3s ease
+    transition: transform var(--t-medium) var(--ease-out), background var(--t-medium) ease
 }
 
 .stop-name {
@@ -1952,7 +1952,7 @@ html.horla-live .horla-world {
     white-space: nowrap;
     translate: 0 -50%;
     opacity: .7;
-    transition: opacity .3s ease
+    transition: opacity var(--t-medium) ease
 }
 
 .stop-name i {
@@ -1975,7 +1975,7 @@ html.horla-live .horla-world {
     transform: scale(.62);
     transform-origin: 0 0;
     filter: saturate(.7);
-    transition: transform .5s var(--ease-out), filter .5s ease, box-shadow .4s ease
+    transition: transform var(--t-slow) var(--ease-out), filter var(--t-slow) ease, box-shadow var(--t-medium) ease
 }
 
 /* three renders per place: the top one, two others slipped behind */
@@ -1994,10 +1994,10 @@ html.horla-live .horla-world {
 .stop-stack img+img {
     position: absolute;
     inset: 0;
-    z-index: -1;
+    z-index: var(--z-behind);
     height: 100%;
     outline: 1px solid var(--horla-glass-max);
-    transition: transform .6s var(--ease-out)
+    transition: transform var(--t-slow) var(--ease-out)
 }
 
 .stop-card .slate {
@@ -2064,7 +2064,7 @@ html.horla-live .horla-world {
 
 .timeline-num {
     color: var(--accent);
-    transition: color .6s ease
+    transition: color var(--t-slow) ease
 }
 
 .timeline-title {
@@ -2080,7 +2080,7 @@ html.horla-live .horla-world {
     background: none;
     color: var(--ink);
     cursor: pointer;
-    transition: background .3s ease, color .3s ease
+    transition: background var(--t-medium) ease, color var(--t-medium) ease
 }
 
 .timeline-open:hover,
@@ -2107,7 +2107,7 @@ html.horla-live .horla-world {
     border-radius: 50%;
     background: var(--accent);
     cursor: pointer;
-    transition: transform .4s var(--ease-out), background .6s ease
+    transition: transform var(--t-medium) var(--ease-out), background var(--t-slow) ease
 }
 
 .timeline-play::before {
@@ -2182,7 +2182,7 @@ html.horla-live .horla-world {
     white-space: nowrap;
     cursor: pointer;
     opacity: .5;
-    transition: opacity .3s ease, color .3s ease
+    transition: opacity var(--t-medium) ease, color var(--t-medium) ease
 }
 
 .timeline-chapter i {
@@ -2268,7 +2268,7 @@ html.no-gl .stop {
     border-radius: 50%;
     background: var(--accent);
     cursor: pointer;
-    transition: transform .4s var(--ease-out)
+    transition: transform var(--t-medium) var(--ease-out)
 }
 
 .tape-play:hover {
@@ -2366,7 +2366,7 @@ html.no-gl .stop {
     background: none;
     color: var(--ink);
     cursor: pointer;
-    transition: background .3s ease, color .3s ease
+    transition: background var(--t-medium) ease, color var(--t-medium) ease
 }
 
 .file-close:hover,
@@ -2817,7 +2817,7 @@ html.no-gl .stop {
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    transition: transform 1.2s var(--ease-out)
+    transition: transform var(--t-slow) var(--ease-out)
 }
 
 .shot--scope img {
@@ -2951,7 +2951,7 @@ html.no-gl .stop {
     fill: var(--paper);
     stroke: var(--muted);
     stroke-width: 1.5;
-    transition: fill .5s ease, stroke .5s ease
+    transition: fill var(--t-slow) ease, stroke var(--t-slow) ease
 }
 
 .journey-pins .is-passed {
@@ -3117,7 +3117,7 @@ html.no-gl .stop {
 .js .scroll-reveal {
     opacity: 0;
     translate: 0 28px;
-    transition: opacity 1s ease, translate 1.2s var(--ease-out)
+    transition: opacity var(--t-slow) ease, translate var(--t-slow) var(--ease-out)
 }
 
 .js .scroll-reveal.is-in {
@@ -3170,7 +3170,7 @@ html.no-gl .stop {
     color: inherit;
     font: 16px Arial, sans-serif;
     cursor: pointer;
-    transition: background .3s ease, color .3s ease
+    transition: background var(--t-medium) ease, color var(--t-medium) ease
 }
 
 .lightbox button:hover,
@@ -3277,7 +3277,7 @@ html.no-gl .stop {
     content: "";
     position: absolute;
     inset: 12% -6%;
-    z-index: -1;
+    z-index: var(--z-behind);
     background:
         radial-gradient(closest-side at 18% 50%, var(--highlight-yellow), transparent),
         radial-gradient(closest-side at 50% 50%, var(--bright-cyan), transparent),
@@ -3286,7 +3286,7 @@ html.no-gl .stop {
     filter: blur(70px);
     opacity: calc(.2 + var(--beat, 0) * .22);
     pointer-events: none;
-    transition: opacity .12s linear;
+    transition: opacity var(--t-fast) linear;
     animation: micro-flow 16s ease-in-out infinite alternate
 }
 
@@ -3316,12 +3316,12 @@ html.no-gl .stop {
     box-shadow: 0 0 0 1px var(--ink-08), 0 30px 50px -30px var(--ink-50);
     transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(calc(1 + var(--bass, 0) * .045));
     transform-style: preserve-3d;
-    transition: transform .7s var(--ease-out), box-shadow .5s ease;
+    transition: transform var(--t-slow) var(--ease-out), box-shadow var(--t-slow) ease;
     will-change: transform
 }
 
 .micro.is-tilting .micro-mount {
-    transition-duration: .12s, .5s;
+    transition-duration: var(--t-fast), var(--t-slow);
     box-shadow: 0 0 0 1px var(--ink-08), 0 50px 60px -34px var(--ink-60)
 }
 
@@ -3337,7 +3337,7 @@ html.no-gl .stop {
 
 /* while playing: short transitions, otherwise they would smooth out the bass hits */
 .micro.is-playing .micro-mount {
-    transition-duration: .09s, .09s
+    transition-duration: var(--t-fast), var(--t-fast)
 }
 
 .micro-window {
@@ -3366,7 +3366,7 @@ html.no-gl .stop {
     background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), var(--white-34), transparent 55%);
     opacity: 0;
     pointer-events: none;
-    transition: opacity .5s ease
+    transition: opacity var(--t-slow) ease
 }
 
 .micro.is-tilting .micro-window::after {
@@ -3387,7 +3387,7 @@ html.no-gl .stop {
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     cursor: pointer;
-    transition: transform .5s var(--ease-out), opacity .4s ease, background .3s ease
+    transition: transform var(--t-slow) var(--ease-out), opacity var(--t-medium) ease, background var(--t-medium) ease
 }
 
 .micro-play[hidden] {
@@ -3486,7 +3486,7 @@ html.no-gl .stop {
     opacity: 0;
     visibility: hidden;
     cursor: pointer;
-    transition: opacity .9s ease, visibility 0s .9s
+    transition: opacity var(--t-slow) ease, visibility 0s var(--t-slow)
 }
 
 html.is-ambient .ambient {
@@ -3508,13 +3508,13 @@ html.is-ambient .ambient {
 /* the intros section goes above the veil, in the dark theme */
 .is-ambient-stage {
     position: relative;
-    z-index: var(--z-overlay-content)
+    z-index: var(--z-overlay)
 }
 
 .is-ambient-stage .head,
 .is-ambient-stage .micro,
 .is-ambient-stage .intro-soon {
-    transition: opacity .9s ease, color .9s ease, border-color .9s ease
+    transition: opacity var(--t-slow) ease, color var(--t-slow) ease, border-color var(--t-slow) ease
 }
 
 html.is-ambient .is-ambient-stage .head {
@@ -3612,7 +3612,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     box-shadow: none;
-    transition: transform .5s var(--ease-out)
+    transition: transform var(--t-slow) var(--ease-out)
 }
 
 .worlds a.project-card:hover,
@@ -3638,7 +3638,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
     background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
     background-size: var(--dash) var(--thick), var(--dash) var(--thick), var(--thick) var(--dash), var(--thick) var(--dash);
     background-position: 0 0, 0 100%, 0 0, 100% 0;
-    transition: inset .5s var(--ease-out)
+    transition: inset var(--t-slow) var(--ease-out)
 }
 
 .worlds .project-card:not(.project-card--soon)::before {
@@ -3699,7 +3699,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
     border-radius: 2px;
     background: var(--ink);
     color: var(--paper);
-    transition: background .4s ease, color .4s ease
+    transition: background var(--t-medium) ease, color var(--t-medium) ease
 }
 
 .worlds .project-card:hover .project-more,
@@ -3752,7 +3752,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
         var(--very-dark);
     box-shadow: 0 30px 50px -30px var(--ink-60);
     rotate: -4deg;
-    transition: rotate .8s var(--ease-out), translate .8s var(--ease-out)
+    transition: rotate var(--t-slow) var(--ease-out), translate var(--t-slow) var(--ease-out)
 }
 
 .loyalty strong {
@@ -3927,7 +3927,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     cursor: pointer;
-    transition: transform .5s var(--ease-out), opacity .4s ease, background .3s ease
+    transition: transform var(--t-slow) var(--ease-out), opacity var(--t-medium) ease, background var(--t-medium) ease
 }
 
 .reel-big[hidden],
@@ -3969,7 +3969,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
     gap: 14px;
     padding: 40px 16px 14px;
     background: linear-gradient(transparent, var(--black-72));
-    transition: opacity .4s ease
+    transition: opacity var(--t-medium) ease
 }
 
 .reel.is-playing .reel-ui {
@@ -3997,7 +3997,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
 
 .reel-ui .slate {
     opacity: .8;
-    transition: opacity .2s ease
+    transition: opacity var(--t-fast) ease
 }
 
 .reel-ui button.slate:hover {
@@ -4115,7 +4115,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
     font: inherit;
     text-align: left;
     cursor: pointer;
-    transition: color .3s ease, padding .4s var(--ease-out)
+    transition: color var(--t-medium) ease, padding var(--t-medium) var(--ease-out)
 }
 
 .reel-list button:hover,
@@ -4149,7 +4149,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
     background: none;
     color: var(--muted);
     cursor: pointer;
-    transition: color .3s ease
+    transition: color var(--t-medium) ease
 }
 
 .reel-nav button:hover {
@@ -4234,7 +4234,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
 }
 
 .foot-links a {
-    transition: color .3s ease
+    transition: color var(--t-medium) ease
 }
 
 .foot-links a:hover {
@@ -4279,7 +4279,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
     margin-top: auto;
     padding-top: 18px;
     color: var(--muted);
-    transition: color .3s ease
+    transition: color var(--t-medium) ease
 }
 
 .stance-list a:hover {
@@ -4462,7 +4462,7 @@ html.film--lyon .leg-label small {
     grid-column: auto;
     border-radius: 3px;
     box-shadow: 0 0 0 3px var(--tint), 0 18px 30px -18px var(--pure-black);
-    transition: rotate .6s var(--ease-out)
+    transition: rotate var(--t-slow) var(--ease-out)
 }
 
 .wall .shot:nth-child(2) { rotate: -1.6deg }
@@ -4595,7 +4595,7 @@ html.film .micro figcaption strong {
     border-radius: 2px;
     background: var(--ink);
     color: var(--ink);
-    transition: background .4s ease
+    transition: background var(--t-medium) ease
 }
 
 .pass-cta:hover,
@@ -4605,7 +4605,7 @@ html.film .micro figcaption strong {
 
 .pass-cta i {
     font-style: normal;
-    transition: transform .6s var(--ease-out)
+    transition: transform var(--t-slow) var(--ease-out)
 }
 
 .pass-cta:hover i {
@@ -4641,7 +4641,7 @@ html.film .micro figcaption strong {
         0 0 46px -6px var(--glow-pink),
         0 0 90px -20px var(--glow-cyan),
         0 46px 50px -30px var(--ink-60);
-    transition: rotate .8s var(--ease-out), translate .8s var(--ease-out), transform .25s ease-out
+    transition: rotate var(--t-slow) var(--ease-out), translate var(--t-slow) var(--ease-out), transform var(--t-fast) ease-out
 }
 
 .pass .loyalty>.slate,
@@ -4738,7 +4738,7 @@ html.film .micro figcaption strong {
     letter-spacing: inherit;
     text-transform: inherit;
     cursor: pointer;
-    transition: background .3s ease, color .3s ease, opacity .3s ease
+    transition: background var(--t-medium) ease, color var(--t-medium) ease, opacity var(--t-medium) ease
 }
 
 .book-bar .book-prev,
@@ -4848,17 +4848,17 @@ html.is-booked {
 .book.is-diving .book-hint,
 .book.is-diving .book-close {
     opacity: 0;
-    transition: opacity .3s ease
+    transition: opacity var(--t-medium) ease
 }
 
 .book-veil {
     position: fixed;
     inset: 0;
-    z-index: var(--z-modal-backdrop);
+    z-index: var(--z-modal);
     background: var(--paper);
     opacity: 0;
     pointer-events: none;
-    transition: opacity .55s ease
+    transition: opacity var(--t-slow) ease
 }
 
 .book-veil.is-on {
