@@ -28,7 +28,7 @@ window.LANCOLI_I18N.en = {
     'home.room.5': 'Colours',
     'home.room.6': 'Signs',
     'home.lede': 'Creative practice rooted in curiosity.',
-    'home.intro': 'A free practice, fed by drawing, observation and the crossing of disciplines, turned towards action: mental health, alternatives, agronomy, reforestation. Six rooms, six ways of looking: every door leads to the approach.',
+    'home.intro': 'A free practice, fed by drawing, observation and the crossing of disciplines, turned towards action: mental health, alternatives, agronomy, reforestation. Six rooms, six ways of looking; then the workshops to play, and the approach to understand.',
     'home.tools.title': 'The workshops · your turn',
     'home.tools.wall': 'Free wall',
     'home.tools.wall.text': 'Spray, marker, lettering: paint a wall, export it.',
