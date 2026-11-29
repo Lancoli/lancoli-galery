@@ -242,7 +242,7 @@ function finish({ albedo, height, strength, edge }) {
     return { albedo, normal, preview, edge };
 }
 
-export const WALLS = { brique: brick, beton: concrete, crepi: plaster };
+const WALLS = { brique: brick, beton: concrete, crepi: plaster };
 
 const cache = new Map();
 export function makeWall(kind, width, height) {

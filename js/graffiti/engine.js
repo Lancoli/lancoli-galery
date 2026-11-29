@@ -25,8 +25,6 @@ function rgba(hex, a) {
 
 const LETTERS_FONT = { family: '"Rubik Spray Paint", sans-serif', weight: 400, style: 'normal', stretch: 'normal', spacing: -.02 };
 
-export const TOOLS = ['spray', 'marker', 'brush', 'splash', 'letters', 'eraser'];
-
 // Amount of paint. A quick spray pass (20 px radius, 4000 px/s) already covers clearly:
 // the opacity laid per second is SPRAY_K / r², like a can whose flow does not depend on the gesture.
 const SPRAY_K = 26000;

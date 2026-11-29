@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-export const WALL = { w: 8, h: 4 }; // metres, same proportion as the paint
+const WALL = { w: 8, h: 4 }; // metres, same proportion as the paint
 
 function gradientTexture(stops) {
     const c = document.createElement('canvas');
