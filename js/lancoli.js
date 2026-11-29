@@ -3,6 +3,20 @@
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const curtainLabel = document.querySelector('.curtain-label');
 
+    // The decor (drifting aura, wave field) wakes at the visitor's first gesture (pointer, touch, scroll, key):
+    // the text comes first, and the decor costs nothing to a visitor who only reads (light mobile load)
+    const GESTURES = ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'wheel', 'keydown'];
+    const wakers = [];
+    const wake = () => {
+        GESTURES.forEach((name) => window.removeEventListener(name, wake));
+        root.classList.add('is-awake');
+        root.classList.remove('is-asleep');
+        wakers.splice(0).forEach((fn) => fn());
+    };
+    root.classList.add('is-asleep');
+    GESTURES.forEach((name) => window.addEventListener(name, wake, { passive: true }));
+    const onWake = (fn) => (root.classList.contains('is-awake') ? fn() : wakers.push(fn));
+
     // Entering the chapter: the curtain rises
     const ready = () => root.classList.add('is-ready');
     requestAnimationFrame(() => requestAnimationFrame(ready));
@@ -200,6 +214,7 @@
         let height = 0;
         let lines = [];
         let frame = 0;
+        let started = false;
         let last = performance.now();
 
         const resize = () => {
@@ -286,7 +301,7 @@
             frame = requestAnimationFrame(step);
         };
 
-        window.addEventListener('resize', resize);
+        window.addEventListener('resize', () => { if (started) resize(); });
         window.addEventListener('pointermove', (event) => {
             // the cursor arrives: the smoothed position starts from it, not from the screen corner
             if (mouse.pull < .01) { mouse.sx = event.clientX; mouse.sy = event.clientY; }
@@ -298,21 +313,22 @@
         window.addEventListener('blur', () => { mouse.active = false; });
         document.addEventListener('visibilitychange', () => {
             cancelAnimationFrame(frame);
+            if (!started) return;   // not started yet: the first gesture starts it
             if (!document.hidden) {
                 last = performance.now();
                 frame = requestAnimationFrame(step);
             }
         });
 
-        resize();
-        // the lines start once the page has painted: the text comes first, the decor after
-        const start = () => setTimeout(() => {
-            if (frame || document.hidden) return;
+        // the lines start at the visitor's first gesture (onWake); the canvas is sized only then
+        const start = () => {
+            started = true;
+            resize();
+            if (document.hidden) return;
             last = performance.now();
             frame = requestAnimationFrame(step);
-        }, 400);
-        if (document.readyState === 'complete') start();
-        else window.addEventListener('load', start, { once: true });
+        };
+        onWake(start);
     })();
 
     // Long pages: sections appear as the page scrolls down

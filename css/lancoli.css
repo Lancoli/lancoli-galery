@@ -294,6 +294,9 @@ main.page {
     100% { transform: translate3d(-4vmax, 7vmax, 0) scale(.94) }
 }
 
+/* the drift waits for the visitor's first gesture (is-asleep until then, set by lancoli.js): nothing animates during the load */
+.is-asleep .aura span { animation-play-state: paused }
+
 /* Swarm of lines (canvas injected by lancoli.js) */
 .flock {
     position: fixed;
