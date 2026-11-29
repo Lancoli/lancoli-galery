@@ -36,8 +36,8 @@
       "id": "auto-github",
       "texte": "N0 · sur GitHub, à jour (origin, 0 commit non poussé)",
       "pour": "github",
-      "preuve": "1 commit(s) non poussé(s)",
-      "fait": true,
+      "preuve": "3 commit(s) non poussé(s)",
+      "fait": false,
       "auto": true,
       "fait_le": "2026-11-28T17:17:12.917Z"
     },
@@ -54,38 +54,39 @@
       "id": "auto-git",
       "texte": "N0 · dépôt git propre (rien en attente de commit)",
       "pour": "git",
-      "preuve": "1 fichier(s) non commité(s)",
+      "preuve": "15 fichier(s) non commité(s)",
       "fait": false,
       "auto": true,
       "fait_le": "2026-11-26T22:58:37.265Z"
     }
   ],
   "etat": {
-    "date": "2026-11-28T17:17:12.917Z",
+    "date": "2026-11-28T19:51:11.214Z",
     "niveau": null,
     "prochain": "N0",
     "bloque": [
-      "git"
+      "git",
+      "github"
     ],
     "humain": {},
     "criteres": {
       "git": {
         "ok": false,
-        "preuve": "1 fichier(s) non commité(s)",
+        "preuve": "15 fichier(s) non commité(s)",
         "niveau": "N0",
         "texte": "dépôt git propre (rien en attente de commit)",
         "type": "auto"
       },
       "github": {
-        "ok": true,
-        "preuve": "Lancoli/lancoli-galery.git",
+        "ok": false,
+        "preuve": "3 commit(s) non poussé(s)",
         "niveau": "N0",
         "texte": "sur GitHub, à jour (origin, 0 commit non poussé)",
         "type": "auto"
       },
       "readme": {
         "ok": true,
-        "preuve": "1901 caractères",
+        "preuve": "1894 caractères",
         "niveau": "N0",
         "texte": "README : ce que c'est, comment le lancer (≥ 300 caractères)",
         "type": "auto"
