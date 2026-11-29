@@ -22,7 +22,18 @@ Static site, no build step.
 
 The HTML carries the French (readable without script, indexable); `js/i18n/fr.js` and `js/i18n/en.js` carry every
 visitor sentence under the same key, applied by `js/i18n.js` (`?lang=en`, or the visitor's saved choice).
+`i18n/fr.json` and `i18n/en.json` are generated from those dictionaries (`node tools/i18n-export.js`): never edit them by hand.
 Check: `node tools/i18n-check.js` (same keys on both sides, every key used exists, the HTML French matches the dictionary).
+
+## Layout
+
+- Pages at the root (`index.html`, `demarche.html`, `projets.html`, `feuillets.html`, `graffiti.html`, `horla.html`, `leaving-home.html`, `lyon.html`, `contact.html`, `404.html`).
+- `css/` styles · `js/` scripts (`js/graffiti/` the graffiti wall engine, `js/i18n/` dictionaries) · `assets/` media.
+- `docs/` product, design system, audits, operations · `tests/` · `tools/` · `retours/` feedback widget (shared copy, do not edit here).
+
+## Tests
+
+`npm test` runs `tests/smoke.mjs`, `tests/links.mjs` and `tools/i18n-check.js`. `node tests/e2e.mjs` runs the critical path in a browser (needs the portfolio folder around it).
 
 ## Quality
 
