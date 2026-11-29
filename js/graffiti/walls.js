@@ -11,6 +11,8 @@ function makeCanvas(w, h) {
     const c = document.createElement('canvas');
     c.width = w;
     c.height = h;
+    // Textures are read back pixel by pixel (grain, normals): the context must know it from creation.
+    c.getContext('2d', { willReadFrequently: true });
     return c;
 }
 
