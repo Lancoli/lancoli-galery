@@ -1,6 +1,7 @@
 :root {
     /* Display face: system sans (THEME T2, no serif) */
     --font-display: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-text: Arial, Helvetica, sans-serif;
     /* Font sizes */
     --fs-xs: 10px;
     --fs-s: 12px;
@@ -242,7 +243,8 @@ body {
     flex-direction: column;
     background: transparent;
     color: var(--ink);
-    font: var(--fs-s) Arial, sans-serif;
+    font-size: var(--fs-s);
+    font-family: var(--font-text);
     overflow-x: hidden
 }
 
@@ -660,7 +662,10 @@ nav a[aria-current="page"]::after {
     flex: none;
     width: 160px;
     margin: 4px 0 0;
-    font: 400 var(--fs-xs)/1.5 Arial, sans-serif;
+    font-weight: 400;
+    font-size: var(--fs-xs);
+    line-height: 1.5;
+    font-family: var(--font-text);
     letter-spacing: var(--ls-wide);
     text-transform: uppercase;
     color: var(--muted)
@@ -714,7 +719,10 @@ a.atelier strong::after {
 }
 
 .atelier-tech {
-    font: 400 var(--fs-xs)/1.4 Arial, sans-serif;
+    font-weight: 400;
+    font-size: var(--fs-xs);
+    line-height: 1.4;
+    font-family: var(--font-text);
     letter-spacing: var(--ls-wide);
     text-transform: uppercase;
     color: var(--muted)
@@ -787,7 +795,7 @@ a.atelier strong::after {
 }
 
 .cta-ring text {
-    font: 400 10.5px Arial, sans-serif;
+    font: 400 10.5px var(--font-text);
     text-transform: uppercase;
     letter-spacing: .46em;
     fill: var(--ink)
@@ -844,7 +852,11 @@ a.atelier strong::after {
 }
 
 .cta-label {
-    font: italic 600 var(--fs-xl)/1 var(--font-display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: var(--fs-xl);
+    line-height: 1;
+    font-family: var(--font-display);
     letter-spacing: var(--ls-tight)
 }
 
@@ -1034,7 +1046,8 @@ a.atelier strong::after {
     border-color: transparent;
     background: none;
     color: var(--muted);
-    font: var(--fs-xs) Arial, sans-serif;
+    font-size: var(--fs-xs);
+    font-family: var(--font-text);
     letter-spacing: var(--ls-wide);
     cursor: pointer;
     transition: color var(--t-medium) ease, border-color var(--t-medium) ease
@@ -1089,7 +1102,8 @@ a.atelier strong::after {
     background: none;
     color: var(--ink);
     padding: 8px 14px;
-    font: var(--fs-xs) Arial, sans-serif;
+    font-size: var(--fs-xs);
+    font-family: var(--font-text);
     letter-spacing: var(--ls-wide);
     text-transform: uppercase;
     cursor: pointer;
@@ -1447,7 +1461,9 @@ a.atelier strong::after {
 
 /* clapperboard label: shot codes, sheets, statuses */
 .slate {
-    font: var(--fs-xs)/1.4 ui-monospace, Consolas, "Courier New", monospace;
+    font-size: var(--fs-xs);
+    line-height: 1.4;
+    font-family: var(--font-text);
     letter-spacing: var(--ls-wide);
     text-transform: uppercase
 }
@@ -2324,7 +2340,10 @@ html.no-gl .stop {
 }
 
 .tape-label strong {
-    font: 600 var(--fs-m)/1.2 var(--font-display);
+    font-weight: 600;
+    font-size: var(--fs-m);
+    line-height: 1.2;
+    font-family: var(--font-display);
     letter-spacing: var(--ls-tight)
 }
 
@@ -2502,7 +2521,8 @@ html.no-gl .stop {
     inset: 0;
     display: grid;
     place-items: center;
-    font: var(--fs-xs) ui-monospace, Consolas, "Courier New", monospace;
+    font-size: var(--fs-xs);
+    font-family: var(--font-text);
     letter-spacing: var(--ls-wide);
     text-transform: uppercase;
     color: var(--muted)
@@ -2572,7 +2592,7 @@ html.no-gl .stop {
     padding: 5px 12px 4px;
     border: 3px double var(--error-color);
     color: var(--error-color);
-    font: 700 17px "Courier New", Courier, monospace;
+    font: 700 17px var(--font-text);
     letter-spacing: .22em;
     text-transform: uppercase;
     rotate: -9deg;
@@ -2595,7 +2615,7 @@ html.no-gl .stop {
     margin: 26px 0 0;
     padding-bottom: 5px;
     border-bottom: 1px solid var(--ink);
-    font: 700 11px ui-monospace, Consolas, "Courier New", monospace;
+    font: 700 11px var(--font-text);
     letter-spacing: var(--ls-wide);
     text-transform: uppercase
 }
@@ -2619,7 +2639,9 @@ html.no-gl .stop {
 
 .paper .sheet-list dd,
 .file .paper p {
-    font: var(--fs-base)/1.5 "Courier New", Courier, monospace
+    font-size: var(--fs-base);
+    line-height: 1.5;
+    font-family: var(--font-text)
 }
 
 .paper .redacted {
@@ -2646,7 +2668,7 @@ html.no-gl .stop {
 
     .paper-stamp {
         right: 12px;
-        font-size: var(--fs-base)
+    font-size: var(--fs-base)
     }
 }
 
@@ -2700,7 +2722,7 @@ html.no-gl .stop {
     }
 
     .horla-intro h1 {
-        font-size: clamp(64px, 21vw, 110px);
+    font-size: clamp(64px, 21vw, 110px);
         margin: 12px 0 16px
     }
 
@@ -2804,7 +2826,10 @@ html.no-gl .stop {
 
 .sheet dd {
     margin: 8px 0 0;
-    font: 600 var(--fs-xl)/1.1 var(--font-display);
+    font-weight: 600;
+    font-size: var(--fs-xl);
+    line-height: 1.1;
+    font-family: var(--font-display);
     letter-spacing: var(--ls-tight)
 }
 
@@ -3080,7 +3105,11 @@ html.no-gl .stop {
     position: relative;
     max-width: 250px;
     margin: 0;
-    font: italic 600 var(--fs-xl)/1.1 var(--font-display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: var(--fs-xl);
+    line-height: 1.1;
+    font-family: var(--font-display);
     letter-spacing: var(--ls-tight)
 }
 
@@ -3094,7 +3123,9 @@ html.no-gl .stop {
 .leg-label small {
     display: block;
     margin-top: 10px;
-    font: var(--fs-base)/1.5 Arial, Helvetica, sans-serif;
+    font-size: var(--fs-base);
+    line-height: 1.5;
+    font-family: var(--font-text);
     letter-spacing: var(--ls-normal);
     color: var(--muted)
 }
@@ -3237,7 +3268,8 @@ html.no-gl .stop {
     border-radius: var(--radius-circle);
     background: none;
     color: inherit;
-    font: var(--fs-m) Arial, sans-serif;
+    font-size: var(--fs-m);
+    font-family: var(--font-text);
     cursor: pointer;
     transition: background var(--t-medium) ease, color var(--t-medium) ease
 }
@@ -3639,7 +3671,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
 /* the room titles use the logo's typeface: very bold Arial, tight letters */
 .worlds-intro h2,
 .worlds .project-body h3 {
-    font-family: Arial, sans-serif;
+    font-family: var(--font-text);
     font-weight: 900;
     letter-spacing: var(--ls-tight)
 }
@@ -4440,14 +4472,14 @@ html.film--lyon .aura span {
 
 /* stencil titles: bold, slanted, in capitals */
 html.film--lyon .chapter-hero h1 {
-    font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    font-family: var(--font-text);
     font-weight: 900;
     font-style: italic;
     text-transform: uppercase
 }
 
 html.film--lyon .leg-label {
-    font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    font-family: var(--font-text);
     font-weight: 900;
     font-style: italic;
     text-transform: uppercase;
@@ -4463,7 +4495,7 @@ html.film--lyon .chapter-hero h1 em {
 /* one edit, one colour (--tint, set on each <section class="act">): the title leans like a tag,
    underlined with a spray stroke */
 html.film--lyon .act-head h2 {
-    font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    font-family: var(--font-text);
     font-weight: 900;
     font-style: italic;
     text-transform: uppercase;
@@ -4625,7 +4657,7 @@ html.film .micro figcaption strong {
 
 /* same typeface as the logo and the tale titles */
 .pass-body h2 {
-    font: 900 clamp(40px, 6vw, 84px) / .88 Arial, sans-serif;
+    font: 900 clamp(40px, 6vw, 84px) / .88 var(--font-text);
     letter-spacing: var(--ls-tight);
     margin: 16px 0 20px
 }

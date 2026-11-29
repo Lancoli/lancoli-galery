@@ -2,6 +2,9 @@
    in the site's language (Arial, spaced capitals, ink rules). */
 
 :root {
+    /* Font families (same two tokens as lancoli.css) */
+    --font-display: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-text: Arial, Helvetica, sans-serif;
     /* Base colors */
     --paper: #fbfaf7;
     --ink: #171717;
@@ -61,7 +64,8 @@ html, body { height: 100%; margin: 0; }
 body {
     background: var(--night);
     color: var(--ink);
-    font: var(--fs-s) Arial, sans-serif;
+    font-size: var(--fs-s);
+    font-family: var(--font-text);
     overflow: hidden;
     overscroll-behavior: none;
 }
@@ -292,7 +296,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 }
 .lettrage input, .lettrage select {
     width: 130px; padding: 5px 8px; border: 1px solid var(--line); border-radius: var(--radius-sm);
-    background: var(--paper); color: var(--ink); font: var(--fs-base) Arial, sans-serif;
+    background: var(--paper); color: var(--ink); font-size: var(--fs-base); font-family: var(--font-text);
 }
 .free { margin: 0; max-width: 210px; font-size: var(--fs-xs); line-height: 1.4; color: var(--muted); }
 
