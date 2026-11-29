@@ -2,7 +2,8 @@
 //   1. fr.js and en.js carry exactly the same keys;
 //   2. every key used in a page exists in the dictionaries;
 //   3. the French text written in the HTML is the dictionary's;
-//   4. no key lingers unused.
+//   4. no key lingers unused;
+//   5. i18n/fr.json and en.json match the dictionaries (node tools/i18n-export.js).
 // Exits with code 1 on any error (handy in continuous integration).
 const fs = require('fs');
 const path = require('path');
@@ -60,6 +61,13 @@ for (const name of fs.readdirSync(jsDir).filter((file) => file.endsWith('.js')))
         used.add(match[1]);
         if (!(match[1] in fr)) errors.push(`js/${name}: unknown key "${match[1]}"`);
     }
+}
+
+// 5. i18n/*.json, exported from the dictionaries, are up to date
+const { json } = require('./i18n-export.js');
+for (const lang of ['fr', 'en']) {
+    let current = null; try { current = fs.readFileSync(path.join(root, 'i18n', `${lang}.json`), 'utf8'); } catch { /* absent */ }
+    if (current !== json(lang)) errors.push(`i18n/${lang}.json out of date: run node tools/i18n-export.js`);
 }
 
 // 4. orphan keys
