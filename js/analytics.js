@@ -1,5 +1,7 @@
 // Audience measurement: no cookie, no banner, and nothing is sent while ANALYTICS.id is empty.
-// To turn it on: create the site at Umami or Plausible, then fill in provider and id below.
+// Umami is self-hosted (same Umami as LancoliStudio, served at /u on the same origin): no third party.
+// To turn it on: create the site in that Umami, then set provider 'umami' and its id below.
+// Do Not Track and Global Privacy Control are honoured: nothing is loaded or sent.
 (() => {
     const ANALYTICS = {
         provider: '',   // 'umami' or 'plausible'
@@ -8,7 +10,7 @@
     };
 
     const SOURCES = {
-        umami: 'https://cloud.umami.is/script.js',
+        umami: '/u/script.js',
         plausible: 'https://plausible.io/js/script.js'
     };
 
