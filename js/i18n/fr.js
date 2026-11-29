@@ -116,5 +116,12 @@ window.LANCOLI_I18N.fr = {
     'ui.play': 'Lire',
     'ui.mute': 'Muet',
     'ui.sound': 'Son',
+    // --- 404 page ---
+    'notfound.title': 'Page introuvable | Lancoli',
+    'notfound.description': 'Cette page n’existe pas ou plus. Retour à la galerie de Lancoli, artiste visuel et musicien engagé.',
+    'notfound.kicker': 'Erreur 404 · Page introuvable',
+    'notfound.heading.html': 'Rien <em>ici</em>',
+    'notfound.text': 'Cette page n’existe pas, ou elle a changé de place. La galerie, elle, est toujours ouverte.',
+    'notfound.back': 'Retour à la galerie ↗',
     'ui.goTo': 'Aller à'
 };

@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-i18n-title="notfound.title">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Page introuvable | Lancoli</title>
-    <meta name="description" content="Cette page n’existe pas ou plus. Retour à la galerie de Lancoli, artiste visuel et musicien engagé.">
+    <meta name="description" data-i18n-attr="content:notfound.description" content="Cette page n’existe pas ou plus. Retour à la galerie de Lancoli, artiste visuel et musicien engagé.">
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#fbfaf7">
     <link rel="icon" type="image/png" href="/Lancoli/favicon.png">
@@ -21,10 +21,10 @@
         <div class="page nav">
             <a class="logo" href="/Lancoli/">Lancoli<sup>®</sup></a>
             <nav>
-                <a href="/Lancoli/">Galerie</a>
-                <a href="/Lancoli/demarche.html">Démarche</a>
-                <a href="/Lancoli/projets.html">Projets</a>
-                <a class="pill" href="/Lancoli/contact.html">Contact ↗</a>
+                <a href="/Lancoli/" data-i18n="nav.gallery">Galerie</a>
+                <a href="/Lancoli/demarche.html" data-i18n="footer.approach">Démarche</a>
+                <a href="/Lancoli/projets.html" data-i18n="nav.projects">Projets</a>
+                <a class="pill" href="/Lancoli/contact.html" data-i18n="nav.contact">Contact ↗</a>
             </nav>
         </div>
     </header>
@@ -32,13 +32,18 @@
     <main class="page">
         <section class="chapter-hero">
             <div>
-                <div class="kicker">Erreur 404 · Page introuvable</div>
-                <h1>Rien <em>ici</em></h1>
+                <div class="kicker" data-i18n="notfound.kicker">Erreur 404 · Page introuvable</div>
+                <h1 data-i18n-html="notfound.heading.html">Rien <em>ici</em></h1>
             </div>
-            <p>Cette page n’existe pas, ou elle a changé de place. La galerie, elle, est toujours ouverte.</p>
+            <p data-i18n="notfound.text">Cette page n’existe pas, ou elle a changé de place. La galerie, elle, est toujours ouverte.</p>
         </section>
-        <p><a class="pill" href="/Lancoli/">Retour à la galerie ↗</a></p>
+        <p><a class="pill" href="/Lancoli/" data-i18n="notfound.back">Retour à la galerie ↗</a></p>
     </main>
+
+    <!-- absolute paths: served at whatever address was not found -->
+    <script src="/Lancoli/js/i18n/fr.js" defer></script>
+    <script src="/Lancoli/js/i18n/en.js" defer></script>
+    <script src="/Lancoli/js/i18n.js" defer></script>
 </body>
 
 </html>

@@ -115,5 +115,12 @@ window.LANCOLI_I18N.en = {
     'ui.play': 'Play',
     'ui.mute': 'Mute',
     'ui.sound': 'Sound',
+    // --- 404 page ---
+    'notfound.title': 'Page not found | Lancoli',
+    'notfound.description': 'This page does not exist (any more). Back to the gallery of Lancoli, committed visual artist and musician.',
+    'notfound.kicker': 'Error 404 · Page not found',
+    'notfound.heading.html': 'Nothing <em>here</em>',
+    'notfound.text': 'This page does not exist, or it has moved. The gallery, though, is still open.',
+    'notfound.back': 'Back to the gallery ↗',
     'ui.goTo': 'Go to'
 };
