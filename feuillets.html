@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-i18n-title="lab.title">
 
 <head>
     <meta charset="utf-8">
@@ -7,7 +7,7 @@
     <title>Lancoli — Atelier · Feuillets</title>
     <!-- workshop page: the transition is tuned here, it is not part of the visit -->
     <meta name="robots" content="noindex">
-    <meta name="description" content="Atelier de Lancoli : réglage de la transition en feuillets qui relie les pages du site.">
+    <meta name="description" data-i18n-attr="content:lab.description" content="Atelier de Lancoli : réglage de la transition en feuillets qui relie les pages du site.">
     <meta property="og:image" content="https://lancoli.fr/assets/share/lancoli.webp">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="stylesheet" href="css/lancoli.css">
@@ -115,72 +115,72 @@
     <div class="aura" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 
     <main class="page lab">
-        <div class="kicker" id="kicker">Chapitre I · Atelier</div>
-        <h1 id="title">La <em>galerie</em></h1>
+        <div class="kicker" id="kicker" data-i18n="lab.kicker.1">Chapitre I · Atelier</div>
+        <h1 id="title" data-i18n-html="lab.heading.1.html">La <em>galerie</em></h1>
     </main>
 
     <details class="desk" open>
-        <summary class="slate">Feuillets · Réglages</summary>
+        <summary class="slate" data-i18n="lab.desk.title">Feuillets · Réglages</summary>
         <div id="rows"></div>
-        <label class="desk-check"><input type="checkbox" id="boil" checked> Redécouper la déchirure à chaque pose</label>
-        <label class="desk-check"><input type="checkbox" id="loop"> Jouer en boucle</label>
+        <label class="desk-check"><input type="checkbox" id="boil" checked> <span data-i18n="lab.boil">Redécouper la déchirure à chaque pose</span></label>
+        <label class="desk-check"><input type="checkbox" id="loop"> <span data-i18n="lab.loop">Jouer en boucle</span></label>
         <label class="desk-row">
-            <span class="slate">Sens</span>
+            <span class="slate" data-i18n="lab.direction">Sens</span>
             <select id="direction">
-                <option value="up">Les feuilles montent</option>
-                <option value="down">Les feuilles descendent</option>
+                <option value="up" data-i18n="lab.direction.up">Les feuilles montent</option>
+                <option value="down" data-i18n="lab.direction.down">Les feuilles descendent</option>
             </select>
         </label>
         <label class="desk-row">
-            <span class="slate">Ambiance</span>
+            <span class="slate" data-i18n="lab.mood">Ambiance</span>
             <select id="mood">
-                <option value="">Claire · teintes du chapitre</option>
-                <option value="film">Sombre · pages film</option>
+                <option value="" data-i18n="lab.mood.light">Claire · teintes du chapitre</option>
+                <option value="film" data-i18n="lab.mood.film">Sombre · pages film</option>
             </select>
         </label>
         <label class="desk-row">
-            <span class="slate">Texture</span>
+            <span class="slate" data-i18n="lab.texture">Texture</span>
             <input type="file" id="texture" accept="image/*">
         </label>
         <label class="desk-row">
-            <span class="slate">Fusion</span>
+            <span class="slate" data-i18n="lab.blend">Fusion</span>
             <select id="blend">
-                <option value="multiply">Produit (multiply)</option>
-                <option value="overlay">Incrustation (overlay)</option>
-                <option value="soft-light">Lumière douce (soft-light)</option>
-                <option value="luminosity">Luminosité</option>
-                <option value="normal">Aucune : texture seule, dessous</option>
+                <option value="multiply" data-i18n="lab.blend.multiply">Produit (multiply)</option>
+                <option value="overlay" data-i18n="lab.blend.overlay">Incrustation (overlay)</option>
+                <option value="soft-light" data-i18n="lab.blend.softlight">Lumière douce (soft-light)</option>
+                <option value="luminosity" data-i18n="lab.blend.luminosity">Luminosité</option>
+                <option value="normal" data-i18n="lab.blend.normal">Aucune : texture seule, dessous</option>
             </select>
         </label>
         <div class="desk-actions">
-            <button type="button" class="pill" id="play">Jouer ↗</button>
-            <button type="button" class="pill" id="copy">Copier les réglages</button>
+            <button type="button" class="pill" id="play" data-i18n="lab.play">Jouer ↗</button>
+            <button type="button" class="pill" id="copy" data-i18n="lab.copy">Copier les réglages</button>
         </div>
     </details>
 
+    <script src="js/i18n/fr.js" defer></script>
+    <script src="js/i18n/en.js" defer></script>
+    <script src="js/i18n.js" defer></script>
     <script src="js/leaflets.js" defer></script>
     <script>
         // Workshop: each slider drives a Leaflets setting or a variable of leaflets.css.
         addEventListener('DOMContentLoaded', () => {
         const leaflets = Leaflets();
-        const chapters = [
-            ['Chapitre I · Atelier', 'La <em>galerie</em>', 'La galerie'],
-            ['Chapitre II · Atelier', 'Selected <em>works</em>', 'Projets'],
-            ['Chapitre III · Atelier', 'Something <em>unusual.</em>', 'Contact']
-        ];
+        const t = window.lancoliT || ((key) => key);
+        const chapters = [1, 2, 3].map((n) => [t('lab.kicker.' + n), t('lab.heading.' + n + '.html'), t('lab.label.' + n)]);
         let current = 0;
         let busy = false;
 
         // [key, label, min, max, step, unit, CSS variable when it is not an engine setting]
         const ranges = [
-            ['count', 'Feuilles', 1, 8, 1, ''],
-            ['fps', 'Cadence', 3, 30, 1, 'p/s'],
-            ['duration', 'Trajet', 150, 1200, 10, 'ms'],
-            ['stagger', 'Décalage', 0, 300, 5, 'ms'],
-            ['tear', 'Déchirure', 0, 40, 1, 'px'],
-            ['wobble', 'Tremblé', 0, 3, .1, ''],
-            ['grid', 'Carreau', 8, 60, 1, 'px', '--leaf-grid'],
-            ['rule', 'Lignes', 0, 40, 1, '%', '--leaf-rule']
+            ['count', t('lab.range.count'), 1, 8, 1, ''],
+            ['fps', t('lab.range.fps'), 3, 30, 1, t('lab.unit.fps')],
+            ['duration', t('lab.range.duration'), 150, 1200, 10, 'ms'],
+            ['stagger', t('lab.range.stagger'), 0, 300, 5, 'ms'],
+            ['tear', t('lab.range.tear'), 0, 40, 1, 'px'],
+            ['wobble', t('lab.range.wobble'), 0, 3, .1, ''],
+            ['grid', t('lab.range.grid'), 8, 60, 1, 'px', '--leaf-grid'],
+            ['rule', t('lab.range.rule'), 0, 40, 1, '%', '--leaf-rule']
         ];
         const paper = { grid: 24, rule: 13, blend: 'multiply' };
         const rows = document.getElementById('rows');
@@ -248,8 +248,8 @@
         document.getElementById('copy').addEventListener('click', async (event) => {
             const { count, fps, duration, stagger, tear, wobble, boil, direction } = leaflets.settings;
             const text = JSON.stringify({ count, fps, duration, stagger, tear, wobble, boil, direction, ...paper }, null, 2);
-            try { await navigator.clipboard.writeText(text); event.target.textContent = 'Copié ✓'; }
-            catch { prompt('Réglages à copier :', text); }
+            try { await navigator.clipboard.writeText(text); event.target.textContent = t('lab.copied'); }
+            catch { prompt(t('lab.copy.prompt'), text); }
         });
 
         // Frozen pose from the address, to tune while still: feuillets.html#cover:300, #reveal:250, #cover:300:film
