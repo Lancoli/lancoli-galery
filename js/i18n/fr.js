@@ -59,7 +59,7 @@ window.LANCOLI_I18N.fr = {
 
     // --- Mur libre (graffiti tool) ---
     'mur.pageTitle': 'Mur libre — Graffiti en ligne gratuit | Lancoli',
-    'mur.back': 'Retour aux projets',
+    'mur.back': 'Lancoli® — retour aux projets',
     'mur.title': 'Mur libre',
     'mur.view': 'Vue',
     'mur.view.flat': 'Atelier',
