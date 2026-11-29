@@ -145,3 +145,13 @@ Reference: docs/design-system.md section 7
 ---
 
 **Estimated compliance:** 80% AA (contrast + focus + labels OK, tokens + motion remain)
+
+---
+
+## 8. Pass of 2026-11-29
+
+- `feuillets.html`: the four settings rows (direction, mood, texture, blend) are now `<label>` wrappers, so each
+  `select` / file input has an accessible name (they were a `div` + `span`, unnamed).
+- Checked: every `outline: none` in `css/lancoli.css` is paired with a visible `:focus-visible` style (border, colour
+  or shadow) or sits on a canvas that is not a tab stop. No unlabelled button in the HTML pages.
+- Still open: hardcoded colours → tokens (section 5), screenshots at three widths (not capturable in this headless pass).
