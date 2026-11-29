@@ -42,7 +42,7 @@ window.LANCOLI_I18N.fr = {
     'home.contact': 'Passer au contact ↗',
 
     // --- projects ---
-    'projects.title': 'Projets — Pochettes d’album, films 3D, mondes urbains | Lancoli',
+    'projects.title': 'Projets — Pochettes, films 3D, mondes urbains | Lancoli',
     'projects.kicker': 'Chapitre II · Sélection',
     'projects.heading.html': 'Travaux <em>choisis</em>',
     'projects.intro': 'Les pochettes. Puis une salle à part : les mondes, des projets audiovisuels vus depuis les coulisses.',
@@ -58,7 +58,7 @@ window.LANCOLI_I18N.fr = {
     'contact.next.title': 'La galerie',
 
     // --- Mur libre (graffiti tool) ---
-    'mur.pageTitle': 'Mur libre — Graffiti en ligne gratuit : bombe, coulures, mur en 3D | Lancoli',
+    'mur.pageTitle': 'Mur libre — Graffiti en ligne gratuit | Lancoli',
     'mur.back': 'Retour aux projets',
     'mur.title': 'Mur libre',
     'mur.view': 'Vue',

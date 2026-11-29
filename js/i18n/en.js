@@ -41,7 +41,7 @@ window.LANCOLI_I18N.en = {
     'home.contact': 'Go to contact ↗',
 
     // --- projects ---
-    'projects.title': 'Projects — Album covers, 3D films, urban worlds | Lancoli',
+    'projects.title': 'Projects — Covers, 3D films, urban worlds | Lancoli',
     'projects.kicker': 'Chapter II · Selection',
     'projects.heading.html': 'Selected <em>works</em>',
     'projects.intro': 'The covers. Then a room of its own: the worlds, audiovisual projects seen from backstage.',
@@ -57,7 +57,7 @@ window.LANCOLI_I18N.en = {
     'contact.next.title': 'The gallery',
 
     // --- Mur libre (graffiti tool) ---
-    'mur.pageTitle': 'Mur libre — Free online graffiti: spray, drips, 3D wall | Lancoli',
+    'mur.pageTitle': 'Mur libre — Free online graffiti | Lancoli',
     'mur.back': 'Back to projects',
     'mur.title': 'Mur libre',
     'mur.view': 'View',
