@@ -36,10 +36,10 @@
       "id": "auto-github",
       "texte": "N0 · sur GitHub, à jour (origin, 0 commit non poussé)",
       "pour": "github",
-      "preuve": "12 commit(s) non poussé(s)",
-      "fait": false,
+      "preuve": "6 commit(s) non poussé(s)",
+      "fait": true,
       "auto": true,
-      "fait_le": "2026-11-28T17:17:12.917Z"
+      "fait_le": "2026-11-29T05:08:16.973Z"
     },
     {
       "id": "auto-readme",
@@ -54,35 +54,62 @@
       "id": "auto-git",
       "texte": "N0 · dépôt git propre (rien en attente de commit)",
       "pour": "git",
-      "preuve": "158 fichier(s) non commité(s)",
+      "preuve": "10 fichier(s) non commité(s)",
       "fait": false,
       "auto": true,
-      "fait_le": "2026-11-26T22:58:37.265Z"
+      "fait_le": "2026-11-29T05:08:16.973Z"
+    },
+    {
+      "id": "auto-console",
+      "texte": "N1 · chaque page s'ouvre sans erreur JS ni ressource en erreur",
+      "pour": "console",
+      "preuve": "1 erreur(s), ex. feuillets.html : Leaflets is not defined",
+      "fait": true,
+      "auto": true,
+      "fait_le": "2026-11-29T05:18:36.750Z"
+    },
+    {
+      "id": "auto-lighthouse",
+      "texte": "N2 · Lighthouse : perf ≥ 80, bonnes pratiques ≥ 90, SEO ≥ 90",
+      "pour": "lighthouse",
+      "preuve": "mobile : perf 57, bonnes pratiques 100, SEO 100",
+      "fait": false,
+      "auto": true
+    },
+    {
+      "id": "auto-a11y",
+      "texte": "N2 · axe-core : 0 violation serious ou critical",
+      "pour": "a11y",
+      "preuve": "4 violation(s), ex. graffiti.html : button-name ×2, graffiti.html : label-content-name-mismatch ×1",
+      "fait": false,
+      "auto": true
     }
   ],
   "etat": {
-    "date": "2026-11-29T03:26:49.936Z",
-    "niveau": null,
-    "prochain": "N0",
+    "date": "2026-11-29T05:18:36.750Z",
+    "niveau": "N1",
+    "prochain": "N2",
     "bloque": [
-      "git",
-      "github"
+      "lighthouse",
+      "a11y",
+      "mentions",
+      "en-ligne"
     ],
     "humain": {},
     "criteres": {
       "git": {
         "ok": false,
-        "preuve": "158 fichier(s) non commité(s)",
+        "preuve": "10 fichier(s) non commité(s)",
         "niveau": "N0",
         "texte": "dépôt git propre (rien en attente de commit)",
-        "type": "auto"
+        "type": "avert"
       },
       "github": {
-        "ok": false,
-        "preuve": "12 commit(s) non poussé(s)",
+        "ok": true,
+        "preuve": "Lancoli/lancoli-galery.git",
         "niveau": "N0",
         "texte": "sur GitHub, à jour (origin, 0 commit non poussé)",
-        "type": "auto"
+        "type": "avert"
       },
       "readme": {
         "ok": true,
@@ -106,15 +133,15 @@
         "type": "auto"
       },
       "console": {
-        "ok": false,
-        "preuve": "1 erreur(s), ex. feuillets.html : Leaflets is not defined (dernier passage)",
+        "ok": true,
+        "preuve": "9 page(s) sans erreur",
         "niveau": "N1",
         "texte": "chaque page s'ouvre sans erreur JS ni ressource en erreur",
         "type": "auto"
       },
       "mobile": {
         "ok": true,
-        "preuve": "9 page(s) à 375 px (dernier passage)",
+        "preuve": "9 page(s) à 375 px",
         "niveau": "N1",
         "texte": "aucune page plus large que 375 px",
         "type": "auto"
@@ -141,8 +168,8 @@
         "type": "auto"
       },
       "meta": {
-        "ok": false,
-        "preuve": "5/9 page(s) incomplète(s) — contact.html : title",
+        "ok": true,
+        "preuve": "9 page(s) complètes",
         "niveau": "N2",
         "texte": "lang, title, description, viewport, favicon, og:image sur chaque page",
         "type": "auto"
@@ -155,8 +182,8 @@
         "type": "auto"
       },
       "page404": {
-        "ok": false,
-        "preuve": "404.html absent",
+        "ok": true,
+        "preuve": "404.html",
         "niveau": "N2",
         "texte": "page d’erreur 404 soignée (404.html)",
         "type": "auto"
@@ -169,15 +196,15 @@
         "type": "auto"
       },
       "lighthouse": {
-        "ok": null,
-        "preuve": "outil pas encore installé",
+        "ok": false,
+        "preuve": "mobile : perf 57, bonnes pratiques 100, SEO 100",
         "niveau": "N2",
         "texte": "Lighthouse : perf ≥ 80, bonnes pratiques ≥ 90, SEO ≥ 90",
         "type": "auto"
       },
       "a11y": {
-        "ok": null,
-        "preuve": "outil pas encore installé",
+        "ok": false,
+        "preuve": "4 violation(s), ex. graffiti.html : button-name ×2, graffiti.html : label-content-name-mismatch ×1",
         "niveau": "N2",
         "texte": "axe-core : 0 violation serious ou critical",
         "type": "auto"
