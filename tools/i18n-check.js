@@ -52,6 +52,16 @@ for (const page of pages) {
     }
 }
 
+// 3b. keys used from the scripts: t('key')
+const jsDir = path.join(root, 'js');
+for (const name of fs.readdirSync(jsDir).filter((file) => file.endsWith('.js'))) {
+    const source = fs.readFileSync(path.join(jsDir, name), 'utf8');
+    for (const match of source.matchAll(/\bt\(\s*['"`]([\w.]+)['"`]/g)) {
+        used.add(match[1]);
+        if (!(match[1] in fr)) errors.push(`js/${name}: unknown key "${match[1]}"`);
+    }
+}
+
 // 4. orphan keys
 for (const key of Object.keys(fr)) if (!used.has(key)) warnings.push(`key never used: "${key}"`);
 
