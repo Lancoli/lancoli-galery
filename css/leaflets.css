@@ -10,7 +10,7 @@
     --leaf-grid: 24px;
     --leaf-rule: color-mix(in srgb, var(--ink) 13%, transparent);
     --leaf-edge: var(--paper);
-    --leaf-texture: url("../assets/textures/paper-white.jpg");
+    --leaf-texture: url("../assets/textures/paper-white.webp");
     --leaf-blend: multiply;
     position: fixed;
     inset: 0;

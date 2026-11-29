@@ -307,7 +307,7 @@
 
     // ---------- The stage ----------
     const start = async () => {
-        const paper = await load('assets/textures/paper-white.jpg');
+        const paper = await load('assets/textures/paper-white.webp');
         if (paper) {
             // probe: if reading a pixel fails, local images are refused (page opened over file://)
             const probe = document.createElement('canvas').getContext('2d');

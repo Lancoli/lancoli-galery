@@ -969,7 +969,7 @@ a.atelier strong::after {
 
 /* 1 and 6: blurred cover; 2 to 5: the original flat colours */
 .tile:nth-child(1) {
-    --img: url("../assets/covers/web/full-circle-revolution.jpg");
+    --img: url("../assets/covers/web/full-circle-revolution.webp");
     --a: var(--accent-orange);
     --b: var(--accent-orange-dark);
     clip-path: polygon(0 0, 72% 0, 100% 12%, 100% 88%, 74% 100%, 0 100%);
@@ -1001,7 +1001,7 @@ a.atelier strong::after {
 }
 
 .tile:nth-child(6) {
-    --img: url("../assets/covers/web/convalescence.jpg");
+    --img: url("../assets/covers/web/convalescence.webp");
     --a: #41474d;
     --b: #b9c6c2;
     border-radius: var(--radius-xl) var(--radius-lg) var(--radius-xl) var(--radius-lg)
@@ -3661,7 +3661,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
     border: 1px solid var(--ink);
     border-radius: var(--radius-sm);
     /* crumpled paper, blended into the card's white */
-    background: var(--bright-white) url("../assets/textures/paper-white.jpg") center / cover;
+    background: var(--bright-white) url("../assets/textures/paper-white.webp") center / cover;
     background-blend-mode: multiply;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -4576,7 +4576,7 @@ html.film .micro figcaption strong {
     content: "";
     position: absolute;
     inset: 0;
-    background: url("../assets/textures/stripes.jpg") center / cover;
+    background: url("../assets/textures/stripes.webp") center / cover;
     mix-blend-mode: screen;
     opacity: .36;
     pointer-events: none
@@ -4593,7 +4593,7 @@ html.film .micro figcaption strong {
     place-items: center;
     min-height: 420px;
     padding: clamp(28px, 5vw, 72px);
-    background: var(--bright-white) url("../assets/textures/paper-white.jpg") center / cover;
+    background: var(--bright-white) url("../assets/textures/paper-white.webp") center / cover;
     background-blend-mode: multiply
 }
 
