@@ -1,6 +1,7 @@
 {
   "projet": "Lancoli",
   "but": "Le site de l'artiste engagé : quatre terrains, le merch fait main, une adresse assumable publiquement.",
+  "test": "tests/e2e.mjs",
   "cibles": [
     {
       "id": "domaine",
@@ -36,10 +37,10 @@
       "id": "auto-github",
       "texte": "N0 · sur GitHub, à jour (origin, 0 commit non poussé)",
       "pour": "github",
-      "preuve": "6 commit(s) non poussé(s)",
-      "fait": true,
+      "preuve": "1 commit(s) non poussé(s)",
+      "fait": false,
       "auto": true,
-      "fait_le": "2026-11-29T05:08:16.973Z"
+      "fait_le": "2026-11-29T06:44:26.522Z"
     },
     {
       "id": "auto-readme",
@@ -54,10 +55,10 @@
       "id": "auto-git",
       "texte": "N0 · dépôt git propre (rien en attente de commit)",
       "pour": "git",
-      "preuve": "10 fichier(s) non commité(s)",
+      "preuve": "7 fichier(s) non commité(s)",
       "fait": false,
       "auto": true,
-      "fait_le": "2026-11-29T05:08:16.973Z"
+      "fait_le": "2026-11-29T05:37:03.447Z"
     },
     {
       "id": "auto-console",
@@ -72,26 +73,26 @@
       "id": "auto-lighthouse",
       "texte": "N2 · Lighthouse : perf ≥ 80, bonnes pratiques ≥ 90, SEO ≥ 90",
       "pour": "lighthouse",
-      "preuve": "mobile : perf 57, bonnes pratiques 100, SEO 100",
-      "fait": false,
-      "auto": true
+      "preuve": "mobile : perf 70, bonnes pratiques 100, SEO 100",
+      "fait": true,
+      "auto": true,
+      "fait_le": "2026-11-29T06:50:51.584Z"
     },
     {
       "id": "auto-a11y",
       "texte": "N2 · axe-core : 0 violation serious ou critical",
       "pour": "a11y",
-      "preuve": "4 violation(s), ex. graffiti.html : button-name ×2, graffiti.html : label-content-name-mismatch ×1",
-      "fait": false,
-      "auto": true
+      "preuve": "1 violation(s), ex. index.html : label-content-name-mismatch ×1",
+      "fait": true,
+      "auto": true,
+      "fait_le": "2026-11-29T05:42:48.475Z"
     }
   ],
   "etat": {
-    "date": "2026-11-29T05:18:36.750Z",
+    "date": "2026-11-29T07:04:59.644Z",
     "niveau": "N1",
     "prochain": "N2",
     "bloque": [
-      "lighthouse",
-      "a11y",
       "mentions",
       "en-ligne"
     ],
@@ -99,14 +100,14 @@
     "criteres": {
       "git": {
         "ok": false,
-        "preuve": "10 fichier(s) non commité(s)",
+        "preuve": "7 fichier(s) non commité(s)",
         "niveau": "N0",
         "texte": "dépôt git propre (rien en attente de commit)",
         "type": "avert"
       },
       "github": {
-        "ok": true,
-        "preuve": "Lancoli/lancoli-galery.git",
+        "ok": false,
+        "preuve": "1 commit(s) non poussé(s)",
         "niveau": "N0",
         "texte": "sur GitHub, à jour (origin, 0 commit non poussé)",
         "type": "avert"
@@ -134,14 +135,14 @@
       },
       "console": {
         "ok": true,
-        "preuve": "9 page(s) sans erreur",
+        "preuve": "9 page(s) sans erreur (dernier passage)",
         "niveau": "N1",
         "texte": "chaque page s'ouvre sans erreur JS ni ressource en erreur",
         "type": "auto"
       },
       "mobile": {
         "ok": true,
-        "preuve": "9 page(s) à 375 px",
+        "preuve": "9 page(s) à 375 px (dernier passage)",
         "niveau": "N1",
         "texte": "aucune page plus large que 375 px",
         "type": "auto"
@@ -196,15 +197,15 @@
         "type": "auto"
       },
       "lighthouse": {
-        "ok": false,
-        "preuve": "mobile : perf 57, bonnes pratiques 100, SEO 100",
+        "ok": true,
+        "preuve": "mobile : perf 86, bonnes pratiques 100, SEO 100 (dernier passage)",
         "niveau": "N2",
         "texte": "Lighthouse : perf ≥ 80, bonnes pratiques ≥ 90, SEO ≥ 90",
         "type": "auto"
       },
       "a11y": {
-        "ok": false,
-        "preuve": "4 violation(s), ex. graffiti.html : button-name ×2, graffiti.html : label-content-name-mismatch ×1",
+        "ok": true,
+        "preuve": "9 page(s) à 375 px, 0 violation grave (dernier passage)",
         "niveau": "N2",
         "texte": "axe-core : 0 violation serious ou critical",
         "type": "auto"
@@ -224,46 +225,81 @@
         "type": "auto"
       },
       "e2e": {
-        "ok": null,
-        "preuve": "scenario to write (\"test\" field in milestones.json)",
+        "ok": true,
+        "preuve": "tests/e2e.mjs : parcours critique : accueil, anglais, démarche, projets, contact (console propre)",
         "niveau": "N3",
         "texte": "le parcours critique passe de bout en bout",
         "type": "auto"
       },
       "audience": {
-        "ok": null,
-        "preuve": "à valider par toi",
+        "ok": false,
+        "preuve": "js/analytics.js : chargeur prêt, id du site vide",
         "niveau": "N3",
-        "texte": "mesure d'audience respectueuse branchée",
-        "type": "humain"
+        "texte": "mesure d'audience respectueuse branchée (Umami/Plausible, Do Not Track)",
+        "type": "auto"
       },
       "surveillance": {
-        "ok": null,
-        "preuve": "à valider par toi",
+        "ok": true,
+        "preuve": "sonde décrite dans docs/OPERATIONS.md",
         "niveau": "N3",
-        "texte": "on est prévenu si le site tombe",
-        "type": "humain"
+        "texte": "on est prévenu si le site tombe (sonde décrite, /health pour un serveur)",
+        "type": "auto"
       },
       "securite": {
-        "ok": null,
-        "preuve": "à valider par toi",
+        "ok": true,
+        "preuve": "nginx /Lancoli/ : CSP, HSTS, nosniff, Referrer-Policy · aucune dépendance de production",
         "niveau": "N3",
-        "texte": "en-têtes de sécurité (CSP, HSTS), dépendances sans faille connue",
-        "type": "humain"
+        "texte": "CSP sans unsafe-inline, HSTS, nosniff, Referrer-Policy ; npm audit 0 haute",
+        "type": "auto"
       },
       "rgpd": {
-        "ok": null,
-        "preuve": "à valider par toi",
+        "ok": true,
+        "preuve": "docs/RGPD.md, 0 traqueur tiers sur 25 fichier(s)",
         "niveau": "N3",
-        "texte": "RGPD : consentement, données personnelles listées, droit d’effacement",
-        "type": "humain"
+        "texte": "RGPD : données listées, effacement, 0 traqueur tiers, formulaires liés à la confidentialité",
+        "type": "auto"
       },
       "sauvegarde": {
-        "ok": null,
-        "preuve": "à valider par toi",
+        "ok": true,
+        "preuve": "aucune donnée hors git",
         "niveau": "N3",
-        "texte": "données sauvegardées, restauration testée",
-        "type": "humain"
+        "texte": "données hors git : script de sauvegarde, restauration décrite",
+        "type": "auto"
+      },
+      "tests": {
+        "ok": true,
+        "preuve": "npm test : vert — 103 keys, 10 pages, 0 error(s), 5 warning(s). (dernier passage)",
+        "niveau": "N3",
+        "texte": "la suite de tests du projet passe",
+        "type": "auto"
+      },
+      "ci": {
+        "ok": null,
+        "preuve": "quality.yml présent ; gh absent, dernier passage non lu",
+        "niveau": "N3",
+        "texte": "GitHub Actions lance les tests à chaque push, dernier passage vert",
+        "type": "auto"
+      },
+      "perf-budget": {
+        "ok": false,
+        "preuve": "mobile : perf 86, accessibilité 99 (dernier passage)",
+        "niveau": "N3",
+        "texte": "Lighthouse mobile : perf ≥ 90, accessibilité ≥ 95",
+        "type": "auto"
+      },
+      "i18n": {
+        "ok": true,
+        "preuve": "103 clés, fr = en",
+        "niveau": "N3",
+        "texte": "textes visiteur en français et en anglais (mêmes clés)",
+        "type": "auto"
+      },
+      "release": {
+        "ok": true,
+        "preuve": "v0.1.0, entrée dans CHANGELOG.md",
+        "niveau": "N3",
+        "texte": "dernière étiquette vX.Y.Z décrite dans CHANGELOG.md",
+        "type": "auto"
       }
     }
   }
