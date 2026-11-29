@@ -56,7 +56,7 @@
     inset: 0;
     display: grid;
     place-items: center;
-    font: italic 400 clamp(32px, 6vw, 72px) Georgia, serif;
+    font: italic 600 clamp(32px, 6vw, 72px) var(--font-display);
     letter-spacing: -.05em;
     color: var(--ink);
     visibility: hidden
