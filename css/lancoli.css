@@ -4983,3 +4983,141 @@ html.is-booked {
 .pass .loyalty-foot {
     color: var(--pure-white)
 }
+
+/* ---------- Mobile: hold at 360 px, touch targets ≥ 44 px (ticket #1565) ---------- */
+
+/* between 761 and 900 px the nav used to overflow the page: it wraps instead */
+@media (max-width: 900px) {
+    .nav {
+        flex-wrap: wrap;
+        row-gap: 8px
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 4px 18px
+    }
+}
+
+/* fingers: every control reaches 44 px, without moving the layout around it */
+@media (max-width: 900px), (pointer: coarse) {
+    .logo {
+        display: inline-flex;
+        align-items: center;
+        min-height: 46px
+    }
+
+    nav a:not(.pill),
+    .foot-links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 46px
+    }
+
+    .pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 46px
+    }
+
+    .lang button {
+        min-width: 44px;
+        min-height: 46px
+    }
+
+    .book-toggle,
+    .pass-cta {
+        display: inline-flex;
+        align-items: center;
+        min-height: 46px
+    }
+
+    [data-view] {
+        min-height: 46px;
+        min-width: 44px
+    }
+}
+
+@media (max-width: 900px), (pointer: coarse) {
+    .lab input:not([type="checkbox"]):not([type="range"]),
+    .lab select,
+    .lab button {
+        min-height: 46px
+    }
+
+    .lab input[type="range"] {
+        min-height: 46px
+    }
+
+    .lab input[type="checkbox"] {
+        width: 24px;
+        height: 24px;
+        margin: 10px
+    }
+}
+
+@media (max-width: 900px), (pointer: coarse) {
+    .foot-links a {
+        min-width: 44px;
+        justify-content: center
+    }
+
+    .threshold-bottom a,
+    .kicker a,
+    a.slate,
+    button.slate,
+    .world-tab,
+    .horla-who,
+    .stop {
+        display: inline-flex;
+        align-items: center;
+        min-height: 46px
+    }
+
+    .desk-row input:not([type="checkbox"]),
+    .desk-row select,
+    .desk-row button {
+        min-height: 46px
+    }
+
+    .desk-row input[type="checkbox"] {
+        width: 24px;
+        height: 24px;
+        margin: 10px
+    }
+}
+
+/* decor spans bleed 1–2 px past the viewport: the page itself never scrolls sideways */
+html {
+    overflow-x: clip
+}
+
+@media (max-width: 900px), (pointer: coarse) {
+    .foot-links a {
+        min-width: 46px
+    }
+
+    .lab input[type="checkbox"],
+    .desk-row input[type="checkbox"] {
+        width: 44px;
+        height: 44px;
+        margin: 0
+    }
+}
+
+@media (max-width: 900px), (pointer: coarse) {
+    .desk-check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px
+    }
+
+    .desk-check input[type="checkbox"] {
+        width: 44px;
+        height: 44px;
+        margin: 0;
+        flex: none
+    }
+}
