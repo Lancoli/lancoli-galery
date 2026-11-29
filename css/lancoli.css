@@ -142,6 +142,11 @@
     --radius-xl: 42px;
     --radius-circle: 50%;
     --radius-pill: 999px;
+
+    /* Letter spacing tokens */
+    --ls-tight: -.06em;
+    --ls-normal: 0;
+    --ls-wide: .14em;
 }
 body[data-chapter="2"] {
     --aura-1: #ffe2c2;
@@ -280,7 +285,7 @@ main.page {
 
 .curtain-label {
     font: italic 400 clamp(32px, 6vw, 72px) Georgia, serif;
-    letter-spacing: -.05em;
+    letter-spacing: var(--ls-tight);
     opacity: 0;
     transform: translateY(20px);
     transition: opacity var(--t-medium) ease, transform var(--t-slow) var(--ease-out)
@@ -413,13 +418,13 @@ footer {
 .logo {
     font-size: clamp(36px, 5vw, 62px);
     font-weight: 900;
-    letter-spacing: -.09em;
+    letter-spacing: var(--ls-tight);
     line-height: .8
 }
 
 .logo sup {
     font-size: 10px;
-    letter-spacing: 0
+    letter-spacing: var(--ls-normal)
 }
 
 nav {
@@ -427,7 +432,7 @@ nav {
     align-items: center;
     gap: 24px;
     text-transform: uppercase;
-    letter-spacing: .08em;
+    letter-spacing: var(--ls-wide);
     font-size: 10px
 }
 
@@ -474,7 +479,7 @@ nav a[aria-current="page"]::after {
 .tag {
     font-size: 10px;
     text-transform: uppercase;
-    letter-spacing: .14em
+    letter-spacing: var(--ls-wide)
 }
 
 /* Chapter indicator */
@@ -483,7 +488,7 @@ nav a[aria-current="page"]::after {
     align-items: center;
     gap: 12px;
     font-size: 10px;
-    letter-spacing: .14em;
+    letter-spacing: var(--ls-wide);
     text-transform: uppercase;
     color: var(--muted)
 }
@@ -530,7 +535,7 @@ nav a[aria-current="page"]::after {
 .threshold-mark {
     font-weight: 900;
     font-size: 14px;
-    letter-spacing: -.04em
+    letter-spacing: var(--ls-tight)
 }
 
 /* the title and the CTA sit just above the row of tiles */
@@ -544,7 +549,7 @@ nav a[aria-current="page"]::after {
 
 .threshold h1 {
     font-size: clamp(82px, 13vw, 190px);
-    letter-spacing: -.1em;
+    letter-spacing: var(--ls-tight);
     line-height: .78;
     margin: 22px 0 0;
     font-weight: 900
@@ -552,7 +557,7 @@ nav a[aria-current="page"]::after {
 
 .threshold h1 sup {
     font-size: .1em;
-    letter-spacing: 0;
+    letter-spacing: var(--ls-normal);
     vertical-align: top;
     position: relative;
     top: .4em
@@ -585,7 +590,7 @@ nav a[aria-current="page"]::after {
 
 .threshold-intro .threshold-lede {
     font: italic 400 clamp(20px, 2.2vw, 28px) / 1.15 Georgia, serif;
-    letter-spacing: -.03em;
+    letter-spacing: var(--ls-tight);
     max-width: none;
     color: var(--ink)
 }
@@ -603,7 +608,7 @@ nav a[aria-current="page"]::after {
     width: 160px;
     margin: 4px 0 0;
     font: 400 10px/1.5 Arial, sans-serif;
-    letter-spacing: .14em;
+    letter-spacing: var(--ls-wide);
     text-transform: uppercase;
     color: var(--muted)
 }
@@ -640,13 +645,13 @@ a.atelier:focus-visible {
 .atelier strong {
     font-size: 22px;
     font-weight: 900;
-    letter-spacing: -.06em;
+    letter-spacing: var(--ls-tight);
     line-height: 1
 }
 
 a.atelier strong::after {
     content: " →";
-    letter-spacing: 0
+    letter-spacing: var(--ls-normal)
 }
 
 .atelier span {
@@ -657,7 +662,7 @@ a.atelier strong::after {
 
 .atelier-tech {
     font: 400 10px/1.4 Arial, sans-serif;
-    letter-spacing: .1em;
+    letter-spacing: var(--ls-wide);
     text-transform: uppercase;
     color: var(--muted)
 }
@@ -685,7 +690,7 @@ a.atelier strong::after {
     gap: 16px;
     color: var(--muted);
     font-size: 10px;
-    letter-spacing: .14em;
+    letter-spacing: var(--ls-wide);
     text-transform: uppercase;
     border-top: 1px solid var(--line);
     padding-top: 16px
@@ -736,7 +741,7 @@ a.atelier strong::after {
 }
 
 .cta-ring g text {
-    letter-spacing: 0
+    letter-spacing: var(--ls-normal)
 }
 
 .cta-ring circle {
@@ -787,7 +792,7 @@ a.atelier strong::after {
 
 .cta-label {
     font: italic 400 22px/1 Georgia, serif;
-    letter-spacing: -.03em
+    letter-spacing: var(--ls-tight)
 }
 
 .cta-sub {
@@ -868,7 +873,7 @@ a.atelier strong::after {
 
 .chapter-hero h1 {
     font: 400 clamp(64px, 10vw, 150px) / .85 Georgia, serif;
-    letter-spacing: -.07em;
+    letter-spacing: var(--ls-tight);
     margin: 18px 0 0
 }
 
@@ -975,7 +980,7 @@ a.atelier strong::after {
     background: none;
     color: var(--muted);
     font: 10px Arial, sans-serif;
-    letter-spacing: .12em;
+    letter-spacing: var(--ls-wide);
     cursor: pointer;
     transition: color var(--t-medium) ease, border-color var(--t-medium) ease
 }
@@ -1004,7 +1009,7 @@ a.atelier strong::after {
 
 .head h2 {
     font: 400 40px Georgia, serif;
-    letter-spacing: -.07em;
+    letter-spacing: var(--ls-tight);
     margin: 0
 }
 
@@ -1030,7 +1035,7 @@ a.atelier strong::after {
     color: var(--ink);
     padding: 8px 14px;
     font: 10px Arial, sans-serif;
-    letter-spacing: .14em;
+    letter-spacing: var(--ls-wide);
     text-transform: uppercase;
     cursor: pointer;
     transition: color var(--t-medium) ease
@@ -1219,7 +1224,7 @@ a.atelier strong::after {
 
 .contact h1 {
     font: 400 clamp(46px, 7vw, 88px) / .95 Georgia, serif;
-    letter-spacing: -.06em;
+    letter-spacing: var(--ls-tight);
     margin: 22px 0
 }
 
@@ -1254,7 +1259,7 @@ a.atelier strong::after {
     gap: 16px;
     margin-top: 10px;
     font: 400 clamp(44px, 8vw, 120px) / .95 Georgia, serif;
-    letter-spacing: -.07em
+    letter-spacing: var(--ls-tight)
 }
 
 .next-title span {
@@ -1388,7 +1393,7 @@ a.atelier strong::after {
 /* clapperboard label: shot codes, sheets, statuses */
 .slate {
     font: 10px/1.4 ui-monospace, Consolas, "Courier New", monospace;
-    letter-spacing: .1em;
+    letter-spacing: var(--ls-wide);
     text-transform: uppercase
 }
 
@@ -1486,7 +1491,7 @@ a.project-card:focus-visible {
 
 .project-body h3 {
     font: 400 clamp(38px, 4.6vw, 64px) / .9 Georgia, serif;
-    letter-spacing: -.07em;
+    letter-spacing: var(--ls-tight);
     margin: 12px 0 16px
 }
 
@@ -1694,7 +1699,7 @@ main.horla input {
 
 .horla-intro h1 {
     font: 400 clamp(88px, 13.5vw, 220px) / .78 Georgia, serif;
-    letter-spacing: -.07em;
+    letter-spacing: var(--ls-tight);
     margin: 20px 0 30px
 }
 
@@ -1714,7 +1719,7 @@ main.horla input {
     max-width: none;
     margin-bottom: 14px;
     font: italic 400 clamp(20px, 2.2vw, 30px) / 1.15 Georgia, serif;
-    letter-spacing: -.03em;
+    letter-spacing: var(--ls-tight);
     color: var(--ink)
 }
 
@@ -2078,7 +2083,7 @@ html.horla-live .horla-world {
 
 .timeline-title {
     font: 400 clamp(26px, 3vw, 40px) / 1 Georgia, serif;
-    letter-spacing: -.05em
+    letter-spacing: var(--ls-tight)
 }
 
 .timeline-open {
@@ -2265,7 +2270,7 @@ html.no-gl .stop {
 
 .tape-label strong {
     font: 400 16px/1.2 Georgia, serif;
-    letter-spacing: -.03em
+    letter-spacing: var(--ls-tight)
 }
 
 .tape-play {
@@ -2387,7 +2392,7 @@ html.no-gl .stop {
 
 .file h2 {
     font: 400 clamp(44px, 6vw, 68px) / .9 Georgia, serif;
-    letter-spacing: -.07em;
+    letter-spacing: var(--ls-tight);
     margin: 28px 0 16px
 }
 
@@ -2397,7 +2402,7 @@ html.no-gl .stop {
 
 .file h3 {
     font: 400 26px/1 Georgia, serif;
-    letter-spacing: -.05em;
+    letter-spacing: var(--ls-tight);
     margin: 36px 0 10px
 }
 
@@ -2443,7 +2448,7 @@ html.no-gl .stop {
     display: grid;
     place-items: center;
     font: 10px ui-monospace, Consolas, "Courier New", monospace;
-    letter-spacing: .1em;
+    letter-spacing: var(--ls-wide);
     text-transform: uppercase;
     color: var(--muted)
 }
@@ -2536,7 +2541,7 @@ html.no-gl .stop {
     padding-bottom: 5px;
     border-bottom: 1px solid var(--ink);
     font: 700 11px ui-monospace, Consolas, "Courier New", monospace;
-    letter-spacing: .14em;
+    letter-spacing: var(--ls-wide);
     text-transform: uppercase
 }
 
@@ -2745,7 +2750,7 @@ html.no-gl .stop {
 .sheet dd {
     margin: 8px 0 0;
     font: 400 22px/1.1 Georgia, serif;
-    letter-spacing: -.04em
+    letter-spacing: var(--ls-tight)
 }
 
 .sheet .rec {
@@ -2775,7 +2780,7 @@ html.no-gl .stop {
 
 .act-head h2 {
     font: 400 clamp(40px, 4.4vw, 60px) / .9 Georgia, serif;
-    letter-spacing: -.07em;
+    letter-spacing: var(--ls-tight);
     margin: 14px 0 18px
 }
 
@@ -2880,7 +2885,7 @@ html.no-gl .stop {
 
 .beats h3 {
     font: 400 26px/1 Georgia, serif;
-    letter-spacing: -.05em;
+    letter-spacing: var(--ls-tight);
     margin: 28px 0 10px
 }
 
@@ -2905,7 +2910,7 @@ html.no-gl .stop {
     max-width: 18em;
     margin: 28px 0 0;
     font: 400 clamp(34px, 4.6vw, 64px) / 1 Georgia, serif;
-    letter-spacing: -.06em
+    letter-spacing: var(--ls-tight)
 }
 
 .epilogue .epilogue-note {
@@ -3021,7 +3026,7 @@ html.no-gl .stop {
     max-width: 250px;
     margin: 0;
     font: italic 400 24px/1.1 Georgia, serif;
-    letter-spacing: -.04em
+    letter-spacing: var(--ls-tight)
 }
 
 .leg-label .slate {
@@ -3035,7 +3040,7 @@ html.no-gl .stop {
     display: block;
     margin-top: 10px;
     font: 14px/1.5 Arial, Helvetica, sans-serif;
-    letter-spacing: 0;
+    letter-spacing: var(--ls-normal);
     color: var(--muted)
 }
 
@@ -3057,7 +3062,7 @@ html.no-gl .stop {
 
 .backstage-text h3 {
     font: 400 28px/1 Georgia, serif;
-    letter-spacing: -.05em;
+    letter-spacing: var(--ls-tight);
     margin: 12px 0 14px
 }
 
@@ -3572,7 +3577,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
 
 .worlds-intro h2 {
     font: 400 clamp(56px, 10vw, 136px) / .86 Georgia, serif;
-    letter-spacing: -.07em;
+    letter-spacing: var(--ls-tight);
     margin: 0
 }
 
@@ -3581,7 +3586,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
 .worlds .project-body h3 {
     font-family: Arial, sans-serif;
     font-weight: 900;
-    letter-spacing: -.09em
+    letter-spacing: var(--ls-tight)
 }
 
 .worlds-intro h2 em,
@@ -3767,7 +3772,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
 .loyalty strong {
     margin-top: auto;
     font: 400 34px/.9 Georgia, serif;
-    letter-spacing: -.06em
+    letter-spacing: var(--ls-tight)
 }
 
 .loyalty-foot {
@@ -3783,7 +3788,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
 
 .support-body h3 {
     font: 400 clamp(32px, 3.4vw, 44px) / .95 Georgia, serif;
-    letter-spacing: -.06em;
+    letter-spacing: var(--ls-tight);
     margin: 12px 0 14px
 }
 
@@ -3830,7 +3835,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
     max-width: 21em;
     margin: 36px 0 48px;
     font: 400 clamp(30px, 4.4vw, 60px) / 1 Georgia, serif;
-    letter-spacing: -.06em
+    letter-spacing: var(--ls-tight)
 }
 
 .manifesto figcaption {
@@ -4096,7 +4101,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
 
 .reel-title {
     font: 400 32px/1 Georgia, serif;
-    letter-spacing: -.05em;
+    letter-spacing: var(--ls-tight);
     margin: 10px 0 0
 }
 
@@ -4274,7 +4279,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
 
 .stance-list h3 {
     font: 400 clamp(26px, 2.6vw, 34px) / .95 Georgia, serif;
-    letter-spacing: -.06em;
+    letter-spacing: var(--ls-tight);
     margin: 0 0 14px
 }
 
@@ -4305,7 +4310,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
 .stance .stance-lede {
     max-width: 16em;
     font: italic 400 clamp(22px, 2.6vw, 34px) / 1.1 Georgia, serif;
-    letter-spacing: -.04em;
+    letter-spacing: var(--ls-tight);
     color: var(--ink)
 }
 
@@ -4392,7 +4397,7 @@ html.film--lyon .leg-label {
     text-transform: uppercase;
     font-size: 22px;
     line-height: 1;
-    letter-spacing: -.05em
+    letter-spacing: var(--ls-tight)
 }
 
 html.film--lyon .chapter-hero h1 em {
@@ -4407,7 +4412,7 @@ html.film--lyon .act-head h2 {
     font-style: italic;
     text-transform: uppercase;
     font-size: clamp(32px, 3.4vw, 46px);
-    letter-spacing: -.06em;
+    letter-spacing: var(--ls-tight);
     color: var(--tint);
     rotate: -3deg;
     transform-origin: left
@@ -4565,7 +4570,7 @@ html.film .micro figcaption strong {
 /* same typeface as the logo and the tale titles */
 .pass-body h2 {
     font: 900 clamp(40px, 6vw, 84px) / .88 Arial, sans-serif;
-    letter-spacing: -.09em;
+    letter-spacing: var(--ls-tight);
     margin: 16px 0 20px
 }
 
