@@ -133,6 +133,15 @@
     --t-fast: .2s;
     --t-medium: .35s;
     --t-slow: .5s;
+    /* Border radius tokens */
+    --radius-0: 0;
+    --radius-xs: 2px;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --radius-xl: 42px;
+    --radius-circle: 50%;
+    --radius-pill: 999px;
 }
 body[data-chapter="2"] {
     --aura-1: #ffe2c2;
@@ -213,7 +222,7 @@ main.page {
     position: absolute;
     width: 62vmax;
     height: 62vmax;
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
     background: radial-gradient(circle at center, var(--c) 0%, transparent 68%);
     opacity: .85;
     transition: background var(--t-slow) ease;
@@ -450,7 +459,7 @@ nav a[aria-current="page"]::after {
 .pill {
     display: inline-block;
     border: 1px solid var(--ink);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     padding: 10px 15px;
     white-space: nowrap;
     transition: background var(--t-medium) ease, color var(--t-medium) ease
@@ -616,7 +625,7 @@ nav a[aria-current="page"]::after {
     box-sizing: border-box;
     padding: 14px 16px;
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: var(--radius-md);
     color: var(--ink);
     transition: border-color var(--t-fast), background-color var(--t-fast)
 }
@@ -698,7 +707,7 @@ a.atelier strong::after {
     place-items: center;
     width: 210px;
     height: 210px;
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
     transition: transform var(--t-slow) var(--ease-out)
 }
 
@@ -741,7 +750,7 @@ a.atelier strong::after {
 .cta-halo {
     position: absolute;
     inset: 32px;
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
     border: 1px solid var(--ink);
     opacity: 0;
     animation: halo 3.2s var(--ease-out) infinite
@@ -754,7 +763,7 @@ a.atelier strong::after {
     gap: 2px;
     width: 128px;
     height: 128px;
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
     overflow: hidden;
     isolation: isolate;
     background: var(--white-55);
@@ -770,7 +779,7 @@ a.atelier strong::after {
     position: absolute;
     inset: 0;
     z-index: var(--z-behind);
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
     background: var(--ink);
     transform: scale(0);
     transition: transform var(--t-slow) var(--ease)
@@ -919,38 +928,38 @@ a.atelier strong::after {
     --a: var(--accent-orange);
     --b: var(--accent-orange-dark);
     clip-path: polygon(0 0, 72% 0, 100% 12%, 100% 88%, 74% 100%, 0 100%);
-    border-radius: 90px 90px 20px 20px
+    border-radius: var(--radius-xl) var(--radius-xl) var(--radius-lg) var(--radius-lg)
 }
 
 .tile:nth-child(2) {
     --a: #c98f70;
     --b: #f0d9bd;
-    border-radius: 24px 90px 24px 90px
+    border-radius: var(--radius-lg) var(--radius-xl) var(--radius-lg) var(--radius-xl)
 }
 
 .tile:nth-child(3) {
     --a: #d7b49f;
     --b: #925b46;
-    border-radius: 90px 90px 24px 24px
+    border-radius: var(--radius-xl) var(--radius-xl) var(--radius-lg) var(--radius-lg)
 }
 
 .tile:nth-child(4) {
     --a: #f2a37e;
     --b: #ef5c38;
-    border-radius: 25px 90px 25px 90px
+    border-radius: var(--radius-lg) var(--radius-xl) var(--radius-lg) var(--radius-xl)
 }
 
 .tile:nth-child(5) {
     --a: #0799ac;
     --b: #e5ed67;
-    border-radius: 90px 90px 24px 24px
+    border-radius: var(--radius-xl) var(--radius-xl) var(--radius-lg) var(--radius-lg)
 }
 
 .tile:nth-child(6) {
     --img: url("../assets/covers/web/convalescence.jpg");
     --a: #41474d;
     --b: #b9c6c2;
-    border-radius: 90px 20px 90px 20px
+    border-radius: var(--radius-xl) var(--radius-lg) var(--radius-xl) var(--radius-lg)
 }
 
 /* language switch */
@@ -1010,7 +1019,7 @@ a.atelier strong::after {
     display: inline-flex;
     padding: 3px;
     border: 1px solid var(--ink);
-    border-radius: 999px
+    border-radius: var(--radius-pill)
 }
 
 .view-switch button {
@@ -1034,7 +1043,7 @@ a.atelier strong::after {
 .view-switch button:focus-visible {
     outline: 1px solid var(--ink);
     outline-offset: 2px;
-    border-radius: 999px
+    border-radius: var(--radius-pill)
 }
 
 /* ink chip sliding under the active button */
@@ -1045,7 +1054,7 @@ a.atelier strong::after {
     bottom: 3px;
     left: 0;
     width: var(--pill-w, 0);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: var(--ink);
     transform: translateX(var(--pill-x, 0));
     transition: transform var(--t-slow) var(--ease), width var(--t-slow) var(--ease)
@@ -1138,7 +1147,7 @@ a.atelier strong::after {
     overflow: hidden;
     position: relative;
     background: linear-gradient(145deg, var(--a, #e8e2da), var(--b, #d9cfc4));
-    border-radius: 8px
+    border-radius: var(--radius-sm)
 }
 
 .work-image img {
@@ -1158,11 +1167,11 @@ a.atelier strong::after {
 }
 
 .work:nth-child(3n+2) .work-image {
-    border-radius: 18px 42px 18px 42px
+    border-radius: var(--radius-lg) var(--radius-xl) var(--radius-lg) var(--radius-xl)
 }
 
 .work:nth-child(3n) .work-image {
-    border-radius: 42px 18px 42px 18px
+    border-radius: var(--radius-xl) var(--radius-lg) var(--radius-xl) var(--radius-lg)
 }
 
 /* "coming soon" cells that complete the grid */
@@ -1183,7 +1192,7 @@ a.atelier strong::after {
     height: 56%;
     left: 22%;
     top: 22%;
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
     border: 1px dashed var(--ink-35);
     animation: spin 40s linear infinite
 }
@@ -1388,7 +1397,7 @@ a.atelier strong::after {
     width: 6px;
     height: 6px;
     margin-right: 7px;
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
     background: var(--accent-red);
     vertical-align: 1px;
     animation: rec 1.6s ease-in-out infinite
@@ -1430,7 +1439,7 @@ a.project-card:focus-visible {
     position: relative;
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    border-radius: 18px 42px 18px 42px;
+    border-radius: var(--radius-lg) var(--radius-xl) var(--radius-lg) var(--radius-xl);
     background: var(--ink)
 }
 
@@ -1457,7 +1466,7 @@ a.project-card:focus-visible {
     left: 12px;
     top: 12px;
     padding: 6px 10px;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     color: var(--paper);
     background: var(--ink-60);
     -webkit-backdrop-filter: blur(8px);
@@ -1519,7 +1528,7 @@ a.project-card:focus-visible {
 
 .project-strip img {
     aspect-ratio: 16 / 9;
-    border-radius: 3px
+    border-radius: var(--radius-xs)
 }
 
 .project-more {
@@ -1552,7 +1561,7 @@ a.project-card:focus-visible {
 
     .project-card--flip .project-cover {
         order: 1;
-        border-radius: 42px 18px 42px 18px
+        border-radius: var(--radius-xl) var(--radius-lg) var(--radius-xl) var(--radius-lg)
     }
 
     .project-card--flip .project-body {
@@ -1716,7 +1725,7 @@ main.horla input {
     margin-top: 30px;
     padding: 10px 22px 10px 10px;
     border: 1px solid var(--accent);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: var(--horla-glass-weak);
     color: var(--ink);
     text-align: left;
@@ -1736,7 +1745,7 @@ main.horla input {
     position: relative;
     width: 38px;
     height: 38px;
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
     background: var(--accent)
 }
 
@@ -1755,7 +1764,7 @@ main.horla input {
     content: "";
     position: absolute;
     inset: 0;
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
     border: 1px solid var(--accent);
     opacity: 0;
     animation: halo 2.4s var(--ease-out) infinite
@@ -1811,7 +1820,7 @@ main.horla input {
     align-items: center;
     gap: 10px;
     padding: 6px 10px 6px 8px;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: var(--horla-glass-medium);
     color: var(--accent);
     white-space: nowrap;
@@ -1828,7 +1837,7 @@ main.horla input {
     position: relative;
     width: 8px;
     height: 8px;
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
     background: var(--accent)
 }
 
@@ -1836,7 +1845,7 @@ main.horla input {
     content: "";
     position: absolute;
     inset: -5px;
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
     border: 1px solid var(--accent);
     animation: halo 2s var(--ease-out) infinite
 }
@@ -1876,7 +1885,7 @@ html.horla-live .horla-world {
     display: inline-block;
     margin-right: 8px;
     padding: 2px 6px;
-    border-radius: 3px;
+    border-radius: var(--radius-xs);
     background: #ff4d3d;
     color: var(--paper);
     font-weight: 700
@@ -1935,7 +1944,7 @@ html.horla-live .horla-world {
 .stop-pin {
     position: absolute;
     inset: 0;
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
     border: 3px solid var(--accent);
     background: var(--paper);
     box-shadow: 0 0 0 4px var(--horla-glass);
@@ -1947,7 +1956,7 @@ html.horla-live .horla-world {
     left: 28px;
     top: 50%;
     padding: 4px 7px;
-    border-radius: 3px;
+    border-radius: var(--radius-xs);
     background: var(--horla-glass-medium);
     white-space: nowrap;
     translate: 0 -50%;
@@ -2076,7 +2085,7 @@ html.horla-live .horla-world {
     margin-left: auto;
     padding: 7px 12px;
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: none;
     color: var(--ink);
     cursor: pointer;
@@ -2104,7 +2113,7 @@ html.horla-live .horla-world {
     margin-top: 6px;
     padding: 0;
     border: 0;
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
     background: var(--accent);
     cursor: pointer;
     transition: transform var(--t-medium) var(--ease-out), background var(--t-slow) ease
@@ -2265,7 +2274,7 @@ html.no-gl .stop {
     height: 34px;
     padding: 0;
     border: 0;
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
     background: var(--accent);
     cursor: pointer;
     transition: transform var(--t-medium) var(--ease-out)
@@ -2362,7 +2371,7 @@ html.no-gl .stop {
 .file-close {
     padding: 7px 12px;
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: none;
     color: var(--ink);
     cursor: pointer;
@@ -2700,7 +2709,7 @@ html.no-gl .stop {
     position: relative;
     margin: 0;
     overflow: hidden;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     background: var(--pure-black)
 }
 
@@ -2788,7 +2797,7 @@ html.no-gl .stop {
     grid-column: span 2;
     margin: 0;
     overflow: hidden;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     background: var(--pure-black)
 }
 
@@ -2839,7 +2848,7 @@ html.no-gl .stop {
     left: 8px;
     bottom: 8px;
     padding: 4px 7px;
-    border-radius: 3px;
+    border-radius: var(--radius-xs);
     color: var(--ink);
     background: var(--film-shadow-strong);
     pointer-events: none
@@ -2862,7 +2871,7 @@ html.no-gl .stop {
 .beats li {
     padding: 18px 18px 22px;
     border: 1px dashed var(--line);
-    border-radius: 4px
+    border-radius: var(--radius-sm)
 }
 
 .beats .slate {
@@ -3063,7 +3072,7 @@ html.no-gl .stop {
     margin: 0;
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     background: var(--pure-black)
 }
 
@@ -3165,7 +3174,7 @@ html.no-gl .stop {
     height: 40px;
     padding: 0;
     border: 1px solid var(--film-line-strong);
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
     background: none;
     color: inherit;
     font: 16px Arial, sans-serif;
@@ -3310,7 +3319,7 @@ html.no-gl .stop {
 .micro-mount {
     position: relative;
     padding: 16px 16px 0;
-    border-radius: 12px;
+    border-radius: var(--radius-md);
     background: linear-gradient(145deg, var(--tint-a, var(--brightest-white)), var(--tint-b, #ece8df));
     /* --bass (0 → 1): bass energy of the current video, set by lancoli.js */
     box-shadow: 0 0 0 1px var(--ink-08), 0 30px 50px -30px var(--ink-50);
@@ -3344,7 +3353,7 @@ html.no-gl .stop {
     position: relative;
     aspect-ratio: 9 / 16;
     overflow: hidden;
-    border-radius: 5px;
+    border-radius: var(--radius-sm);
     background: var(--deepest-dark);
     box-shadow: 0 0 0 1px var(--ink-35), 0 1px 0 2px var(--white-55);
     transform: translateZ(calc(26px + var(--bass, 0) * 34px))
@@ -3382,7 +3391,7 @@ html.no-gl .stop {
     margin: -32px 0 0 -32px;
     padding: 0;
     border: 1px solid var(--white-70);
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
     background: var(--white-14);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
@@ -3471,7 +3480,7 @@ html.no-gl .stop {
     align-items: flex-start;
     padding: 18px 16px;
     border: 1px dashed var(--ink-30);
-    border-radius: 12px;
+    border-radius: var(--radius-md);
     color: var(--muted)
 }
 
@@ -3605,7 +3614,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
     padding: 14px;
     position: relative;
     border: 1px solid var(--ink);
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     /* crumpled paper, blended into the card's white */
     background: var(--bright-white) url("../assets/textures/paper-white.jpg") center / cover;
     background-blend-mode: multiply;
@@ -3628,7 +3637,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
     content: "";
     position: absolute;
     inset: calc(var(--gap) * -1);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     pointer-events: none;
     background-image:
         linear-gradient(90deg, var(--ring) 50%, transparent 0),
@@ -3684,7 +3693,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
 }
 
 .worlds .project-cover {
-    border-radius: 2px
+    border-radius: var(--radius-xs)
 }
 
 .worlds .project-body {
@@ -3696,7 +3705,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
     align-items: center;
     margin-top: 16px;
     padding: 13px 16px;
-    border-radius: 2px;
+    border-radius: var(--radius-xs);
     background: var(--ink);
     color: var(--paper);
     transition: background var(--t-medium) ease, color var(--t-medium) ease
@@ -3709,12 +3718,12 @@ html.is-ambient .is-ambient-stage .intro-soon {
 }
 
 .worlds .project-strip img {
-    border-radius: 2px
+    border-radius: var(--radius-xs)
 }
 
 @media (min-width: 761px) {
     .worlds .project-card--flip .project-cover {
-        border-radius: 2px
+        border-radius: var(--radius-xs)
     }
 
     .worlds .project-card--flip .project-body {
@@ -3746,7 +3755,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
     flex-direction: column;
     aspect-ratio: 1.586;
     padding: 16px 18px;
-    border-radius: 12px;
+    border-radius: var(--radius-md);
     background:
         radial-gradient(120% 90% at 100% 0%, var(--glow-orange-soft), transparent 60%),
         var(--very-dark);
@@ -3889,7 +3898,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
     position: relative;
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    border-radius: 14px;
+    border-radius: var(--radius-md);
     background: var(--deepest-dark);
     color: var(--pure-white);
     box-shadow: 0 30px 60px -30px var(--ink-45)
@@ -3909,7 +3918,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
 }
 
 .reel-screen:fullscreen {
-    border-radius: 0
+    border-radius: var(--radius-0)
 }
 
 /* big central button, visible while the video is paused */
@@ -3922,7 +3931,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
     margin: -46px 0 0 -46px;
     padding: 0;
     border: 1px solid var(--white-70);
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
     background: var(--white-14);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
@@ -4045,7 +4054,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
     -webkit-appearance: none;
     width: 10px;
     height: 10px;
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
     background: var(--pure-white)
 }
 
@@ -4053,7 +4062,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
     width: 10px;
     height: 10px;
     border: 0;
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
     background: var(--pure-white)
 }
 
@@ -4460,7 +4469,7 @@ html.film--lyon .leg-label small {
 
 .wall .shot {
     grid-column: auto;
-    border-radius: 3px;
+    border-radius: var(--radius-xs);
     box-shadow: 0 0 0 3px var(--tint), 0 18px 30px -18px var(--pure-black);
     transition: rotate var(--t-slow) var(--ease-out)
 }
@@ -4500,7 +4509,7 @@ html.film .micro figcaption strong {
     margin: clamp(90px, 13vw, 180px) 0 64px;
     overflow: hidden;
     border: 1px solid var(--ink);
-    border-radius: 4px
+    border-radius: var(--radius-sm)
 }
 
 .pass-body {
@@ -4592,7 +4601,7 @@ html.film .micro figcaption strong {
     align-items: center;
     max-width: 420px;
     padding: 14px 16px;
-    border-radius: 2px;
+    border-radius: var(--radius-xs);
     background: var(--ink);
     color: var(--ink);
     transition: background var(--t-medium) ease
@@ -4731,7 +4740,7 @@ html.film .micro figcaption strong {
     height: 46px;
     min-width: 46px;
     border: 1px solid var(--ink);
-    border-radius: 2px;
+    border-radius: var(--radius-xs);
     background: none;
     color: var(--ink);
     font: inherit;
@@ -4837,7 +4846,7 @@ html.is-booked {
     z-index: var(--z-content);
     padding: 10px 14px;
     border: 1px solid var(--ink);
-    border-radius: 2px;
+    border-radius: var(--radius-xs);
     background: var(--paper);
     color: var(--ink);
     cursor: pointer

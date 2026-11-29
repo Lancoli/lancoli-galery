@@ -39,6 +39,15 @@
     --t-fast: .2s;
     --t-medium: .35s;
     --t-slow: .5s;
+    /* Border radius tokens */
+    --radius-0: 0;
+    --radius-xs: 2px;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --radius-xl: 42px;
+    --radius-circle: 50%;
+    --radius-pill: 999px;
 }
 
 * { box-sizing: border-box; }
@@ -81,7 +90,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     align-items: center;
     gap: 14px;
     padding: 8px 10px 8px 18px;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     min-width: 0;
 }
 .mur-logo { font-size: 26px; font-weight: 900; letter-spacing: -.09em; line-height: .8; }
@@ -96,10 +105,10 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     white-space: nowrap;
 }
 
-.seg { display: flex; border: 1px solid var(--ink); border-radius: 999px; padding: 2px; margin-left: auto; }
+.seg { display: flex; border: 1px solid var(--ink); border-radius: var(--radius-pill); padding: 2px; margin-left: auto; }
 .seg button {
     display: flex; align-items: center; gap: 6px;
-    border: 0; background: none; border-radius: 999px;
+    border: 0; background: none; border-radius: var(--radius-pill);
     padding: 6px 12px;
     text-transform: uppercase; letter-spacing: .08em; font-size: 10px;
 }
@@ -108,7 +117,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 
 .wallpick { display: flex; align-items: center; gap: 6px; text-transform: uppercase; letter-spacing: .08em; font-size: 10px; }
 .wallpick select {
-    border: 1px solid var(--line); border-radius: 999px; background: var(--paper);
+    border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--paper);
     padding: 6px 10px; text-transform: none; letter-spacing: 0; font-size: 12px;
 }
 
@@ -116,7 +125,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .ico {
     display: grid; place-items: center;
     width: 36px; height: 36px;
-    border: 0; border-radius: 50%; background: none;
+    border: 0; border-radius: var(--radius-circle); background: none;
 }
 .ico:hover:not(:disabled) { background: var(--ink-07); }
 .ico:disabled { opacity: .3; cursor: default; }
@@ -130,7 +139,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .export { position: relative; margin-left: 6px; }
 .pill-ink {
     display: flex; align-items: center; gap: 8px;
-    border: 1px solid var(--ink); border-radius: 999px;
+    border: 1px solid var(--ink); border-radius: var(--radius-pill);
     background: var(--ink); color: var(--paper);
     padding: 8px 12px 8px 14px;
     text-transform: uppercase; letter-spacing: .08em; font-size: 10px;
@@ -148,7 +157,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     max-width: calc(100vw - 24px);
     padding: 6px;
     background: var(--paper);
-    border-radius: 18px;
+    border-radius: var(--radius-lg);
     box-shadow: 0 18px 50px var(--black-35);
     transform-origin: top right;
     animation: unfold .32s var(--ease-out);
@@ -157,7 +166,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 @keyframes unfold { from { opacity: 0; transform: translateY(-6px) scale(.97); } }
 .export-menu button {
     display: flex; align-items: center; gap: 12px; width: 100%;
-    border: 0; background: none; border-radius: 12px;
+    border: 0; background: none; border-radius: var(--radius-md);
     padding: 10px 12px; text-align: left;
 }
 .export-menu button:hover, .export-menu button:focus-visible { background: var(--ink-06); outline: none; }
@@ -171,12 +180,12 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     align-self: center;
     display: flex; flex-direction: column; gap: 4px;
     padding: 8px 6px;
-    border-radius: 28px;
+    border-radius: var(--radius-lg);
 }
 .tools button {
     display: flex; flex-direction: column; align-items: center; gap: 4px;
     width: 64px; padding: 9px 4px;
-    border: 0; border-radius: 20px; background: none;
+    border: 0; border-radius: var(--radius-lg); background: none;
     font-size: 9px; text-transform: uppercase; letter-spacing: .08em;
 }
 .tools button svg { width: 24px; height: 24px; }
@@ -189,7 +198,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     grid-row: 2;
     position: relative;
     min-height: 0;
-    border-radius: 22px;
+    border-radius: var(--radius-lg);
     overflow: hidden;
     background: var(--stage-bg);
 }
@@ -209,7 +218,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     position: absolute; left: 0; top: 0;
     border: 1px solid var(--white-90);
     box-shadow: 0 0 0 1px var(--black-55);
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
     pointer-events: none;
     opacity: 0;
     transition: opacity var(--t-fast);
@@ -218,14 +227,14 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .mur[data-picking] .ring { opacity: 0; }
 .hint {
     position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
-    margin: 0; padding: 6px 12px; border-radius: 999px;
+    margin: 0; padding: 6px 12px; border-radius: var(--radius-pill);
     background: var(--black-45); color: var(--white-80);
     font-size: 10px; letter-spacing: .06em; white-space: nowrap;
     pointer-events: none;
 }
 .loading, .toast {
     position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    margin: 0; padding: 10px 16px; border-radius: 999px;
+    margin: 0; padding: 10px 16px; border-radius: var(--radius-pill);
     background: var(--paper); text-transform: uppercase; letter-spacing: .1em; font-size: 10px;
     pointer-events: none;
 }
@@ -238,7 +247,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     grid-column: 1 / -1;
     display: flex; align-items: center; gap: 14px;
     padding: 10px 18px;
-    border-radius: 26px;
+    border-radius: var(--radius-lg);
     min-width: 0;
 }
 .palette {
@@ -249,7 +258,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 }
 .swatch {
     width: 22px; height: 22px; padding: 0;
-    border: 0; border-radius: 50%;
+    border: 0; border-radius: var(--radius-circle);
     background: var(--c);
     box-shadow: inset 0 0 0 1px var(--black-18);
     transition: transform var(--t-fast) var(--ease-out);
@@ -257,12 +266,12 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .swatch:hover { filter: brightness(1.15); }
 .swatch[aria-checked="true"] { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--ink); transform: scale(1.05); }
 .custom input {
-    width: 34px; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 50%;
+    width: 34px; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: var(--radius-circle);
     background: none; cursor: pointer;
 }
 .custom input::-webkit-color-swatch-wrapper { padding: 3px; }
-.custom input::-webkit-color-swatch { border: 0; border-radius: 50%; }
-.custom input::-moz-color-swatch { border: 0; border-radius: 50%; }
+.custom input::-webkit-color-swatch { border: 0; border-radius: var(--radius-circle); }
+.custom input::-moz-color-swatch { border: 0; border-radius: var(--radius-circle); }
 .sliders { display: flex; gap: 16px; flex: 1; min-width: 0; }
 .sliders label {
     display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 80px;
@@ -276,7 +285,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     text-transform: uppercase; letter-spacing: .08em; font-size: 9px; color: var(--muted);
 }
 .lettrage input, .lettrage select {
-    width: 130px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px;
+    width: 130px; padding: 5px 8px; border: 1px solid var(--line); border-radius: var(--radius-sm);
     background: var(--paper); color: var(--ink); font: 13px Arial, sans-serif;
 }
 .free { margin: 0; max-width: 210px; font-size: 10px; line-height: 1.4; color: var(--muted); }
@@ -293,22 +302,22 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
         gap: 8px;
         padding: 8px;
     }
-    .mur-top { flex-wrap: wrap; border-radius: 22px; padding: 8px 10px; gap: 8px; }
+    .mur-top { flex-wrap: wrap; border-radius: var(--radius-lg); padding: 8px 10px; gap: 8px; }
     .mur-name, .wallpick > span, .seg button span, .hint { display: none; }
     .seg { margin-left: auto; }
     .tools {
         grid-row: 3; grid-column: 1;
         flex-direction: row; justify-content: space-between; align-self: stretch;
-        border-radius: 22px; padding: 4px;
+        border-radius: var(--radius-lg); padding: 4px;
     }
     .tools button { width: auto; flex: 1; padding: 7px 2px; }
-    .stagebox { grid-column: 1; grid-row: 2; border-radius: 16px; }
+    .stagebox { grid-column: 1; grid-row: 2; border-radius: var(--radius-md); }
     .dock {
         grid-row: 4;
         flex-wrap: wrap;
         gap: 8px 10px;
         padding: 10px 12px;
-        border-radius: 22px;
+        border-radius: var(--radius-lg);
     }
     .palette { grid-template-columns: none; grid-auto-flow: column; overflow-x: auto; max-width: calc(100% - 92px); padding: 4px 2px; scrollbar-width: none; }
     .palette::-webkit-scrollbar { display: none; }
