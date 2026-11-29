@@ -216,6 +216,9 @@
         let frame = 0;
         let started = false;
         let last = performance.now();
+        let pts = new Float32Array(0);
+        let near = new Float32Array(0);
+        let pack = new Float32Array(0);
 
         const resize = () => {
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -246,9 +249,8 @@
             ctx.lineCap = 'butt';     // clean ends: no darker dot at the joins between pieces
             ctx.lineJoin = 'round';
             const cols = Math.ceil(width / STEP) + 1;
-            const pts = new Float32Array(cols * 2);
-            const near = new Float32Array(cols);
-            const pack = new Float32Array(cols);
+            // buffers reused from frame to frame (no allocation in the loop)
+            if (pts.length < cols * 2) { pts = new Float32Array(cols * 2); near = new Float32Array(cols); pack = new Float32Array(cols); }
             const swell = 1 + sound.swell * 1.5;          // the mid-bass swells the waves
             const grain = sound.grain;
 
@@ -289,10 +291,10 @@
                     ctx.strokeStyle = `rgba(${grey}, ${grey}, ${grey}, ${alpha})`;
                     ctx.lineWidth = .6 + near[k] * .3;
                     // smooth curve: quadratics through the midpoints, joined from piece to piece
-                    const mid = (j) => [(pts[j * 2] + pts[j * 2 + 2]) / 2, (pts[j * 2 + 1] + pts[j * 2 + 3]) / 2];
                     ctx.beginPath();
-                    if (k === 0) ctx.moveTo(pts[0], pts[1]); else ctx.moveTo(...mid(k - 1));
-                    for (let j = k; j < end; j++) ctx.quadraticCurveTo(pts[j * 2], pts[j * 2 + 1], ...mid(j));
+                    if (k === 0) ctx.moveTo(pts[0], pts[1]);
+                    else ctx.moveTo((pts[k * 2 - 2] + pts[k * 2]) / 2, (pts[k * 2 - 1] + pts[k * 2 + 1]) / 2);
+                    for (let j = k; j < end; j++) ctx.quadraticCurveTo(pts[j * 2], pts[j * 2 + 1], (pts[j * 2] + pts[j * 2 + 2]) / 2, (pts[j * 2 + 1] + pts[j * 2 + 3]) / 2);
                     if (end === cols - 1) ctx.lineTo(pts[end * 2], pts[end * 2 + 1]);
                     ctx.stroke();
                 }
