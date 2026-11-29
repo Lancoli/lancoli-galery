@@ -7,6 +7,8 @@
     <title>Lancoli — Atelier · Feuillets</title>
     <!-- workshop page: the transition is tuned here, it is not part of the visit -->
     <meta name="robots" content="noindex">
+    <meta name="description" content="Atelier de Lancoli : réglage de la transition en feuillets qui relie les pages du site.">
+    <meta property="og:image" content="https://lancoli.fr/assets/share/lancoli.webp">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="stylesheet" href="css/lancoli.css">
     <link rel="stylesheet" href="css/leaflets.css">
@@ -159,6 +161,7 @@
     <script src="js/leaflets.js" defer></script>
     <script>
         // Workshop: each slider drives a Leaflets setting or a variable of leaflets.css.
+        addEventListener('DOMContentLoaded', () => {
         const leaflets = Leaflets();
         const chapters = [
             ['Chapitre I · Atelier', 'La <em>galerie</em>', 'La galerie'],
@@ -256,6 +259,7 @@
             if (frozen[0] === 'reveal') show(1);
             leaflets.still(frozen[0], Number(frozen[1]), chapters[1][2]);
         }
+        });
     </script>
     <!-- retours:debut --><script src="retours/retours-config.js"></script><script src="retours/retours.js" defer></script><!-- retours:fin -->
 </body>
