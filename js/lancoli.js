@@ -192,8 +192,8 @@
         const ctx = canvas.getContext('2d');
 
         const GAP = 19;             // average gap between two lines (px)
-        const STEP = 7;             // horizontal step of the trace (px)
-        const CHUNK = 5;            // points per drawn piece (the ink varies from piece to piece)
+        const STEP = 10;            // horizontal step of the trace (px)
+        const CHUNK = 8;            // points per drawn piece (the ink varies from piece to piece)
         const SIGMA = 80;           // reach of the cursor's influence (Gaussian, px)
         const PUSH = 11;            // maximum spread of the lines around the cursor (px)
         // the swells: amplitude (px), wave number, speed, phase shift per line
