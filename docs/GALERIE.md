@@ -40,3 +40,23 @@ It appears in the scene (poster or object) and is a door to the products. Derive
 Beside N0–N3 (presentability), the Galerie needs a **product track**: a product exists, is photographed,
 priced, orderable, delivered. To be added as its own milestone tab in HAL (ticket), not mixed into N0–N3.
 The whole infrastructure exists to serve the product side.
+
+## The place to be (2026-11-30, second part)
+
+The Galerie must **help sell value**: very clean, every interaction puts the content forward.
+It is the place you would like to know in real life: style, animation, dubstep sets, a lot going on.
+
+- **Bridges to the other sites, without leaving the Galerie**: gold records on the walls lead back to the Studio;
+  a Studio simulator inside the Galerie (as HAL does), Lancoli radio, turntables.
+  What HAL provides can later be transcribed here through gateways and interfaces.
+- **Leaving Home** gets a place on the wall; its form is still open (**?** a piece with bones, with motherboards).
+
+## Start slow
+
+1. Frames on a wall, the toolbox, the boombox. Nothing else.
+2. **Reuse, never twice**: the boombox already exists in Three.js (`js/horla.js`, `MODELS.boombox`); extract it
+   into a shared module rather than rebuilding it.
+3. Everything else is a **placeholder box** on the wall, behind a feature flag that is off by default, the way
+   LancoliStudio does it (`FEATURE_*` in `.env`, `js/config.template.js`): off means hidden, or a sober
+   "coming" box, never a broken door. First flags: `GALERIE_STUDIO`, `GALERIE_RADIO`, `GALERIE_PLATINES`,
+   `GALERIE_LEAVING_HOME`, `GALERIE_KIT`.
