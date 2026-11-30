@@ -68,3 +68,4 @@ It is the place you would like to know in real life: style, animation, dubstep s
 - The previous home is kept as a hidden copy: `ancien.html` (noindex, linked from nowhere). The other pages stay
   as they are and are imported onto the wall one at a time.
 - Collections use the site's own images (Leaving home stills, covers) until the owner's photos arrive.
+- The mural behind the frames is generated from HTML: `node tools/fresque.mjs` renders `ancien.html`'s hero to `assets/mur/fresque.png`; the scene sprays it on the wall. Edit the HTML, run again.

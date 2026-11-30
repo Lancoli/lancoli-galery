@@ -146,8 +146,50 @@ const softShadow = paint(128, 128, (g, w, h) => {
 });
 
 // ---------- The room ----------
+// Plaster relief: a height field (trowel strokes + fine grain) turned into a normal map, and a roughness map
+// where the trowel polished the plaster. Shared by the wall and the paint, so the mural follows the wall.
+const HSIZE = 512;
+const height = new Float32Array(HSIZE * HSIZE);
+{
+    const lattice = (n) => { const a = new Float32Array(n * n); for (let i = 0; i < a.length; i++) a[i] = rand(); return a; };
+    const octaves = [[8, .5], [32, .3], [128, .2]].map(([n, amp]) => ({ n, amp, v: lattice(n) }));
+    for (let y = 0; y < HSIZE; y++) for (let x = 0; x < HSIZE; x++) {
+        let h = 0;
+        for (const o of octaves) {
+            const fx = x / HSIZE * o.n, fy = y / HSIZE * o.n;
+            const x0 = Math.floor(fx), y0 = Math.floor(fy), tx = fx - x0, ty = fy - y0;
+            const at = (i, j) => o.v[((j % o.n) * o.n) + (i % o.n)];
+            const sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty);
+            const top = at(x0, y0) + (at(x0 + 1, y0) - at(x0, y0)) * sx;
+            const bottom = at(x0, y0 + 1) + (at(x0 + 1, y0 + 1) - at(x0, y0 + 1)) * sx;
+            h += (top + (bottom - top) * sy) * o.amp;
+        }
+        height[y * HSIZE + x] = h;
+    }
+}
+const mapFrom = (pixel) => {
+    const c = document.createElement('canvas');
+    c.width = c.height = HSIZE;
+    const g = c.getContext('2d');
+    const img = g.createImageData(HSIZE, HSIZE);
+    for (let y = 0; y < HSIZE; y++) for (let x = 0; x < HSIZE; x++) img.data.set(pixel(x, y), (y * HSIZE + x) * 4);
+    g.putImageData(img, 0, 0);
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    return tex;
+};
+const H = (x, y) => height[((y + HSIZE) % HSIZE) * HSIZE + ((x + HSIZE) % HSIZE)];
+const plasterNormal = mapFrom((x, y) => {
+    const dx = (H(x + 1, y) - H(x - 1, y)) * 6, dy = (H(x, y + 1) - H(x, y - 1)) * 6;
+    const len = Math.hypot(dx, dy, 1);
+    return [(-dx / len * .5 + .5) * 255, (dy / len * .5 + .5) * 255, (1 / len * .5 + .5) * 255, 255];
+});
+// three reads roughness from the green channel: polished ridges (high) shine, hollows stay matte
+const plasterRough = mapFrom((x, y) => { const r = 255 * (.98 - Math.max(0, H(x, y) - .55) * 1.6); return [r, r, r, 255]; });
+for (const tex of [plasterNormal, plasterRough]) tex.repeat.set(34, 3.8);
+
 const WALL_W = 40;
-const wall = new THREE.Mesh(new THREE.PlaneGeometry(WALL_W, 4.4), new THREE.MeshStandardMaterial({ map: plaster, roughness: .95 }));
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(WALL_W, 4.4), new THREE.MeshStandardMaterial({ map: plaster, roughness: 1, roughnessMap: plasterRough, normalMap: plasterNormal, normalScale: new THREE.Vector2(.32, .32) }));
 wall.position.set(2, 2.2, 0);
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(WALL_W, 8), new THREE.MeshStandardMaterial({ map: planks, roughness: .7, metalness: .05 }));
 floor.rotation.x = -Math.PI / 2;
@@ -169,6 +211,59 @@ spot(-.72, 3.3, -.72, 1.9, 12);
 spot(.1, 3.3, .1, 2.1, 14);
 spot(.92, 3.3, .92, 2, 10);
 spot(1.95, 3.3, 1.95, .8, 9);
+
+// ---------- The mural: ancien.html rendered by tools/fresque.mjs, sprayed on the wall ----------
+// Edges dissolved like an aerosol (soft overspray + speckles), a few worn holes; the paint is a little glossier
+// than the plaster and keeps its relief.
+const MURAL = { w: 4.4, h: 2.75, x: .1, y: 1.95 };
+const muralMat = new THREE.MeshStandardMaterial({
+    transparent: true, roughness: .62, normalMap: plasterNormal, normalScale: new THREE.Vector2(.32, .32),
+    polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false
+});
+const mural = new THREE.Mesh(new THREE.PlaneGeometry(MURAL.w, MURAL.h), muralMat);
+mural.position.set(MURAL.x, MURAL.y, .001);
+mural.receiveShadow = true;
+scene.add(mural);
+// the normal map repeats with the wall's density so both reliefs line up
+muralMat.normalMap = plasterNormal.clone();
+muralMat.normalMap.repeat.set(34 * MURAL.w / 40, 3.8 * MURAL.h / 4.4);
+muralMat.normalMap.needsUpdate = true;
+new THREE.ImageLoader().load('assets/mur/fresque.png', (image) => {
+    const W = 2048, Hh = Math.round(W * image.height / image.width);
+    const c = document.createElement('canvas');
+    c.width = W; c.height = Hh;
+    const g = c.getContext('2d');
+    // the aerosol mask: a soft rounded field broken up by speckles
+    const mask = document.createElement('canvas');
+    mask.width = W; mask.height = Hh;
+    const m = mask.getContext('2d');
+    const grad = m.createRadialGradient(W / 2, Hh / 2, Hh * .2, W / 2, Hh / 2, W * .55);
+    grad.addColorStop(0, 'rgba(0,0,0,1)');
+    grad.addColorStop(.7, 'rgba(0,0,0,.9)');
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    m.fillStyle = grad;
+    m.fillRect(0, 0, W, Hh);
+    m.globalCompositeOperation = 'destination-out';
+    for (let i = 0; i < 26000; i++) {
+        const x = rand() * W, y = rand() * Hh;
+        const edge = Math.hypot((x - W / 2) / (W / 2), (y - Hh / 2) / (Hh / 2));
+        if (rand() < edge * .8) { m.globalAlpha = .4 + rand() * .6; m.beginPath(); m.arc(x, y, .6 + rand() * 2.2, 0, 7); m.fill(); }
+    }
+    // a few worn patches where the plaster shows again
+    for (let i = 0; i < 14; i++) { m.globalAlpha = .25; m.filter = 'blur(6px)'; m.beginPath(); m.arc(rand() * W, rand() * Hh, 8 + rand() * 30, 0, 7); m.fill(); }
+    m.filter = 'none'; m.globalAlpha = 1;
+    // overspray: a blurred, fainter pass under the sharp one
+    g.filter = 'blur(5px)'; g.globalAlpha = .45; g.drawImage(image, 0, 0, W, Hh);
+    g.filter = 'saturate(2.2) contrast(1.15)'; g.globalAlpha = .95; g.drawImage(image, 0, 0, W, Hh); g.filter = 'none';
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = 'destination-in';
+    g.drawImage(mask, 0, 0);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    muralMat.map = tex;
+    muralMat.needsUpdate = true;
+});
 
 // ---------- Frames ----------
 const frameMat = new THREE.MeshPhysicalMaterial({ color: 0x141414, roughness: .42, metalness: 0, clearcoat: .35, clearcoatRoughness: .4 });
