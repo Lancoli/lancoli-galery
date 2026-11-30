@@ -53,14 +53,26 @@ for (const page of pages) {
     }
 }
 
-// 3b. keys used from the scripts: t('key')
+// 3b. keys used from the scripts (js/*.js and inline scripts of the pages): t('key')
+//     A key built dynamically, t('lab.range.' + n), declares a prefix: every key that starts with it counts as used.
+//     It must match at least one key, otherwise the prefix itself is reported.
+const prefixes = new Map();
+const scan = (source, label) => {
+    for (const match of source.matchAll(/\bt\(\s*(['"`])([\w.]+)\1\s*(\+)?/g)) {
+        if (match[3]) { prefixes.set(match[2], label); continue; }
+        used.add(match[2]);
+        if (!(match[2] in fr)) errors.push(`${label}: unknown key "${match[2]}"`);
+    }
+};
 const jsDir = path.join(root, 'js');
 for (const name of fs.readdirSync(jsDir).filter((file) => file.endsWith('.js'))) {
-    const source = fs.readFileSync(path.join(jsDir, name), 'utf8');
-    for (const match of source.matchAll(/\bt\(\s*['"`]([\w.]+)['"`]/g)) {
-        used.add(match[1]);
-        if (!(match[1] in fr)) errors.push(`js/${name}: unknown key "${match[1]}"`);
-    }
+    scan(fs.readFileSync(path.join(jsDir, name), 'utf8'), `js/${name}`);
+}
+for (const page of pages) scan(fs.readFileSync(path.join(root, page), 'utf8'), page);
+for (const [prefix, label] of prefixes) {
+    const hits = Object.keys(fr).filter((key) => key.startsWith(prefix));
+    if (!hits.length) errors.push(`${label}: no key starts with the dynamic prefix "${prefix}"`);
+    hits.forEach((key) => used.add(key));
 }
 
 // 5. i18n/*.json, exported from the dictionaries, are up to date
