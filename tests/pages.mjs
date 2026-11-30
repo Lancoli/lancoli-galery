@@ -1,0 +1,53 @@
+#!/usr/bin/env node
+/**
+ * Page hygiene: every page declares lang, viewport, description and a title;
+ * DOM ids are unique per page; every data-i18n key used by a page exists in
+ * fr.js and en.js; every sitemap URL maps to a real page; robots.txt points at
+ * the sitemap.
+ * Usage: node tests/pages.mjs
+ */
+import { readFileSync, readdirSync, existsSync } from 'fs';
+import { join, dirname } from 'path';
+import { fileURLToPath } from 'url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+let failed = 0;
+let checks = 0;
+const check = (ok, msg) => { checks++; if (!ok) { failed++; console.error('  ✗ ' + msg); } };
+
+const read = (f) => readFileSync(join(ROOT, f), 'utf8');
+const keysOf = (f) => new Set([...read(f).matchAll(/['"]([\w.-]+)['"]\s*:/g)].map((m) => m[1]));
+const fr = keysOf('js/i18n/fr.js');
+const en = keysOf('js/i18n/en.js');
+
+const pages = readdirSync(ROOT).filter((f) => f.endsWith('.html'));
+for (const page of pages) {
+  const html = read(page).replace(/<!--[\s\S]*?-->/g, '');
+  check(/<html[^>]*\blang="[a-z]{2}"/.test(html), `${page}: <html lang> missing`);
+  check(/<meta[^>]+name="viewport"/.test(html), `${page}: viewport meta missing`);
+  check(/<title>[^<]+<\/title>/.test(html), `${page}: empty or missing <title>`);
+  check(/<meta[^>]+name="description"[^>]+content="[^"]+"/.test(html), `${page}: meta description missing`);
+
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
+  check(dup.length === 0, `${page}: duplicate ids ${[...new Set(dup)].join(', ')}`);
+
+  for (const m of html.matchAll(/data-i18n(?:-[a-z]+)?="([\w.-]+)"/g)) {
+    check(fr.has(m[1]), `${page}: key "${m[1]}" missing in fr.js`);
+    check(en.has(m[1]), `${page}: key "${m[1]}" missing in en.js`);
+  }
+}
+console.log(`  ${pages.length} pages, ${checks} checks`);
+
+// sitemap ↔ pages
+const urls = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+for (const u of urls) {
+  const file = new URL(u).pathname.replace(/^\//, '') || 'index.html';
+  check(existsSync(join(ROOT, file)), `sitemap: ${u} has no file`);
+}
+check(new Set(urls).size === urls.length, 'sitemap: duplicate URLs');
+check(/Sitemap:\s*\S+sitemap\.xml/i.test(read('robots.txt')), 'robots.txt: no Sitemap line');
+console.log(`  ${urls.length} sitemap URLs`);
+
+if (failed) { console.error(`${failed} failure(s)`); process.exit(1); }
+console.log('pages: OK');
