@@ -2,6 +2,11 @@
     /* Display face: system sans (THEME T2, no serif) */
     --font-display: system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-text: Arial, Helvetica, sans-serif;
+    /* Fluid title sizes: each clamp() declared once, titles use the token */
+    --fs-fluid-s: clamp(22px, 2.8vw, 36px);
+    --fs-fluid-m: clamp(38px, 5vw, 64px);
+    --fs-fluid-l: clamp(56px, 10vw, 150px);
+    --fs-fluid-xl: clamp(88px, 13.5vw, 220px);
     /* Font sizes */
     --fs-xs: 10px;
     --fs-s: 12px;
@@ -338,7 +343,7 @@ main.page {
 }
 
 .curtain-label {
-    font: italic 600 clamp(32px, 6vw, 72px) var(--font-display);
+    font: italic 600 var(--fs-fluid-m) var(--font-display);
     letter-spacing: var(--ls-tight);
     opacity: 0;
     transform: translateY(20px);
@@ -442,7 +447,7 @@ header.is-stuck {
 }
 
 header.is-stuck .logo {
-    font-size: clamp(26px, 3vw, 34px)
+    font-size: var(--fs-fluid-s)
 }
 
 html.film header {
@@ -471,7 +476,7 @@ footer {
 }
 
 .logo {
-    font-size: clamp(36px, 5vw, 62px);
+    font-size: var(--fs-fluid-m);
     font-weight: 900;
     letter-spacing: var(--ls-tight);
     line-height: .8
@@ -603,7 +608,7 @@ nav a[aria-current="page"]::after {
 }
 
 .threshold h1 {
-    font-size: clamp(82px, 13vw, 190px);
+    font-size: var(--fs-fluid-xl);
     letter-spacing: var(--ls-tight);
     line-height: .78;
     margin: 22px 0 0;
@@ -644,7 +649,7 @@ nav a[aria-current="page"]::after {
 }
 
 .threshold-intro .threshold-lede {
-    font: italic 600 clamp(20px, 2.2vw, 28px) / 1.15 var(--font-display);
+    font: italic 600 var(--fs-fluid-s) / 1.15 var(--font-display);
     letter-spacing: var(--ls-tight);
     max-width: none;
     color: var(--ink)
@@ -937,7 +942,7 @@ a.atelier strong::after {
 }
 
 .chapter-hero h1 {
-    font: 600 clamp(64px, 10vw, 150px) / .85 var(--font-display);
+    font: 600 var(--fs-fluid-l) / .85 var(--font-display);
     letter-spacing: var(--ls-tight);
     margin: 18px 0 0
 }
@@ -1292,7 +1297,7 @@ a.atelier strong::after {
 }
 
 .contact h1 {
-    font: 600 clamp(46px, 7vw, 88px) / .95 var(--font-display);
+    font: 600 var(--fs-fluid-l) / .95 var(--font-display);
     letter-spacing: var(--ls-tight);
     margin: 22px 0
 }
@@ -1327,7 +1332,7 @@ a.atelier strong::after {
     align-items: baseline;
     gap: 16px;
     margin-top: 10px;
-    font: 600 clamp(44px, 8vw, 120px) / .95 var(--font-display);
+    font: 600 var(--fs-fluid-l) / .95 var(--font-display);
     letter-spacing: var(--ls-tight)
 }
 
@@ -1561,7 +1566,7 @@ a.project-card:focus-visible {
 }
 
 .project-body h3 {
-    font: 600 clamp(38px, 4.6vw, 64px) / .9 var(--font-display);
+    font: 600 var(--fs-fluid-m) / .9 var(--font-display);
     letter-spacing: var(--ls-tight);
     margin: 12px 0 16px
 }
@@ -1769,7 +1774,7 @@ main.horla input {
 }
 
 .horla-intro h1 {
-    font: 600 clamp(88px, 13.5vw, 220px) / .78 var(--font-display);
+    font: 600 var(--fs-fluid-xl) / .78 var(--font-display);
     letter-spacing: var(--ls-tight);
     margin: 20px 0 30px
 }
@@ -1789,7 +1794,7 @@ main.horla input {
 .horla-intro .horla-lead {
     max-width: none;
     margin-bottom: 14px;
-    font: italic 600 clamp(20px, 2.2vw, 30px) / 1.15 var(--font-display);
+    font: italic 600 var(--fs-fluid-s) / 1.15 var(--font-display);
     letter-spacing: var(--ls-tight);
     color: var(--ink)
 }
@@ -2153,7 +2158,7 @@ html.horla-live .horla-world {
 }
 
 .timeline-title {
-    font: 600 clamp(26px, 3vw, 40px) / 1 var(--font-display);
+    font: 600 var(--fs-fluid-s) / 1 var(--font-display);
     letter-spacing: var(--ls-tight)
 }
 
@@ -2465,7 +2470,7 @@ html.no-gl .stop {
 }
 
 .file h2 {
-    font: 600 clamp(44px, 6vw, 68px) / .9 var(--font-display);
+    font: 600 var(--fs-fluid-m) / .9 var(--font-display);
     letter-spacing: var(--ls-tight);
     margin: 28px 0 16px
 }
@@ -2601,7 +2606,7 @@ html.no-gl .stop {
 }
 
 .paper h2 {
-    font-size: clamp(40px, 5vw, 56px);
+    font-size: var(--fs-fluid-m);
     margin: 22px 0 18px
 }
 
@@ -2722,7 +2727,7 @@ html.no-gl .stop {
     }
 
     .horla-intro h1 {
-    font-size: clamp(64px, 21vw, 110px);
+    font-size: var(--fs-fluid-l);
         margin: 12px 0 16px
     }
 
@@ -2859,7 +2864,7 @@ html.no-gl .stop {
 }
 
 .act-head h2 {
-    font: 600 clamp(40px, 4.4vw, 60px) / .9 var(--font-display);
+    font: 600 var(--fs-fluid-m) / .9 var(--font-display);
     letter-spacing: var(--ls-tight);
     margin: 14px 0 18px
 }
@@ -2989,7 +2994,7 @@ html.no-gl .stop {
 .epilogue p {
     max-width: 18em;
     margin: 28px 0 0;
-    font: 600 clamp(34px, 4.6vw, 64px) / 1 var(--font-display);
+    font: 600 var(--fs-fluid-m) / 1 var(--font-display);
     letter-spacing: var(--ls-tight)
 }
 
@@ -3663,7 +3668,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
 }
 
 .worlds-intro h2 {
-    font: 600 clamp(56px, 10vw, 136px) / .86 var(--font-display);
+    font: 600 var(--fs-fluid-l) / .86 var(--font-display);
     letter-spacing: var(--ls-tight);
     margin: 0
 }
@@ -3682,7 +3687,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
 }
 
 .worlds .project-body h3 {
-    font-size: clamp(34px, 4vw, 56px)
+    font-size: var(--fs-fluid-m)
 }
 
 .worlds-intro p {
@@ -3874,7 +3879,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
 }
 
 .support-body h3 {
-    font: 600 clamp(32px, 3.4vw, 44px) / .95 var(--font-display);
+    font: 600 var(--fs-fluid-s) / .95 var(--font-display);
     letter-spacing: var(--ls-tight);
     margin: 12px 0 14px
 }
@@ -3921,7 +3926,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
 .manifesto blockquote {
     max-width: 21em;
     margin: 36px 0 48px;
-    font: 600 clamp(30px, 4.4vw, 60px) / 1 var(--font-display);
+    font: 600 var(--fs-fluid-m) / 1 var(--font-display);
     letter-spacing: var(--ls-tight)
 }
 
@@ -4366,7 +4371,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
 }
 
 .stance-list h3 {
-    font: 600 clamp(26px, 2.6vw, 34px) / .95 var(--font-display);
+    font: 600 var(--fs-fluid-s) / .95 var(--font-display);
     letter-spacing: var(--ls-tight);
     margin: 0 0 14px
 }
@@ -4397,7 +4402,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
 
 .stance .stance-lede {
     max-width: 16em;
-    font: italic 600 clamp(22px, 2.6vw, 34px) / 1.1 var(--font-display);
+    font: italic 600 var(--fs-fluid-s) / 1.1 var(--font-display);
     letter-spacing: var(--ls-tight);
     color: var(--ink)
 }
@@ -4499,7 +4504,7 @@ html.film--lyon .act-head h2 {
     font-weight: 900;
     font-style: italic;
     text-transform: uppercase;
-    font-size: clamp(32px, 3.4vw, 46px);
+    font-size: var(--fs-fluid-s);
     letter-spacing: var(--ls-tight);
     color: var(--tint);
     rotate: -3deg;
@@ -4657,7 +4662,7 @@ html.film .micro figcaption strong {
 
 /* same typeface as the logo and the tale titles */
 .pass-body h2 {
-    font: 900 clamp(40px, 6vw, 84px) / .88 var(--font-text);
+    font: 900 var(--fs-fluid-m) / .88 var(--font-text);
     letter-spacing: var(--ls-tight);
     margin: 16px 0 20px
 }
