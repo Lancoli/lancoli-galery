@@ -3,6 +3,11 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const t = (key, fallback) => (window.lancoliT ? window.lancoliT(key) : fallback);
 const flags = window.GALERIE_FLAGS || {};
@@ -47,7 +52,9 @@ try {
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1;
+renderer.toneMappingExposure = .9;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 stage.appendChild(renderer.domElement);
 const canvas = renderer.domElement;
 
@@ -57,11 +64,42 @@ scene.background = new THREE.Color(0xe6eaee);
 scene.fog = new THREE.Fog(0xe6eaee, 7, 16);
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
 scene.environmentIntensity = .55;
-scene.add(new THREE.HemisphereLight(0xe4ecff, 0xb9b4aa, 1.5));
-const daylight = new THREE.DirectionalLight(0xdde8ff, 1.1);
-daylight.position.set(4, 6, 5);
-scene.add(daylight);
-const camera = new THREE.PerspectiveCamera(38, 1, .05, 40);
+scene.add(new THREE.HemisphereLight(0xe4ecff, 0xb9b4aa, 1.1));
+
+// The sun through a tall window off frame on the left (idea and dust shader from Hal's atelier theme):
+// a spot projecting the window's mullions on the wall, with real soft shadows of the frames.
+const windowCookie = (() => {
+    const c = document.createElement('canvas');
+    c.width = c.height = 256;
+    const g = c.getContext('2d');
+    g.fillStyle = '#000'; g.fillRect(0, 0, 256, 256);
+    g.filter = 'blur(3px)';
+    g.fillStyle = '#fff';
+    for (let col = 0; col < 2; col++) for (let row = 0; row < 3; row++) g.fillRect(58 + col * 72, 30 + row * 66, 64, 58);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+})();
+const sun = new THREE.SpotLight(0xfff4e6, 70, 20, .42, .35, 1);
+sun.position.set(-4.5, 3.9, 3.4);
+sun.target.position.set(-.1, 1.7, 0);
+sun.map = windowCookie;
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.bias = -.0004;
+sun.shadow.normalBias = .02;
+sun.shadow.radius = 6;
+scene.add(sun, sun.target);
+// cool sky fill from the front, a soft shadow of its own
+const sky = new THREE.DirectionalLight(0xd6e3ff, .7);
+sky.position.set(1.5, 4, 6);
+sky.castShadow = true;
+sky.shadow.mapSize.set(1024, 1024);
+Object.assign(sky.shadow.camera, { left: -3, right: 4.5, top: 3.5, bottom: -.5, near: 1, far: 15 });
+sky.shadow.radius = 8;
+sky.shadow.bias = -.0005;
+scene.add(sky);
+const camera = new THREE.PerspectiveCamera(38, 1, .15, 30);
 
 // ---------- Procedural textures (canvas), replaced by Blender bakes later ----------
 const paint = (w, h, draw) => {
@@ -116,6 +154,7 @@ floor.rotation.x = -Math.PI / 2;
 floor.position.set(2, 0, 4);
 const skirting = new THREE.Mesh(new THREE.BoxGeometry(WALL_W, .1, .02), new THREE.MeshStandardMaterial({ color: 0xe9eaea, roughness: .6 }));
 skirting.position.set(2, .05, .01);
+wall.receiveShadow = floor.receiveShadow = true;
 scene.add(wall, floor, skirting);
 
 // gallery spots: a warm key per zone, soft edges
@@ -132,7 +171,7 @@ spot(.92, 3.3, .92, 2, 10);
 spot(1.95, 3.3, 1.95, .8, 9);
 
 // ---------- Frames ----------
-const frameMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: .35, metalness: .2 });
+const frameMat = new THREE.MeshPhysicalMaterial({ color: 0x141414, roughness: .42, metalness: 0, clearcoat: .35, clearcoatRoughness: .4 });
 const matMat = new THREE.MeshStandardMaterial({ color: 0xf1ece2, roughness: .9 });
 const loader = new THREE.TextureLoader();
 const frames = SLOTS.map((slot, index) => {
@@ -147,15 +186,17 @@ const frames = SLOTS.map((slot, index) => {
     outer.position.z = .015;
     const mat = new THREE.Mesh(new THREE.PlaneGeometry(w + margin * 2, h + margin * 2), matMat);
     mat.position.z = .031;
-    const photoMat = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: .6 });
+    const photoMat = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: .85, envMapIntensity: .2 });
     const photo = new THREE.Mesh(new THREE.PlaneGeometry(w, h), photoMat);
     photo.position.z = .032;
-    const glass = new THREE.Mesh(new THREE.PlaneGeometry(w + margin * 2, h + margin * 2), new THREE.MeshPhysicalMaterial({ transparent: true, opacity: .06, roughness: .05, metalness: 0, color: 0xffffff }));
+    const glass = new THREE.Mesh(new THREE.PlaneGeometry(w + margin * 2, h + margin * 2), new THREE.MeshPhysicalMaterial({ transparent: true, opacity: .035, roughness: .02, metalness: 0, clearcoat: 1, color: 0xffffff, envMapIntensity: 1 }));
     glass.position.z = .034;
+    outer.castShadow = true;
+    shadow.material.opacity = .5;
     group.add(shadow, outer, mat, photo, glass);
     scene.add(group);
     const reach = Math.max(w, h) * 2.4 + .35;
-    return { group, photoMat, aspect: w / h, stop: { kind: 'frame', index, pos: [slot.x + reach * .35, slot.y - .08, reach], look: [slot.x, slot.y, 0] } };
+    return { group, photoMat, aspect: w / h, stop: { kind: 'frame', index, pos: [slot.x + reach * .3, slot.y - .06, reach * .8], look: [slot.x, slot.y, 0] } };
 });
 
 const fit = (texture, aspect) => {
@@ -175,7 +216,7 @@ const showCollection = (name) => {
             fit(texture, frame.aspect);
             frame.photoMat.map?.dispose();
             frame.photoMat.map = texture;
-            frame.photoMat.color.set(0xffffff);
+            frame.photoMat.color.set(0xc8c8c8);
             frame.photoMat.needsUpdate = true;
         });
     });
@@ -191,6 +232,8 @@ const boom = window.LancoliBoombox.build(THREE);
 boom.group.scale.setScalar(.17);
 boom.group.position.set(1.95, .62 + .2, .35);
 boom.group.rotation.y = -.18;
+boom.group.traverse((o) => { o.castShadow = true; });
+plinth.castShadow = plinth.receiveShadow = true;
 scene.add(boom.group);
 
 // ---------- Toolbox: a wooden crate on the floor ----------
@@ -205,6 +248,7 @@ const posts = [-.27, .27].map((x) => { const p = new THREE.Mesh(new THREE.BoxGeo
 crate.add(crateBody, handle, ...posts);
 crate.position.set(2.75, 0, .55);
 crate.rotation.y = -.35;
+crate.traverse((o) => { o.castShadow = o.receiveShadow = true; });
 scene.add(crate);
 
 // ---------- Plants: sober organic silhouettes, waiting for Blender ----------
@@ -229,6 +273,7 @@ const plant = (x, z, height) => {
         g.add(stem, leaf);
     }
     g.position.set(x, 0, z);
+    g.traverse((o) => { o.castShadow = true; });
     scene.add(g);
 };
 plant(-1.45, .45, 1.3);
@@ -254,9 +299,40 @@ const placeholderStops = PLACEHOLDERS.map((p, i) => {
     return stop;
 });
 
+// ---------- Dust in the light (shader from Hal's atelier theme, scaled to the room) ----------
+const DUST = 900;
+const dustPos = new Float32Array(DUST * 3);
+const dustPh = new Float32Array(DUST);
+for (let i = 0; i < DUST; i++) {
+    dustPos.set([-2.6 + rand() * 6, .2 + rand() * 3.4, .1 + rand() * 2.6], i * 3);
+    dustPh[i] = rand() * 100;
+}
+const dustGeo = new THREE.BufferGeometry();
+dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+dustGeo.setAttribute('aPh', new THREE.BufferAttribute(dustPh, 1));
+const dustTime = { value: 0 };
+const dust = new THREE.Points(dustGeo, new THREE.ShaderMaterial({
+    uniforms: { uT: dustTime, uCol: { value: new THREE.Color(0xfffaf0) } },
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: /* glsl */`
+        attribute float aPh; uniform float uT; varying float vA;
+        void main() {
+            vec3 p = position + vec3(sin(uT * .13 + aPh) * .12, sin(uT * .09 + aPh * 1.7) * .1 - mod(uT * .012 + aPh, 1.) * .08, cos(uT * .11 + aPh) * .12);
+            vec4 mv = modelViewMatrix * vec4(p, 1.);
+            gl_Position = projectionMatrix * mv;
+            gl_PointSize = (1. + fract(aPh * 7.3) * 2.4) * 2.2 / -mv.z;
+            vA = (.25 + .75 * pow(.5 + .5 * sin(uT * .7 + aPh * 3.), 3.)) * .55;
+        }`,
+    fragmentShader: /* glsl */`
+        uniform vec3 uCol; varying float vA;
+        void main() { float d = length(gl_PointCoord - .5); gl_FragColor = vec4(uCol, vA * (1. - smoothstep(.1, .5, d))); }`
+}));
+dust.frustumCulled = false;
+scene.add(dust);
+
 // ---------- Stops: the places on the wall ----------
 const STOPS = [
-    { kind: 'wall', pos: [2.4, 1.15, 3.6], look: [.15, 1.9, 0] },
+    { kind: 'wall', pos: [1.75, 1.2, 2.55], look: [.1, 1.95, 0] },
     ...frames.map((f) => f.stop),
     { kind: 'boombox', pos: [2.6, 1.2, 1.9], look: [1.95, .82, .35] },
     { kind: 'toolbox', pos: [3.3, 1, 1.6], look: [2.75, .25, .55] },
@@ -350,9 +426,22 @@ addEventListener('keydown', (event) => {
 document.querySelectorAll('[data-collection]').forEach((b) => b.addEventListener('click', () => showCollection(b.dataset.collection)));
 
 // ---------- Loop ----------
+// ---------- Post: short, strong ambient occlusion, then a pronounced depth of field ----------
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const gtao = new GTAOPass(scene, camera, 1, 1);
+gtao.updateGtaoMaterial({ radius: .16, distanceExponent: 1.2, thickness: .35, distanceFallOff: .6, scale: 2, samples: 16 });
+gtao.blendIntensity = 1.4;
+gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 4, normalPhi: 6, radius: 6, rings: 2, samples: 16 });
+composer.addPass(gtao);
+const bokeh = new BokehPass(scene, camera, { focus: 2.5, aperture: .0045, maxblur: .007 });
+composer.addPass(bokeh);
+composer.addPass(new OutputPass());
+
 const resize = () => {
     const w = stage.clientWidth, h = stage.clientHeight;
     renderer.setSize(w, h, false);
+    composer.setSize(w, h);
     camera.aspect = w / h;
     // narrow screens step back so the wall still fits
     camera.fov = w / h < 1 ? 62 : 42;
@@ -374,7 +463,10 @@ renderer.setAnimationLoop(() => {
     BOUNDS.clampPoint(controls.target, controls.target);
     controls.update();
     if (STOPS[current].kind === 'boombox') boom.reels.forEach((reel) => { reel.rotation.z -= dt * 3; });
-    renderer.render(scene, camera);
+    if (!reduceMotion) dustTime.value += dt;
+    // focus on what the visitor looks at
+    bokeh.uniforms.focus.value = camera.position.distanceTo(controls.target);
+    composer.render(dt);
 });
 
 showCollection('leaving');
