@@ -595,7 +595,7 @@ nav a[aria-current="page"]::after {
     letter-spacing: var(--ls-tight)
 }
 
-/* the title and the CTA sit just above the row of tiles */
+/* the title and the CTA, right above the intro */
 .threshold-hero {
     display: flex;
     justify-content: space-between;
@@ -624,10 +624,6 @@ nav a[aria-current="page"]::after {
     width: 230px;
     height: 230px;
     margin: 0 -10px -24px 0
-}
-
-.threshold .gallery {
-    --tile-gap: 10px
 }
 
 .threshold-intro {
@@ -953,86 +949,6 @@ a.atelier strong::after {
     margin: 0 0 8px auto;
     line-height: 1.5;
     color: var(--disabled-text)
-}
-
-/* ---------- Gallery tiles (chapter I) ---------- */
-
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: var(--tile-gap, 7px)
-}
-
-.tile {
-    position: relative;
-    overflow: hidden;
-    /* thinner than its column: the row breathes */
-    justify-self: center;
-    width: 70%;
-    aspect-ratio: .44/1;
-    background: linear-gradient(145deg, var(--a), var(--b));
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-    transition: transform var(--t-slow) var(--ease-out)
-}
-
-/* a cover blurred until it is only a gradient, for the tiles that carry one (--img):
-   a 128 px copy (covers/blur/) is enough once blurred.
-   It overflows the tile so the blur does not lighten at the edges.
-   --tile-blur: lower it to let the image show through */
-.tile::before {
-    content: "";
-    position: absolute;
-    inset: -30%;
-    background: var(--img, none) var(--pos, center) / cover no-repeat;
-    filter: blur(var(--tile-blur, 34px)) saturate(1.25);
-    transition: transform var(--t-slow) var(--ease-out)
-}
-
-.tile:hover::before {
-    filter: brightness(1.15)
-}
-
-.tile:focus-visible { outline-offset: 4px }
-.tile:focus-visible::before { filter: brightness(1.15) }
-
-/* 1 and 6: blurred cover; 2 to 5: the original flat colours */
-.tile:nth-child(1) {
-    --img: url("../assets/covers/blur/full-circle-revolution.webp");
-    --a: var(--accent-orange);
-    --b: var(--accent-orange-dark);
-    clip-path: polygon(0 0, 72% 0, 100% 12%, 100% 88%, 74% 100%, 0 100%);
-    border-radius: var(--radius-xl) var(--radius-xl) var(--radius-lg) var(--radius-lg)
-}
-
-.tile:nth-child(2) {
-    --a: #c98f70;
-    --b: #f0d9bd;
-    border-radius: var(--radius-lg) var(--radius-xl) var(--radius-lg) var(--radius-xl)
-}
-
-.tile:nth-child(3) {
-    --a: #d7b49f;
-    --b: #925b46;
-    border-radius: var(--radius-xl) var(--radius-xl) var(--radius-lg) var(--radius-lg)
-}
-
-.tile:nth-child(4) {
-    --a: #f2a37e;
-    --b: #ef5c38;
-    border-radius: var(--radius-lg) var(--radius-xl) var(--radius-lg) var(--radius-xl)
-}
-
-.tile:nth-child(5) {
-    --a: #0799ac;
-    --b: #e5ed67;
-    border-radius: var(--radius-xl) var(--radius-xl) var(--radius-lg) var(--radius-lg)
-}
-
-.tile:nth-child(6) {
-    --img: url("../assets/covers/blur/convalescence.webp");
-    --a: #41474d;
-    --b: #b9c6c2;
-    border-radius: var(--radius-xl) var(--radius-lg) var(--radius-xl) var(--radius-lg)
 }
 
 /* language switch */
@@ -1397,16 +1313,6 @@ a.atelier strong::after {
 
     .chapter-hero p {
         margin: 0
-    }
-
-    .gallery {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 6px
-    }
-
-    .tile:nth-child(2),
-    .tile:nth-child(4) {
-        border-bottom-left-radius: 24px
     }
 
     .works-grid {
