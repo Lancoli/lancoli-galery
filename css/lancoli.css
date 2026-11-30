@@ -18,10 +18,8 @@
     --paper: #fbfaf7;
     --ink: #171717;
     --muted: #5a5551;
-    --muted-light: #746e68;
 
     /* Transparency variants - ink-based */
-    --ink-05: rgba(23, 23, 23, .05);
     --ink-06: rgba(23, 23, 23, .06);
     --ink-07: rgba(23, 23, 23, .07);
     --ink-08: rgba(23, 23, 23, .08);
@@ -118,7 +116,6 @@
     --horla-glass-max: rgba(18, 19, 20, .9);
 
     /* Dark shadows and ultra-dark colors */
-    --dark-shadow: rgba(27, 26, 24, .3);
     --ultra-dark: rgba(8, 8, 7, .95);
     --ultra-dark-transparent: rgba(8, 9, 10, .62);
     --warm-shadow: rgba(120, 96, 60, .18);
