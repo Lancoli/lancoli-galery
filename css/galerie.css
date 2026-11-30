@@ -1,10 +1,10 @@
 /* Lancoli Galerie: one wall, quiet chrome around it. Hover moves nothing. */
 :root {
-    --g-bg: #14130f;
-    --g-ink: #ece6da;
-    --g-ink-60: rgba(236, 230, 218, .6);
-    --g-ink-20: rgba(236, 230, 218, .2);
-    --g-hit: #f58a2e;
+    --g-bg: #e6eaee;
+    --g-ink: #1b1d20;
+    --g-ink-60: rgba(27, 29, 32, .6);
+    --g-ink-20: rgba(27, 29, 32, .2);
+    --g-hit: #c95f12;
     --g-font: system-ui, -apple-system, "Segoe UI", sans-serif;
     --g-pad: clamp(16px, 3vw, 36px);
 }
@@ -22,13 +22,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* film grain and vignette, over the scene, under the chrome */
 .galerie-grain {
-    position: absolute; inset: -50%; pointer-events: none; opacity: .09; mix-blend-mode: overlay;
+    position: absolute; inset: -50%; pointer-events: none; opacity: .06; mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     animation: grain 1s steps(6) infinite;
 }
 .galerie::after {
     content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0, 0, 0, .55) 100%);
+    background: radial-gradient(ellipse at 50% 45%, transparent 60%, rgba(60, 75, 100, .18) 100%);
 }
 @keyframes grain {
     0% { transform: translate(0, 0); } 20% { transform: translate(-5%, 3%); } 40% { transform: translate(4%, -6%); }
@@ -63,9 +63,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .galerie-hint { margin: 0; font-size: 11px; color: var(--g-ink-60); letter-spacing: .08em; }
 
 .galerie-tools {
-    background: #1c1a15; color: var(--g-ink); border: 1px solid var(--g-ink-20); padding: 28px 32px; min-width: 280px;
+    background: #f6f7f8; color: var(--g-ink); border: 1px solid var(--g-ink-20); padding: 28px 32px; min-width: 280px;
 }
-.galerie-tools::backdrop { background: rgba(0, 0, 0, .5); }
+.galerie-tools::backdrop { background: rgba(30, 40, 55, .25); }
 .galerie-tools h2 { margin: 0 0 16px; font-weight: 400; font-size: 13px; letter-spacing: .24em; text-transform: uppercase; }
 .galerie-tools ul { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 10px; }
 .galerie-tools a { text-decoration: none; font-size: 18px; }

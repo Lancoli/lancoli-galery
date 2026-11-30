@@ -16,7 +16,6 @@ window.LANCOLI_I18N.fr = {
     // --- home ---
     'home.title': 'Lancoli — Artiste visuel et musicien engagé, Dijon',
     'home.chapter': 'I — La galerie',
-    'home.cta.aria': 'Entrer dans la galerie',
     'home.cta.ring': 'Entrer dans la galerie · Lancoli · Six salles · ',
     'home.cta.sub': 'Entrer',
     'home.cta.label': 'la galerie',
@@ -186,7 +185,7 @@ window.LANCOLI_I18N.fr = {
     'galerie.tools.leaflets': 'Feuillets',
     'galerie.tools.close': 'Fermer',
     'galerie.soon': 'À venir',
-    'galerie.hint': 'Flèches ou clic pour se déplacer',
+    'galerie.hint': 'Glisser pour tourner · molette pour zoomer · clic droit pour se déplacer',
     'galerie.fallback': 'La galerie a besoin de WebGL. Les œuvres restent accessibles :',
     'galerie.contact': 'Contact',
     'galerie.approach': 'Démarche'

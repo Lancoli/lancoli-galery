@@ -1,30 +1,31 @@
 // Lancoli Galerie: one wall, framed works, a boombox, a toolbox. Brief: docs/GALERIE.md.
-// The camera travels between "stops" (places on the wall); everything clickable is a stop or a door.
+// The visitor is free: drag to turn, wheel to zoom, right-drag to move. A click on a piece glides towards it, never locks.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const t = (key, fallback) => (window.lancoliT ? window.lancoliT(key) : fallback);
 const flags = window.GALERIE_FLAGS || {};
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---------- Collections: placeholders from the site's own images until the owner's photos land ----------
+const LH = ['001', '002', '003', '004', '005', '006', '012', '013', '014', '015', '017', '018'];
 const COLLECTIONS = {
-    leaving: ['LH_001', 'LH_002', 'LH_003', 'LH_004', 'LH_005', 'LH_006'].map((n) => `assets/projects/leaving_home/${n}.webp`),
+    leaving: LH.map((n) => `assets/projects/leaving_home/LH_${n}.webp`),
     covers: [
-        'lancoli_self_album_cover_full_circle_revolution', 'lancoli_for_feather_album_cover_convalescence',
-        'lancoli_self_album_cover_la_fenetre_dans_l_eau', 'lancoli_for_ibwin_album_TMWTV',
-        'lancoli_selft_album_cover_LLS', 'lancoli_self_album_cover_full_circle_revolution'
-    ].map((n) => `assets/covers/${n}.webp`)
+        'lancoli_self_album_cover_full_circle_revolution.webp', 'lancoli_for_feather_album_cover_convalescence.webp',
+        'lancoli_self_album_cover_la_fenetre_dans_l_eau.webp', 'lancoli_for_ibwin_album_TMWTV.webp',
+        'lancoli_selft_album_cover_LLS.webp', 'Birdy.png.webp', 'lancoli_single_ghostpel.png.webp'
+    ].map((n) => `assets/covers/${n}`)
 };
 // A formats in metres (portrait), the frames the owner owns
 const A = { A2: [.42, .594], A4: [.21, .297], A5: [.148, .21] };
+// A salon hang: tight, vertical, four columns climbing the wall. Frames without an image stay hidden.
 const SLOTS = [
-    { format: 'A4', x: -2.3, y: 1.5 },
-    { format: 'A2', x: -1.2, y: 1.55 },
-    { format: 'A4', x: -.05, y: 1.5 },
-    { format: 'A5', x: .8, y: 1.73 },
-    { format: 'A5', x: .8, y: 1.33 },
-    { format: 'A4', x: 1.65, y: 1.5 }
+    { format: 'A4', x: -.72, y: 2.62 }, { format: 'A2', x: -.72, y: 1.9 }, { format: 'A5', x: -.72, y: 1.18 },
+    { format: 'A5', x: -.17, y: 2.72 }, { format: 'A4', x: -.17, y: 2.2 }, { format: 'A4', x: -.17, y: 1.68 }, { format: 'A5', x: -.17, y: 1.2 },
+    { format: 'A2', x: .35, y: 2.3 }, { format: 'A4', x: .35, y: 1.5 },
+    { format: 'A4', x: .92, y: 2.55 }, { format: 'A5', x: .92, y: 2.05 }, { format: 'A4', x: .92, y: 1.55 }
 ];
 const PLACEHOLDERS = [
     { flag: 'STUDIO', name: 'Lancoli Studio' },
@@ -46,16 +47,20 @@ try {
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+renderer.toneMappingExposure = 1;
 stage.appendChild(renderer.domElement);
 const canvas = renderer.domElement;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x14130f);
-scene.fog = new THREE.Fog(0x14130f, 6, 14);
+// white exhibition room, cool daylight
+scene.background = new THREE.Color(0xe6eaee);
+scene.fog = new THREE.Fog(0xe6eaee, 7, 16);
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
-scene.environmentIntensity = .15;
-scene.add(new THREE.HemisphereLight(0xfff1dc, 0x2a241c, .35));
+scene.environmentIntensity = .55;
+scene.add(new THREE.HemisphereLight(0xe4ecff, 0xb9b4aa, 1.5));
+const daylight = new THREE.DirectionalLight(0xdde8ff, 1.1);
+daylight.position.set(4, 6, 5);
+scene.add(daylight);
 const camera = new THREE.PerspectiveCamera(38, 1, .05, 40);
 
 // ---------- Procedural textures (canvas), replaced by Blender bakes later ----------
@@ -71,20 +76,20 @@ let seed = 11;
 const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 
 const plaster = paint(512, 512, (g, w, h) => {
-    g.fillStyle = '#4a463d'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#f1f2f2'; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 9000; i++) {
-        const v = 60 + rand() * 30 | 0;
-        g.fillStyle = `rgba(${v + 10},${v + 6},${v},${.08 + rand() * .1})`;
+        const v = 215 + rand() * 30 | 0;
+        g.fillStyle = `rgba(${v},${v},${v + 4},${.05 + rand() * .07})`;
         g.fillRect(rand() * w, rand() * h, 1 + rand() * 3, 1 + rand() * 3);
     }
 });
 plaster.wrapS = plaster.wrapT = THREE.RepeatWrapping;
-plaster.repeat.set(8, 2);
+plaster.repeat.set(8, 2.4);
 
 const planks = paint(512, 512, (g, w, h) => {
     for (let i = 0; i < 8; i++) {
-        const v = 34 + rand() * 12 | 0;
-        g.fillStyle = `rgb(${v + 8},${v + 2},${v - 4})`;
+        const v = 168 + rand() * 18 | 0;
+        g.fillStyle = `rgb(${v + 14},${v + 4},${v - 14})`;
         g.fillRect(0, i * h / 8, w, h / 8 - 2);
         for (let k = 0; k < 40; k++) {
             g.fillStyle = `rgba(0,0,0,${rand() * .12})`;
@@ -97,34 +102,34 @@ planks.repeat.set(4, 6);
 
 const softShadow = paint(128, 128, (g, w, h) => {
     const grad = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
-    grad.addColorStop(0, 'rgba(0,0,0,.55)');
+    grad.addColorStop(0, 'rgba(40,50,70,.22)');
     grad.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = grad; g.fillRect(0, 0, w, h);
 });
 
 // ---------- The room ----------
-const WALL_W = 16;
-const wall = new THREE.Mesh(new THREE.PlaneGeometry(WALL_W, 3.6), new THREE.MeshStandardMaterial({ map: plaster, roughness: .95 }));
-wall.position.set(2, 1.8, 0);
+const WALL_W = 40;
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(WALL_W, 4.4), new THREE.MeshStandardMaterial({ map: plaster, roughness: .95 }));
+wall.position.set(2, 2.2, 0);
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(WALL_W, 8), new THREE.MeshStandardMaterial({ map: planks, roughness: .7, metalness: .05 }));
 floor.rotation.x = -Math.PI / 2;
 floor.position.set(2, 0, 4);
-const skirting = new THREE.Mesh(new THREE.BoxGeometry(WALL_W, .1, .02), new THREE.MeshStandardMaterial({ color: 0x2b2822, roughness: .6 }));
+const skirting = new THREE.Mesh(new THREE.BoxGeometry(WALL_W, .1, .02), new THREE.MeshStandardMaterial({ color: 0xe9eaea, roughness: .6 }));
 skirting.position.set(2, .05, .01);
 scene.add(wall, floor, skirting);
 
 // gallery spots: a warm key per zone, soft edges
 const spot = (x, y, tx, ty, intensity = 14) => {
-    const light = new THREE.SpotLight(0xffe2b8, intensity, 7, .42, .75, 1.4);
-    light.position.set(x, 3.3, 1.5);
+    const light = new THREE.SpotLight(0xf4f7ff, intensity * .45, 8, .5, .85, 1.3);
+    light.position.set(x, 4.1, 1.6);
     light.target.position.set(tx, ty, 0);
     scene.add(light, light.target);
     return light;
 };
-spot(-1.8, 3.3, -1.8, 1.5);
-spot(.3, 3.3, .3, 1.5);
-spot(1.9, 3.3, 1.7, 1.5, 10);
-spot(3.6, 3.3, 3.6, .7, 11);
+spot(-.72, 3.3, -.72, 1.9, 12);
+spot(.1, 3.3, .1, 2.1, 14);
+spot(.92, 3.3, .92, 2, 10);
+spot(1.95, 3.3, 1.95, .8, 9);
 
 // ---------- Frames ----------
 const frameMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: .35, metalness: .2 });
@@ -150,7 +155,7 @@ const frames = SLOTS.map((slot, index) => {
     group.add(shadow, outer, mat, photo, glass);
     scene.add(group);
     const reach = Math.max(w, h) * 2.4 + .35;
-    return { group, photoMat, aspect: w / h, stop: { kind: 'frame', index, pos: [slot.x, slot.y, reach], look: [slot.x, slot.y, 0] } };
+    return { group, photoMat, aspect: w / h, stop: { kind: 'frame', index, pos: [slot.x + reach * .35, slot.y - .08, reach], look: [slot.x, slot.y, 0] } };
 });
 
 const fit = (texture, aspect) => {
@@ -160,6 +165,7 @@ const fit = (texture, aspect) => {
     if (ia > aspect) { texture.repeat.x = aspect / ia; texture.offset.x = (1 - texture.repeat.x) / 2; } else { texture.repeat.y = ia / aspect; texture.offset.y = (1 - texture.repeat.y) / 2; }
 };
 const showCollection = (name) => {
+    frames.forEach((frame, i) => { frame.group.visible = i < COLLECTIONS[name].length; });
     COLLECTIONS[name].forEach((url, i) => {
         const frame = frames[i];
         if (!frame) return;
@@ -179,11 +185,11 @@ const showCollection = (name) => {
 // ---------- Boombox on a plinth: door to Horlando Blast ----------
 const plinthMat = new THREE.MeshStandardMaterial({ color: 0xe8e2d6, roughness: .85 });
 const plinth = new THREE.Mesh(new THREE.BoxGeometry(.9, .62, .5), plinthMat);
-plinth.position.set(3.6, .31, .35);
+plinth.position.set(1.95, .31, .35);
 scene.add(plinth);
 const boom = window.LancoliBoombox.build(THREE);
 boom.group.scale.setScalar(.17);
-boom.group.position.set(3.6, .62 + .2, .35);
+boom.group.position.set(1.95, .62 + .2, .35);
 boom.group.rotation.y = -.18;
 scene.add(boom.group);
 
@@ -197,7 +203,7 @@ handle.rotation.z = Math.PI / 2;
 handle.position.y = .4;
 const posts = [-.27, .27].map((x) => { const p = new THREE.Mesh(new THREE.BoxGeometry(.03, .14, .03), wood); p.position.set(x, .34, 0); return p; });
 crate.add(crateBody, handle, ...posts);
-crate.position.set(4.75, 0, .6);
+crate.position.set(2.75, 0, .55);
 crate.rotation.y = -.35;
 scene.add(crate);
 
@@ -225,16 +231,16 @@ const plant = (x, z, height) => {
     g.position.set(x, 0, z);
     scene.add(g);
 };
-plant(-3.4, .45, 1.1);
-plant(2.55, .5, .8);
+plant(-1.45, .45, 1.3);
+plant(3.3, .4, 1);
 
 // ---------- Placeholders behind flags: a sober "coming" box, never a broken door ----------
 const placeholderStops = PLACEHOLDERS.map((p, i) => {
-    const x = 6 + i * 1.3;
+    const x = 3.9 + i * 1;
     const label = paint(512, 640, (g, w, h) => {
-        g.fillStyle = '#1e1c17'; g.fillRect(0, 0, w, h);
-        g.strokeStyle = 'rgba(236,230,218,.25)'; g.lineWidth = 4; g.strokeRect(24, 24, w - 48, h - 48);
-        g.fillStyle = '#ece6da'; g.font = '300 44px system-ui, sans-serif'; g.textAlign = 'center';
+        g.fillStyle = '#f4f5f5'; g.fillRect(0, 0, w, h);
+        g.strokeStyle = 'rgba(27,29,32,.18)'; g.lineWidth = 4; g.strokeRect(24, 24, w - 48, h - 48);
+        g.fillStyle = '#1b1d20'; g.font = '300 44px system-ui, sans-serif'; g.textAlign = 'center';
         g.fillText(p.name, w / 2, h / 2);
         g.fillStyle = '#f58a2e'; g.font = '24px system-ui, sans-serif';
         g.fillText(t('galerie.soon', 'À venir').toUpperCase(), w / 2, h / 2 + 50);
@@ -243,17 +249,17 @@ const placeholderStops = PLACEHOLDERS.map((p, i) => {
     box.position.set(x, 1.5, .03);
     scene.add(box);
     spot(x, 3.3, x, 1.5, 6);
-    const stop = { kind: 'soon', name: p.name, pos: [x, 1.5, 2.3], look: [x, 1.5, 0] };
+    const stop = { kind: 'soon', name: p.name, pos: [x + .8, 1.4, 2.3], look: [x, 1.5, 0] };
     box.userData.stop = stop;
     return stop;
 });
 
 // ---------- Stops: the places on the wall ----------
 const STOPS = [
-    { kind: 'wall', pos: [.1, 1.45, 4.4], look: [.1, 1.35, 0] },
+    { kind: 'wall', pos: [2.4, 1.15, 3.6], look: [.15, 1.9, 0] },
     ...frames.map((f) => f.stop),
-    { kind: 'boombox', pos: [3.3, 1.15, 2.6], look: [3.6, .8, .35] },
-    { kind: 'toolbox', pos: [4.7, .95, 1.9], look: [4.75, .25, .55] },
+    { kind: 'boombox', pos: [2.6, 1.2, 1.9], look: [1.95, .82, .35] },
+    { kind: 'toolbox', pos: [3.3, 1, 1.6], look: [2.75, .25, .55] },
     ...placeholderStops
 ];
 frames.forEach((f) => f.group.traverse((o) => { o.userData.stop = f.stop; }));
@@ -274,17 +280,35 @@ const nameEl = document.querySelector('.galerie-name');
 const enterEl = document.querySelector('.galerie-enter');
 const tools = document.querySelector('.galerie-tools');
 
-const camPos = new THREE.Vector3(...STOPS[0].pos);
-const camLook = new THREE.Vector3(...STOPS[0].look);
-const goalPos = camPos.clone();
-const goalLook = camLook.clone();
+// free camera: turn, zoom, move; kept in front of the wall and inside the room
+camera.position.set(...STOPS[0].pos);
+const controls = new OrbitControls(camera, canvas);
+controls.target.set(...STOPS[0].look);
+controls.enableDamping = true;
+controls.dampingFactor = .08;
+controls.minDistance = .35;
+controls.maxDistance = 6;
+controls.minPolarAngle = .35;
+controls.maxPolarAngle = 1.72;
+controls.minAzimuthAngle = -1.2;
+controls.maxAzimuthAngle = 1.2;
+controls.screenSpacePanning = true;
+controls.zoomToCursor = true;
+controls.update();
+const BOUNDS = new THREE.Box3(new THREE.Vector3(-2.2, .2, 0), new THREE.Vector3(3.5 + PLACEHOLDERS.length, 3.8, 1.2));
+
+// a glide towards a place; any touch of the visitor cancels it
+const glide = { from: [new THREE.Vector3(), new THREE.Vector3()], to: [new THREE.Vector3(), new THREE.Vector3()], t: 1 };
+controls.addEventListener('start', () => { glide.t = 1; });
 let current = 0;
 const go = (index) => {
     current = (index + STOPS.length) % STOPS.length;
     const stop = STOPS[current];
-    goalPos.set(...stop.pos);
-    goalLook.set(...stop.look);
-    if (reduceMotion) { camPos.copy(goalPos); camLook.copy(goalLook); }
+    glide.from[0].copy(camera.position);
+    glide.from[1].copy(controls.target);
+    glide.to[0].set(...stop.pos);
+    glide.to[1].set(...stop.look);
+    glide.t = reduceMotion ? .999 : 0;
     numEl.textContent = String(current + 1).padStart(2, '0');
     nameEl.textContent = nameOf(stop);
     enterEl.hidden = stop.kind !== 'boombox';
@@ -292,7 +316,7 @@ const go = (index) => {
 
 // ---------- Input ----------
 const pointer = new THREE.Vector2();
-const parallax = new THREE.Vector2();
+let downAt = null;
 const ray = new THREE.Raycaster();
 const pick = (event) => {
     const rect = canvas.getBoundingClientRect();
@@ -301,11 +325,13 @@ const pick = (event) => {
     const hit = ray.intersectObjects(scene.children, true).find((h) => h.object.userData.stop);
     return hit?.object.userData.stop;
 };
+canvas.addEventListener('pointerdown', (event) => { downAt = [event.clientX, event.clientY]; });
 canvas.addEventListener('pointermove', (event) => {
-    parallax.set((event.clientX / innerWidth - .5) * 2, (event.clientY / innerHeight - .5) * 2);
-    canvas.classList.toggle('is-pointing', Boolean(pick(event)));
+    if (event.buttons === 0) canvas.classList.toggle('is-pointing', Boolean(pick(event)));
 });
 canvas.addEventListener('click', (event) => {
+    // a drag that turned the view is not a click
+    if (downAt && Math.hypot(event.clientX - downAt[0], event.clientY - downAt[1]) > 5) return;
     const stop = pick(event);
     if (!stop) return;
     const index = STOPS.indexOf(stop);
@@ -329,23 +355,24 @@ const resize = () => {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // narrow screens step back so the wall still fits
-    camera.fov = w / h < 1 ? 58 : 38;
+    camera.fov = w / h < 1 ? 62 : 42;
     camera.updateProjectionMatrix();
 };
 addEventListener('resize', resize);
 resize();
 
-const look = new THREE.Vector3();
 const clock = new THREE.Clock();
+const ease = (k) => 1 - Math.pow(1 - k, 3);
 renderer.setAnimationLoop(() => {
     const dt = Math.min(clock.getDelta(), .05);
-    const k = 1 - Math.exp(-dt * 3.2);
-    camPos.lerp(goalPos, k);
-    camLook.lerp(goalLook, k);
-    const sway = reduceMotion ? 0 : .06;
-    camera.position.set(camPos.x + parallax.x * sway, camPos.y - parallax.y * sway * .5, camPos.z);
-    look.copy(camLook);
-    camera.lookAt(look);
+    if (glide.t < 1) {
+        glide.t = Math.min(1, glide.t + dt / 1.1);
+        const k = ease(glide.t);
+        camera.position.lerpVectors(glide.from[0], glide.to[0], k);
+        controls.target.lerpVectors(glide.from[1], glide.to[1], k);
+    }
+    BOUNDS.clampPoint(controls.target, controls.target);
+    controls.update();
     if (STOPS[current].kind === 'boombox') boom.reels.forEach((reel) => { reel.rotation.z -= dt * 3; });
     renderer.render(scene, camera);
 });

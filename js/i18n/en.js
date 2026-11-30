@@ -15,7 +15,6 @@ window.LANCOLI_I18N.en = {
     // --- home ---
     'home.title': 'Lancoli — Visual artist and musician, Dijon',
     'home.chapter': 'I — The gallery',
-    'home.cta.aria': 'Enter the gallery',
     'home.cta.ring': 'Enter the gallery · Lancoli · Six rooms · ',
     'home.cta.sub': 'Enter',
     'home.cta.label': 'the gallery',
@@ -185,7 +184,7 @@ window.LANCOLI_I18N.en = {
     'galerie.tools.leaflets': 'Leaflets',
     'galerie.tools.close': 'Close',
     'galerie.soon': 'Coming',
-    'galerie.hint': 'Arrows or click to move',
+    'galerie.hint': 'Drag to turn · scroll to zoom · right-drag to move',
     'galerie.fallback': 'The gallery needs WebGL. The works remain available:',
     'galerie.contact': 'Contact',
     'galerie.approach': 'Approach'
