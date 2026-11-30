@@ -267,7 +267,26 @@ new THREE.ImageLoader().load('assets/mur/fresque.png', (image) => {
 });
 
 // ---------- Frames ----------
-const frameMat = new THREE.MeshPhysicalMaterial({ color: 0x141414, roughness: .42, metalness: 0, clearcoat: .35, clearcoatRoughness: .4 });
+// Painted wood grain: fine streaks along the moulding, used as bump and roughness so the black frame reads as
+// satin-painted wood instead of a mirror (UVs of the extruded profile are in metres, so the map repeats).
+const grain = (() => {
+    const c = document.createElement('canvas');
+    c.width = c.height = 256;
+    const g = c.getContext('2d');
+    g.fillStyle = '#9a9a9a'; g.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 900; i++) {
+        const v = 90 + rand() * 120 | 0;
+        g.strokeStyle = `rgba(${v},${v},${v},${.12 + rand() * .3})`;
+        g.lineWidth = .4 + rand() * 1.6;
+        const y = rand() * 256, x = rand() * 256, len = 40 + rand() * 200;
+        g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + len * .3, y + (rand() - .5) * 4, x + len * .7, y + (rand() - .5) * 4, x + len, y + (rand() - .5) * 3); g.stroke();
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(5, 5);
+    return tex;
+})();
+const frameMat = new THREE.MeshPhysicalMaterial({ color: 0x1a1816, roughness: .62, roughnessMap: grain, bumpMap: grain, bumpScale: .6, metalness: 0, clearcoat: .1, clearcoatRoughness: .6, envMapIntensity: .55 });
 const matMat = new THREE.MeshStandardMaterial({ color: 0xf1ece2, roughness: .9 });
 const loader = new THREE.TextureLoader();
 const frames = SLOTS.map((slot, index) => {
@@ -278,8 +297,16 @@ const frames = SLOTS.map((slot, index) => {
     group.position.set(slot.x, slot.y, 0);
     const shadow = new THREE.Mesh(new THREE.PlaneGeometry((w + margin * 2) * 1.6, (h + margin * 2) * 1.5), new THREE.MeshBasicMaterial({ map: softShadow, transparent: true, depthWrite: false }));
     shadow.position.set(.03, -.04, .002);
-    const outer = new THREE.Mesh(new THREE.BoxGeometry(w + margin * 2 + border * 2, h + margin * 2 + border * 2, .03), frameMat);
-    outer.position.z = .015;
+    // Moulding: a rectangular ring extruded with a rounded bevel (real thickness, catching the light on its edges)
+    const bevel = .005, ow = (w + margin * 2 + border * 2) / 2 - bevel, oh = (h + margin * 2 + border * 2) / 2 - bevel;
+    const iw = (w + margin * 2) / 2 + bevel, ih = (h + margin * 2) / 2 + bevel;
+    const ring = new THREE.Shape();
+    ring.moveTo(-ow, -oh); ring.lineTo(ow, -oh); ring.lineTo(ow, oh); ring.lineTo(-ow, oh); ring.closePath();
+    const hole = new THREE.Path();
+    hole.moveTo(-iw, -ih); hole.lineTo(-iw, ih); hole.lineTo(iw, ih); hole.lineTo(iw, -ih); hole.closePath();
+    ring.holes.push(hole);
+    const outer = new THREE.Mesh(new THREE.ExtrudeGeometry(ring, { depth: .02, bevelEnabled: true, bevelThickness: .005, bevelSize: bevel, bevelSegments: 3, curveSegments: 1 }), frameMat);
+    outer.position.z = .005;
     const mat = new THREE.Mesh(new THREE.PlaneGeometry(w + margin * 2, h + margin * 2), matMat);
     mat.position.z = .031;
     const photoMat = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: .85, envMapIntensity: .2 });
