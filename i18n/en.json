@@ -106,6 +106,7 @@
   "notfound.kicker": "Error 404 · Page not found",
   "notfound.heading.html": "Nothing <em>here</em>",
   "notfound.text": "This page does not exist, or it has moved. The gallery, though, is still open.",
+  "horla.nogl": "The 3D view could not load: the timeline and the files are still available.",
   "notfound.back": "Back to the gallery ↗",
   "lab.title": "Lancoli — Workshop · Leaflets",
   "lab.description": "Lancoli workshop: tuning of the leaflet transition that links the pages of the site.",

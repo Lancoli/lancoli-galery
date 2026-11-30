@@ -2295,6 +2295,23 @@ html.horla-live .horla-world {
     white-space: nowrap
 }
 
+/* message shown only when the 3D stage failed */
+.no-gl-note {
+    display: none
+}
+
+html.no-gl .no-gl-note {
+    display: block;
+    position: fixed;
+    inset: auto 16px 16px;
+    z-index: 5;
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    background: var(--horla-glass-ultra);
+    color: var(--muted)
+}
+
 /* without WebGL: no town, the stops line up above the timeline */
 html.no-gl .tape-cue {
     display: none

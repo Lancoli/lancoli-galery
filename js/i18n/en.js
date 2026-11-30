@@ -121,6 +121,7 @@ window.LANCOLI_I18N.en = {
     'notfound.kicker': 'Error 404 · Page not found',
     'notfound.heading.html': 'Nothing <em>here</em>',
     'notfound.text': 'This page does not exist, or it has moved. The gallery, though, is still open.',
+    'horla.nogl': 'The 3D view could not load: the timeline and the files are still available.',
     'notfound.back': 'Back to the gallery ↗',
     // --- workshop page (feuillets.html) ---
     'lab.title': 'Lancoli — Workshop · Leaflets',

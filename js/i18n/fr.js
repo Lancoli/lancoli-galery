@@ -122,6 +122,7 @@ window.LANCOLI_I18N.fr = {
     'notfound.kicker': 'Erreur 404 · Page introuvable',
     'notfound.heading.html': 'Rien <em>ici</em>',
     'notfound.text': 'Cette page n’existe pas, ou elle a changé de place. La galerie, elle, est toujours ouverte.',
+    'horla.nogl': 'La vue 3D n’a pas pu se charger : la ligne du temps et les dossiers restent disponibles.',
     'notfound.back': 'Retour à la galerie ↗',
     // --- workshop page (feuillets.html) ---
     'lab.title': 'Lancoli — Atelier · Feuillets',
