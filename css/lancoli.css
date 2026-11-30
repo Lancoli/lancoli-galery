@@ -604,12 +604,11 @@ nav a[aria-current="page"]::after {
     padding: 24px 0 18px
 }
 
+/* a light italic wordmark, the same voice as the lede and the CTA: pared down rather than a black block */
 .threshold h1 {
-    font-size: var(--fs-fluid-xl);
+    font: italic 300 var(--fs-fluid-l) / .9 var(--font-display);
     letter-spacing: var(--ls-tight);
-    line-height: .78;
-    margin: 22px 0 0;
-    font-weight: 900
+    margin: 22px 0 0
 }
 
 .threshold h1 sup {
