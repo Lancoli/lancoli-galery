@@ -215,7 +215,8 @@ spot(1.95, 3.3, 1.95, .8, 9);
 // ---------- The mural: ancien.html rendered by tools/fresque.mjs, sprayed on the wall ----------
 // Edges dissolved like an aerosol (soft overspray + speckles), a few worn holes; the paint is a little glossier
 // than the plaster and keeps its relief.
-const MURAL = { w: 4.4, h: 2.75, x: .1, y: 1.95 };
+// size follows the PNG's ratio (tablet portrait, 900 × 1150)
+const MURAL = { w: 2.9, h: 3.7, x: .1, y: 1.95 };
 const muralMat = new THREE.MeshStandardMaterial({
     transparent: true, roughness: .62, normalMap: plasterNormal, normalScale: new THREE.Vector2(.32, .32),
     polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false

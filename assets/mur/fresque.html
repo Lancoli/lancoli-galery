@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr" class="js">
+<!-- Source of the mural behind the Galerie's frames: edit here, then `node tools/fresque.mjs`.
+     Not a page of the site (noindex, linked from nowhere). The six tiles were removed from the home
+     on 2026-11-30 (63d4da9); they live on here, on the wall. -->
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Fresque — Lancoli Galerie</title>
+    <link rel="stylesheet" href="../../css/lancoli.css">
+    <style>
+        .gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 6vh 0 }
+        .tile {
+            position: relative; overflow: hidden; justify-self: center; width: 70%; aspect-ratio: .44/1;
+            background: linear-gradient(145deg, var(--a), var(--b));
+        }
+        .tile::before {
+            content: ""; position: absolute; inset: -30%;
+            background: var(--img, none) var(--pos, center) / cover no-repeat;
+            filter: blur(var(--tile-blur, 34px)) saturate(1.25);
+        }
+        .tile:nth-child(1) {
+            --img: url("../covers/blur/full-circle-revolution.webp"); --a: var(--accent-orange); --b: var(--accent-orange-dark);
+            clip-path: polygon(0 0, 72% 0, 100% 12%, 100% 88%, 74% 100%, 0 100%);
+            border-radius: var(--radius-xl) var(--radius-xl) var(--radius-lg) var(--radius-lg)
+        }
+        .tile:nth-child(2) { --a: #c98f70; --b: #f0d9bd; border-radius: var(--radius-lg) var(--radius-xl) var(--radius-lg) var(--radius-xl) }
+        .tile:nth-child(3) { --a: #d7b49f; --b: #925b46; border-radius: var(--radius-xl) var(--radius-xl) var(--radius-lg) var(--radius-lg) }
+        .tile:nth-child(4) { --a: #f2a37e; --b: #ef5c38; border-radius: var(--radius-lg) var(--radius-xl) var(--radius-lg) var(--radius-xl) }
+        .tile:nth-child(5) { --a: #0799ac; --b: #e5ed67; border-radius: var(--radius-xl) var(--radius-xl) var(--radius-lg) var(--radius-lg) }
+        .tile:nth-child(6) {
+            --img: url("../covers/blur/convalescence.webp"); --a: #41474d; --b: #b9c6c2;
+            border-radius: var(--radius-xl) var(--radius-lg) var(--radius-xl) var(--radius-lg)
+        }
+    </style>
+</head>
+
+<body data-chapter="1" class="seuil">
+    <div class="aura" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <main class="page threshold">
+        <section class="threshold-hero">
+            <div>
+                <h1>Lancoli<sup>®</sup></h1>
+            </div>
+        </section>
+        <section class="gallery" aria-hidden="true">
+            <span class="tile"></span><span class="tile"></span><span class="tile"></span>
+            <span class="tile"></span><span class="tile"></span><span class="tile"></span>
+        </section>
+        <section class="threshold-intro">
+            <p class="threshold-lede">Création indépendante et engagée.</p>
+        </section>
+    </main>
+    <script src="../../js/lancoli.js" defer></script>
+</body>
+
+</html>
