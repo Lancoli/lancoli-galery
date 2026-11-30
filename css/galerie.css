@@ -1,0 +1,82 @@
+/* Lancoli Galerie: one wall, quiet chrome around it. Hover moves nothing. */
+:root {
+    --g-bg: #14130f;
+    --g-ink: #ece6da;
+    --g-ink-60: rgba(236, 230, 218, .6);
+    --g-ink-20: rgba(236, 230, 218, .2);
+    --g-hit: #f58a2e;
+    --g-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --g-pad: clamp(16px, 3vw, 36px);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--g-bg); color: var(--g-ink); font-family: var(--g-font); }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 1px solid var(--g-hit); outline-offset: 3px; }
+
+.galerie { position: fixed; inset: 0; overflow: hidden; }
+.galerie-stage, .galerie-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.galerie-stage canvas { cursor: grab; }
+.galerie-stage canvas.is-pointing { cursor: pointer; }
+
+/* film grain and vignette, over the scene, under the chrome */
+.galerie-grain {
+    position: absolute; inset: -50%; pointer-events: none; opacity: .09; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain 1s steps(6) infinite;
+}
+.galerie::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0, 0, 0, .55) 100%);
+}
+@keyframes grain {
+    0% { transform: translate(0, 0); } 20% { transform: translate(-5%, 3%); } 40% { transform: translate(4%, -6%); }
+    60% { transform: translate(-3%, -2%); } 80% { transform: translate(6%, 4%); } 100% { transform: translate(0, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .galerie-grain { animation: none; } }
+
+.galerie-top, .galerie-bar { position: absolute; left: 0; right: 0; z-index: 2; padding: var(--g-pad); display: flex; align-items: center; gap: 24px; }
+.galerie-top { top: 0; justify-content: space-between; }
+.galerie-bar { bottom: 0; justify-content: space-between; flex-wrap: wrap; }
+
+.galerie-brand { text-decoration: none; letter-spacing: .32em; text-transform: uppercase; font-size: 12px; }
+.galerie-nav { display: flex; gap: 20px; align-items: center; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.galerie-nav a { text-decoration: none; color: var(--g-ink-60); transition: color .2s; }
+.galerie-nav a:hover, .galerie-nav [aria-pressed="true"] { color: var(--g-ink); }
+.galerie-nav button { color: var(--g-ink-60); font-size: 11px; }
+
+.galerie-collections { display: flex; gap: 4px; }
+.galerie-collections button {
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: 8px 12px;
+    color: var(--g-ink-60); border-bottom: 1px solid transparent; transition: color .2s, border-color .2s;
+}
+.galerie-collections button[aria-pressed="true"] { color: var(--g-ink); border-color: var(--g-hit); }
+
+.galerie-place { display: flex; align-items: center; gap: 18px; }
+.galerie-step { width: 40px; height: 40px; border: 1px solid var(--g-ink-20); border-radius: 50%; transition: border-color .2s; }
+.galerie-step:hover { border-color: var(--g-ink); }
+.galerie-label { margin: 0; min-width: 200px; text-align: center; display: flex; gap: 12px; justify-content: center; align-items: baseline; }
+.galerie-num { font-size: 11px; color: var(--g-hit); letter-spacing: .1em; }
+.galerie-name { font-size: 15px; letter-spacing: .06em; }
+.galerie-enter { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; color: var(--g-hit); }
+.galerie-hint { margin: 0; font-size: 11px; color: var(--g-ink-60); letter-spacing: .08em; }
+
+.galerie-tools {
+    background: #1c1a15; color: var(--g-ink); border: 1px solid var(--g-ink-20); padding: 28px 32px; min-width: 280px;
+}
+.galerie-tools::backdrop { background: rgba(0, 0, 0, .5); }
+.galerie-tools h2 { margin: 0 0 16px; font-weight: 400; font-size: 13px; letter-spacing: .24em; text-transform: uppercase; }
+.galerie-tools ul { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 10px; }
+.galerie-tools a { text-decoration: none; font-size: 18px; }
+.galerie-tools a:hover { color: var(--g-hit); }
+.galerie-tools form button { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--g-ink-60); }
+
+.galerie-fallback { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: var(--g-pad); }
+.galerie-fallback[hidden] { display: none; }
+
+@media (max-width: 640px) {
+    .galerie-hint { display: none; }
+    .galerie-bar { justify-content: center; }
+    .galerie-label { min-width: 140px; }
+}

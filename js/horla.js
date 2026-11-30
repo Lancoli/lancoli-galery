@@ -222,42 +222,10 @@
         const chrome = new THREE.MeshStandardMaterial({ color: 0xc4c8cf, metalness: 1, roughness: .2, envMapIntensity: rigEnvironment });
         const dial = new THREE.MeshStandardMaterial({ color: 0x1a0d04, emissive: 0xff8a2a, emissiveIntensity: .5 });
 
-        const boombox = new THREE.Group();
+        // the radio set is shared with the Galerie (js/scene/boombox.js)
+        const { group: boombox, domes, reels } = window.LancoliBoombox.build(THREE, { shell, dark, chrome, dial });
         boombox.position.x = -1.3;
         rig.add(boombox);
-        boombox.add(box(4.4, 2.3, 1.1, shell));
-        boombox.add(box(4.2, .5, .04, dark, 0, .72, .56));          // tuner strip
-        boombox.add(box(2.2, .1, .03, dial, -.7, .78, .59));        // lit dial
-        boombox.add(box(1.2, .78, .06, dark, 0, -.32, .56));        // cassette door
-        boombox.add(box(3.5, .1, .1, chrome, 0, 1.72, 0));          // handle
-        boombox.add(box(.1, .6, .1, chrome, -1.75, 1.42, 0), box(.1, .6, .1, chrome, 1.75, 1.42, 0));
-        for (let i = 0; i < 6; i++) boombox.add(box(.22, .08, .3, chrome, -.7 + i * .28, 1.19, .2));
-        for (let i = 0; i < 3; i++) boombox.add(disc(.11, .1, chrome, 1 + i * .36, .72, .6));
-        const antenna = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, 1.3, 8), chrome);
-        antenna.position.set(1.75, 1.65, -.35);
-        antenna.rotation.z = -.55;
-        boombox.add(antenna);
-        const domes = [-1.45, 1.45].map((x) => {
-            const ring = new THREE.Mesh(new THREE.TorusGeometry(.76, .06, 16, 56), chrome);
-            ring.position.set(x, -.3, .56);
-            const dome = new THREE.Mesh(new THREE.SphereGeometry(.24, 28, 14), shell);
-            dome.position.set(x, -.3, .56);
-            dome.scale.z = .45;
-            boombox.add(ring, disc(.7, .08, dark, x, -.3, .54), dome);
-            return dome;
-        });
-        const reels = [-.27, .27].map((x) => {
-            const reel = new THREE.Group();
-            reel.position.set(x, -.32, .6);
-            reel.add(disc(.13, .03, chrome));
-            for (let i = 0; i < 3; i++) {
-                const spoke = box(.2, .035, .04, dark);
-                spoke.rotation.z = (i * Math.PI) / 3;
-                reel.add(spoke);
-            }
-            boombox.add(reel);
-            return reel;
-        });
 
         const label = document.createElement('canvas');
         label.width = 512;

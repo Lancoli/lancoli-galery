@@ -1,0 +1,354 @@
+// Lancoli Galerie: one wall, framed works, a boombox, a toolbox. Brief: docs/GALERIE.md.
+// The camera travels between "stops" (places on the wall); everything clickable is a stop or a door.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const t = (key, fallback) => (window.lancoliT ? window.lancoliT(key) : fallback);
+const flags = window.GALERIE_FLAGS || {};
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- Collections: placeholders from the site's own images until the owner's photos land ----------
+const COLLECTIONS = {
+    leaving: ['LH_001', 'LH_002', 'LH_003', 'LH_004', 'LH_005', 'LH_006'].map((n) => `assets/projects/leaving_home/${n}.webp`),
+    covers: [
+        'lancoli_self_album_cover_full_circle_revolution', 'lancoli_for_feather_album_cover_convalescence',
+        'lancoli_self_album_cover_la_fenetre_dans_l_eau', 'lancoli_for_ibwin_album_TMWTV',
+        'lancoli_selft_album_cover_LLS', 'lancoli_self_album_cover_full_circle_revolution'
+    ].map((n) => `assets/covers/${n}.webp`)
+};
+// A formats in metres (portrait), the frames the owner owns
+const A = { A2: [.42, .594], A4: [.21, .297], A5: [.148, .21] };
+const SLOTS = [
+    { format: 'A4', x: -2.3, y: 1.5 },
+    { format: 'A2', x: -1.2, y: 1.55 },
+    { format: 'A4', x: -.05, y: 1.5 },
+    { format: 'A5', x: .8, y: 1.73 },
+    { format: 'A5', x: .8, y: 1.33 },
+    { format: 'A4', x: 1.65, y: 1.5 }
+];
+const PLACEHOLDERS = [
+    { flag: 'STUDIO', name: 'Lancoli Studio' },
+    { flag: 'RADIO', name: 'Radio Lancoli' },
+    { flag: 'PLATINES', name: 'Platines' },
+    { flag: 'LEAVING_HOME', name: 'Leaving home' },
+    { flag: 'KIT', name: 'Scavenger kit' }
+].filter((p) => flags[p.flag]);
+
+const stage = document.querySelector('.galerie-stage');
+let renderer;
+try {
+    renderer = new THREE.WebGLRenderer({ antialias: true });
+} catch (error) {
+    document.querySelector('.galerie-fallback').hidden = false;
+    document.querySelector('.galerie-bar').hidden = true;
+    throw error;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+stage.appendChild(renderer.domElement);
+const canvas = renderer.domElement;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x14130f);
+scene.fog = new THREE.Fog(0x14130f, 6, 14);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+scene.environmentIntensity = .15;
+scene.add(new THREE.HemisphereLight(0xfff1dc, 0x2a241c, .35));
+const camera = new THREE.PerspectiveCamera(38, 1, .05, 40);
+
+// ---------- Procedural textures (canvas), replaced by Blender bakes later ----------
+const paint = (w, h, draw) => {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    draw(c.getContext('2d'), w, h);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+};
+let seed = 11;
+const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+
+const plaster = paint(512, 512, (g, w, h) => {
+    g.fillStyle = '#4a463d'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9000; i++) {
+        const v = 60 + rand() * 30 | 0;
+        g.fillStyle = `rgba(${v + 10},${v + 6},${v},${.08 + rand() * .1})`;
+        g.fillRect(rand() * w, rand() * h, 1 + rand() * 3, 1 + rand() * 3);
+    }
+});
+plaster.wrapS = plaster.wrapT = THREE.RepeatWrapping;
+plaster.repeat.set(8, 2);
+
+const planks = paint(512, 512, (g, w, h) => {
+    for (let i = 0; i < 8; i++) {
+        const v = 34 + rand() * 12 | 0;
+        g.fillStyle = `rgb(${v + 8},${v + 2},${v - 4})`;
+        g.fillRect(0, i * h / 8, w, h / 8 - 2);
+        for (let k = 0; k < 40; k++) {
+            g.fillStyle = `rgba(0,0,0,${rand() * .12})`;
+            g.fillRect(0, i * h / 8 + rand() * h / 8, w, 1);
+        }
+    }
+});
+planks.wrapS = planks.wrapT = THREE.RepeatWrapping;
+planks.repeat.set(4, 6);
+
+const softShadow = paint(128, 128, (g, w, h) => {
+    const grad = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    grad.addColorStop(0, 'rgba(0,0,0,.55)');
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = grad; g.fillRect(0, 0, w, h);
+});
+
+// ---------- The room ----------
+const WALL_W = 16;
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(WALL_W, 3.6), new THREE.MeshStandardMaterial({ map: plaster, roughness: .95 }));
+wall.position.set(2, 1.8, 0);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(WALL_W, 8), new THREE.MeshStandardMaterial({ map: planks, roughness: .7, metalness: .05 }));
+floor.rotation.x = -Math.PI / 2;
+floor.position.set(2, 0, 4);
+const skirting = new THREE.Mesh(new THREE.BoxGeometry(WALL_W, .1, .02), new THREE.MeshStandardMaterial({ color: 0x2b2822, roughness: .6 }));
+skirting.position.set(2, .05, .01);
+scene.add(wall, floor, skirting);
+
+// gallery spots: a warm key per zone, soft edges
+const spot = (x, y, tx, ty, intensity = 14) => {
+    const light = new THREE.SpotLight(0xffe2b8, intensity, 7, .42, .75, 1.4);
+    light.position.set(x, 3.3, 1.5);
+    light.target.position.set(tx, ty, 0);
+    scene.add(light, light.target);
+    return light;
+};
+spot(-1.8, 3.3, -1.8, 1.5);
+spot(.3, 3.3, .3, 1.5);
+spot(1.9, 3.3, 1.7, 1.5, 10);
+spot(3.6, 3.3, 3.6, .7, 11);
+
+// ---------- Frames ----------
+const frameMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: .35, metalness: .2 });
+const matMat = new THREE.MeshStandardMaterial({ color: 0xf1ece2, roughness: .9 });
+const loader = new THREE.TextureLoader();
+const frames = SLOTS.map((slot, index) => {
+    const [w, h] = A[slot.format];
+    const margin = slot.format === 'A2' ? .07 : .045;
+    const border = .022;
+    const group = new THREE.Group();
+    group.position.set(slot.x, slot.y, 0);
+    const shadow = new THREE.Mesh(new THREE.PlaneGeometry((w + margin * 2) * 1.6, (h + margin * 2) * 1.5), new THREE.MeshBasicMaterial({ map: softShadow, transparent: true, depthWrite: false }));
+    shadow.position.set(.03, -.04, .002);
+    const outer = new THREE.Mesh(new THREE.BoxGeometry(w + margin * 2 + border * 2, h + margin * 2 + border * 2, .03), frameMat);
+    outer.position.z = .015;
+    const mat = new THREE.Mesh(new THREE.PlaneGeometry(w + margin * 2, h + margin * 2), matMat);
+    mat.position.z = .031;
+    const photoMat = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: .6 });
+    const photo = new THREE.Mesh(new THREE.PlaneGeometry(w, h), photoMat);
+    photo.position.z = .032;
+    const glass = new THREE.Mesh(new THREE.PlaneGeometry(w + margin * 2, h + margin * 2), new THREE.MeshPhysicalMaterial({ transparent: true, opacity: .06, roughness: .05, metalness: 0, color: 0xffffff }));
+    glass.position.z = .034;
+    group.add(shadow, outer, mat, photo, glass);
+    scene.add(group);
+    const reach = Math.max(w, h) * 2.4 + .35;
+    return { group, photoMat, aspect: w / h, stop: { kind: 'frame', index, pos: [slot.x, slot.y, reach], look: [slot.x, slot.y, 0] } };
+});
+
+const fit = (texture, aspect) => {
+    const ia = texture.image.width / texture.image.height;
+    texture.repeat.set(1, 1);
+    texture.offset.set(0, 0);
+    if (ia > aspect) { texture.repeat.x = aspect / ia; texture.offset.x = (1 - texture.repeat.x) / 2; } else { texture.repeat.y = ia / aspect; texture.offset.y = (1 - texture.repeat.y) / 2; }
+};
+const showCollection = (name) => {
+    COLLECTIONS[name].forEach((url, i) => {
+        const frame = frames[i];
+        if (!frame) return;
+        loader.load(url, (texture) => {
+            texture.colorSpace = THREE.SRGBColorSpace;
+            texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+            fit(texture, frame.aspect);
+            frame.photoMat.map?.dispose();
+            frame.photoMat.map = texture;
+            frame.photoMat.color.set(0xffffff);
+            frame.photoMat.needsUpdate = true;
+        });
+    });
+    document.querySelectorAll('[data-collection]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.collection === name)));
+};
+
+// ---------- Boombox on a plinth: door to Horlando Blast ----------
+const plinthMat = new THREE.MeshStandardMaterial({ color: 0xe8e2d6, roughness: .85 });
+const plinth = new THREE.Mesh(new THREE.BoxGeometry(.9, .62, .5), plinthMat);
+plinth.position.set(3.6, .31, .35);
+scene.add(plinth);
+const boom = window.LancoliBoombox.build(THREE);
+boom.group.scale.setScalar(.17);
+boom.group.position.set(3.6, .62 + .2, .35);
+boom.group.rotation.y = -.18;
+scene.add(boom.group);
+
+// ---------- Toolbox: a wooden crate on the floor ----------
+const crate = new THREE.Group();
+const wood = new THREE.MeshStandardMaterial({ color: 0x7a5a3a, roughness: .8 });
+const crateBody = new THREE.Mesh(new THREE.BoxGeometry(.6, .28, .34), wood);
+crateBody.position.y = .14;
+const handle = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, .56, 8), new THREE.MeshStandardMaterial({ color: 0x1a1a1a, metalness: .6, roughness: .3 }));
+handle.rotation.z = Math.PI / 2;
+handle.position.y = .4;
+const posts = [-.27, .27].map((x) => { const p = new THREE.Mesh(new THREE.BoxGeometry(.03, .14, .03), wood); p.position.set(x, .34, 0); return p; });
+crate.add(crateBody, handle, ...posts);
+crate.position.set(4.75, 0, .6);
+crate.rotation.y = -.35;
+scene.add(crate);
+
+// ---------- Plants: sober organic silhouettes, waiting for Blender ----------
+const leafMat = new THREE.MeshStandardMaterial({ color: 0x2f4a2a, roughness: .7, side: THREE.DoubleSide });
+const potMat = new THREE.MeshStandardMaterial({ color: 0xb8a68c, roughness: .9 });
+const plant = (x, z, height) => {
+    const g = new THREE.Group();
+    const pot = new THREE.Mesh(new THREE.CylinderGeometry(.16, .12, .3, 24), potMat);
+    pot.position.y = .15;
+    g.add(pot);
+    for (let i = 0; i < 9; i++) {
+        const a = (i / 9) * Math.PI * 2 + rand();
+        const len = height * (.55 + rand() * .45);
+        const stem = new THREE.Mesh(new THREE.CylinderGeometry(.006, .008, len, 5), leafMat);
+        const tilt = .25 + rand() * .35;
+        stem.position.set(Math.cos(a) * Math.sin(tilt) * len / 2, .3 + Math.cos(tilt) * len / 2, Math.sin(a) * Math.sin(tilt) * len / 2);
+        stem.rotation.set(Math.sin(a) * tilt, 0, -Math.cos(a) * tilt);
+        const leaf = new THREE.Mesh(new THREE.SphereGeometry(.13, 16, 8), leafMat);
+        leaf.scale.set(1, .1, .6);
+        leaf.position.set(Math.cos(a) * Math.sin(tilt) * len, .3 + Math.cos(tilt) * len, Math.sin(a) * Math.sin(tilt) * len);
+        leaf.rotation.set(Math.sin(a) * .8, a, -Math.cos(a) * .8);
+        g.add(stem, leaf);
+    }
+    g.position.set(x, 0, z);
+    scene.add(g);
+};
+plant(-3.4, .45, 1.1);
+plant(2.55, .5, .8);
+
+// ---------- Placeholders behind flags: a sober "coming" box, never a broken door ----------
+const placeholderStops = PLACEHOLDERS.map((p, i) => {
+    const x = 6 + i * 1.3;
+    const label = paint(512, 640, (g, w, h) => {
+        g.fillStyle = '#1e1c17'; g.fillRect(0, 0, w, h);
+        g.strokeStyle = 'rgba(236,230,218,.25)'; g.lineWidth = 4; g.strokeRect(24, 24, w - 48, h - 48);
+        g.fillStyle = '#ece6da'; g.font = '300 44px system-ui, sans-serif'; g.textAlign = 'center';
+        g.fillText(p.name, w / 2, h / 2);
+        g.fillStyle = '#f58a2e'; g.font = '24px system-ui, sans-serif';
+        g.fillText(t('galerie.soon', 'À venir').toUpperCase(), w / 2, h / 2 + 50);
+    });
+    const box = new THREE.Mesh(new THREE.BoxGeometry(.8, 1, .06), [frameMat, frameMat, frameMat, frameMat, new THREE.MeshStandardMaterial({ map: label, roughness: .9 }), frameMat]);
+    box.position.set(x, 1.5, .03);
+    scene.add(box);
+    spot(x, 3.3, x, 1.5, 6);
+    const stop = { kind: 'soon', name: p.name, pos: [x, 1.5, 2.3], look: [x, 1.5, 0] };
+    box.userData.stop = stop;
+    return stop;
+});
+
+// ---------- Stops: the places on the wall ----------
+const STOPS = [
+    { kind: 'wall', pos: [.1, 1.45, 4.4], look: [.1, 1.35, 0] },
+    ...frames.map((f) => f.stop),
+    { kind: 'boombox', pos: [3.3, 1.15, 2.6], look: [3.6, .8, .35] },
+    { kind: 'toolbox', pos: [4.7, .95, 1.9], look: [4.75, .25, .55] },
+    ...placeholderStops
+];
+frames.forEach((f) => f.group.traverse((o) => { o.userData.stop = f.stop; }));
+boom.group.traverse((o) => { o.userData.stop = STOPS.find((s) => s.kind === 'boombox'); });
+crate.traverse((o) => { o.userData.stop = STOPS.find((s) => s.kind === 'toolbox'); });
+plinth.userData.stop = STOPS.find((s) => s.kind === 'boombox');
+
+const nameOf = (stop) => ({
+    wall: t('galerie.place.wall', 'Le mur'),
+    frame: `${t('galerie.place.frame', 'Cadre')} ${SLOTS[stop.index]?.format || ''}`,
+    boombox: t('galerie.place.boombox', 'Horlando Blast'),
+    toolbox: t('galerie.place.toolbox', 'La boîte à outils'),
+    soon: stop.name
+})[stop.kind];
+
+const numEl = document.querySelector('.galerie-num');
+const nameEl = document.querySelector('.galerie-name');
+const enterEl = document.querySelector('.galerie-enter');
+const tools = document.querySelector('.galerie-tools');
+
+const camPos = new THREE.Vector3(...STOPS[0].pos);
+const camLook = new THREE.Vector3(...STOPS[0].look);
+const goalPos = camPos.clone();
+const goalLook = camLook.clone();
+let current = 0;
+const go = (index) => {
+    current = (index + STOPS.length) % STOPS.length;
+    const stop = STOPS[current];
+    goalPos.set(...stop.pos);
+    goalLook.set(...stop.look);
+    if (reduceMotion) { camPos.copy(goalPos); camLook.copy(goalLook); }
+    numEl.textContent = String(current + 1).padStart(2, '0');
+    nameEl.textContent = nameOf(stop);
+    enterEl.hidden = stop.kind !== 'boombox';
+};
+
+// ---------- Input ----------
+const pointer = new THREE.Vector2();
+const parallax = new THREE.Vector2();
+const ray = new THREE.Raycaster();
+const pick = (event) => {
+    const rect = canvas.getBoundingClientRect();
+    pointer.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1);
+    ray.setFromCamera(pointer, camera);
+    const hit = ray.intersectObjects(scene.children, true).find((h) => h.object.userData.stop);
+    return hit?.object.userData.stop;
+};
+canvas.addEventListener('pointermove', (event) => {
+    parallax.set((event.clientX / innerWidth - .5) * 2, (event.clientY / innerHeight - .5) * 2);
+    canvas.classList.toggle('is-pointing', Boolean(pick(event)));
+});
+canvas.addEventListener('click', (event) => {
+    const stop = pick(event);
+    if (!stop) return;
+    const index = STOPS.indexOf(stop);
+    if (index === current && stop.kind === 'boombox') { location.href = 'horla.html'; return; }
+    if (stop.kind === 'toolbox') tools.showModal();
+    go(index);
+});
+document.querySelectorAll('.galerie-step').forEach((b) => b.addEventListener('click', () => go(current + Number(b.dataset.step))));
+addEventListener('keydown', (event) => {
+    if (tools.open) return;
+    if (event.key === 'ArrowRight') go(current + 1);
+    if (event.key === 'ArrowLeft') go(current - 1);
+    if (event.key === 'Escape') go(0);
+    if (event.key === 'Enter' && STOPS[current].kind === 'toolbox') tools.showModal();
+});
+document.querySelectorAll('[data-collection]').forEach((b) => b.addEventListener('click', () => showCollection(b.dataset.collection)));
+
+// ---------- Loop ----------
+const resize = () => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    // narrow screens step back so the wall still fits
+    camera.fov = w / h < 1 ? 58 : 38;
+    camera.updateProjectionMatrix();
+};
+addEventListener('resize', resize);
+resize();
+
+const look = new THREE.Vector3();
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), .05);
+    const k = 1 - Math.exp(-dt * 3.2);
+    camPos.lerp(goalPos, k);
+    camLook.lerp(goalLook, k);
+    const sway = reduceMotion ? 0 : .06;
+    camera.position.set(camPos.x + parallax.x * sway, camPos.y - parallax.y * sway * .5, camPos.z);
+    look.copy(camLook);
+    camera.lookAt(look);
+    if (STOPS[current].kind === 'boombox') boom.reels.forEach((reel) => { reel.rotation.z -= dt * 3; });
+    renderer.render(scene, camera);
+});
+
+showCollection('leaving');
+go(0);
