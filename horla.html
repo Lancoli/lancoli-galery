@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" class="film film--horla stage">
+<html lang="fr" class="film film--horla stage" data-i18n-title="horla.title">
 
 <head>
     <meta charset="utf-8">
@@ -109,21 +109,21 @@
     <main class="page horla">
         <!-- Stage 1: the entrance. A title, a radio set, a cassette. -->
         <section class="horla-intro">
-            <div class="kicker reveal" style="--d:1"><a href="projets.html" data-transition data-label="Projets">← Projets</a> · Projet 02 · Film</div>
+            <div class="kicker reveal" style="--d:1"><a href="projets.html" data-transition data-label="Projets" data-i18n="horla.back">← Projets</a> · <span data-i18n="horla.kicker">Projet 02 · Film</span></div>
             <h1 class="reveal" style="--d:2">Horlando <em>Blast</em></h1>
-            <p class="horla-lead reveal" style="--d:3">Tout commence par une cassette.</p>
-            <p class="reveal" style="--d:4">Horlando vit à Paris, sans emploi, dans quinze mètres carrés, un poste sur
+            <p class="horla-lead reveal" style="--d:3" data-i18n="horla.lead">Tout commence par une cassette.</p>
+            <p class="reveal" style="--d:4" data-i18n="horla.intro">Horlando vit à Paris, sans emploi, dans quinze mètres carrés, un poste sur
                 l’épaule. Sa sœur est morte dans un accident de voiture. Depuis, ce qu’il voit et ce dont il se
                 souvient ne se séparent plus.</p>
             <button type="button" class="horla-start slate reveal" style="--d:5">
                 <span class="horla-start-icon" aria-hidden="true"></span>
-                <span>Insérer la cassette<small>Storyboard audio · v0.6 · 4:44</small></span>
+                <span><span data-i18n="horla.start">Insérer la cassette</span><small data-i18n="horla.start.meta">Storyboard audio · v0.6 · 4:44</small></span>
             </button>
-            <button type="button" class="horla-who slate reveal" style="--d:6" data-file="horlando">Qui est Horlando ? →</button>
+            <button type="button" class="horla-who slate reveal" style="--d:6" data-file="horlando" data-i18n="horla.who">Qui est Horlando ? →</button>
         </section>
 
         <!-- Stage 2: the town. The sound leads, the map follows. -->
-        <section class="horla-world" aria-label="La ville de Horlando Blast">
+        <section class="horla-world" aria-label="La ville de Horlando Blast" data-i18n-attr="aria-label:horla.world.aria">
             <div class="world-legend slate"><b>N05</b>Horlando Blast · storyboard audio</div>
             <div class="world-tabs">
                 <button type="button" class="world-tab slate" data-file="horlando">Horlando · 00</button>

@@ -164,5 +164,14 @@ window.LANCOLI_I18N.fr = {
     'lab.range.grid': 'Carreau',
     'lab.range.rule': 'Lignes',
     'lab.unit.fps': 'p/s',
+    'horla.back': '← Projets',
+    'horla.intro': 'Horlando vit à Paris, sans emploi, dans quinze mètres carrés, un poste sur l’épaule. Sa sœur est morte dans un accident de voiture. Depuis, ce qu’il voit et ce dont il se souvient ne se séparent plus.',
+    'horla.kicker': 'Projet 02 · Film',
+    'horla.lead': 'Tout commence par une cassette.',
+    'horla.start': 'Insérer la cassette',
+    'horla.start.meta': 'Storyboard audio · v0.6 · 4:44',
+    'horla.title': 'Horlando Blast — Film d’animation 3D sur le deuil | Lancoli',
+    'horla.who': 'Qui est Horlando ? →',
+    'horla.world.aria': 'La ville de Horlando Blast',
     'ui.goTo': 'Aller à'
 };
