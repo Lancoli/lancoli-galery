@@ -5005,6 +5005,40 @@ html.is-booked {
     }
 }
 
+/* phone (ticket #1699): one single-line bar, logo + FR/EN + Contact; the page links live in the footer.
+   This block comes after the 900 px rules, which would otherwise show the links again. */
+@media (max-width: 760px) {
+    header {
+        padding: 10px 0 8px
+    }
+
+    header.is-stuck {
+        padding: 6px 0
+    }
+
+    .nav {
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 8px
+    }
+
+    nav {
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+        gap: 8px
+    }
+
+    header nav a:not(.pill),
+    header nav .chapter {
+        display: none
+    }
+
+    header .pill {
+        padding: 0 12px;
+        white-space: nowrap
+    }
+}
+
 /* fingers: every control reaches 44 px, without moving the layout around it */
 @media (max-width: 900px), (pointer: coarse) {
     .logo {
