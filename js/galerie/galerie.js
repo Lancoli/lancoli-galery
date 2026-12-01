@@ -13,28 +13,46 @@ const t = (key, fallback) => (window.lancoliT ? window.lancoliT(key) : fallback)
 const flags = window.GALERIE_FLAGS || {};
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ---------- Collections: placeholders from the site's own images until the owner's photos land ----------
+// ---------- Galleries: several rooms side by side on one long wall, numbered, a pilaster between each ----------
+// The visitor walks from one to the next; the neighbour's first frames show at the edge, so it reads as "there is more".
 const LH = ['001', '002', '003', '004', '005', '006', '012', '013', '014', '015', '017', '018'];
-const COLLECTIONS = {
-    leaving: LH.map((n) => `assets/projects/leaving_home/LH_${n}.webp`),
-    // the selected works of projets.html, same files, same order
-    covers: ['ronny', 'convalescence', 'full-circle-revolution', 'la-fenetre-dans-l-eau', 'tmwtv', 'lls', 'ghostpel']
-        .map((n) => `assets/covers/web/${n}.webp`)
-};
-// What the back of each frame tells. kind: 'sortie' (Lancoli's own release) or 'prod' (made for someone):
-// the two turn in opposite directions. Long horizontal frames turn on the horizontal axis instead.
-const VERSO = {
-    covers: [
-        { title: 'Ronny', sub: 'Single · 2025', kind: 'sortie', note: 'Le premier sorti de l’atelier' },
-        { title: 'Convalescence', sub: 'Feather · album · 2025', kind: 'prod', note: 'Pochette pour Feather' },
-        { title: 'Full Circle Revolution', sub: 'Album · clips 2026', kind: 'sortie', note: 'Le cercle, et ses clips' },
-        { title: 'La fenêtre dans l’eau', sub: 'Album', kind: 'sortie', note: 'À écouter fenêtre ouverte' },
-        { title: 'TMWTV', sub: 'Ibwin · album', kind: 'prod', note: 'Pochette pour Ibwin' },
-        { title: 'Lost Last State', sub: 'Album', kind: 'sortie', note: 'Le dernier état, avant la suite' },
-        { title: 'Ghostpel', sub: 'Single', kind: 'sortie', note: 'Un gospel de fantômes' }
-    ].map((v) => ({ ...v, href: 'projets.html#works' })),
-    leaving: LH.map((n) => ({ title: 'Leaving home', sub: `Photographie n° ${n}`, kind: 'sortie', note: 'Une série en cours', href: 'ancien.html' }))
-};
+const ROOM = 4.6; // metres between two rooms
+const sortie = (title, sub, note, href) => ({ title, sub, note, href, kind: 'sortie' });
+const GALLERIES = [
+    {
+        key: 'covers', name: 'Travaux choisis',
+        images: ['ronny', 'convalescence', 'full-circle-revolution', 'la-fenetre-dans-l-eau', 'tmwtv', 'lls', 'ghostpel'].map((n) => `assets/covers/web/${n}.webp`),
+        // kind 'prod' (made for someone) turns the other way from a 'sortie'
+        verso: [
+            sortie('Ronny', 'Single · 2025', 'Le premier sorti de l’atelier'),
+            { title: 'Convalescence', sub: 'Feather · album · 2025', kind: 'prod', note: 'Pochette pour Feather' },
+            sortie('Full Circle Revolution', 'Album · clips 2026', 'Le cercle, et ses clips'),
+            sortie('La fenêtre dans l’eau', 'Album', 'À écouter fenêtre ouverte'),
+            { title: 'TMWTV', sub: 'Ibwin · album', kind: 'prod', note: 'Pochette pour Ibwin' },
+            sortie('Lost Last State', 'Album', 'Le dernier état, avant la suite'),
+            sortie('Ghostpel', 'Single', 'Un gospel de fantômes')
+        ].map((v) => ({ href: 'projets.html#works', ...v }))
+    },
+    {
+        key: 'leaving', name: 'Leaving home',
+        images: LH.map((n) => `assets/projects/leaving_home/LH_${n}.webp`),
+        verso: LH.map((n) => sortie('Leaving home', `Photographie n° ${n}`, 'Une série en cours', 'ancien.html'))
+    },
+    {
+        key: 'horla', name: 'Le Horla',
+        images: ['bars-01', 'estate-03', 'room-02', 'salon-01', 'station-01', 'bars-03', 'estate-07', 'room-07', 'salon-05', 'station-04']
+            .map((n) => `assets/projects/Horla/web/${n}-s.webp`),
+        verso: ['Bars', 'Estate', 'Room', 'Salon', 'Station', 'Bars', 'Estate', 'Room', 'Salon', 'Station']
+            .map((place) => sortie('Le Horla', place, 'Un conte moderne, en lieux', 'horla.html'))
+    },
+    {
+        key: 'lyon', name: 'Lyon',
+        images: ['jour-dalles', 'nuit-graff', 'ville-tunnel', 'jour-opera', 'nuit-bowl', 'ville-bombes', 'jour-pont', 'nuit-file', 'ville-caps']
+            .map((n) => `assets/projects/lyon/web/${n}-s.webp`),
+        verso: ['Jour', 'Nuit', 'Ville', 'Jour', 'Nuit', 'Ville', 'Jour', 'Nuit', 'Ville']
+            .map((when) => sortie('Lyon', when, 'La ville, de jour comme de nuit', 'lyon.html'))
+    }
+].map((g, i) => ({ ...g, index: i, x: -ROOM * i, label: t(`galerie.col.${g.key}`, g.name) }));
 // A formats in metres (portrait), the frames the owner owns
 const A = { A2: [.42, .594], A4: [.21, .297], A5: [.148, .21] };
 // A salon hang: tight, vertical, four columns climbing the wall. Frames without an image stay hidden.
@@ -110,7 +128,7 @@ sky.shadow.mapSize.set(1024, 1024);
 Object.assign(sky.shadow.camera, { left: -3, right: 4.5, top: 3.5, bottom: -.5, near: 1, far: 15 });
 sky.shadow.radius = 8;
 sky.shadow.bias = -.0005;
-scene.add(sky);
+scene.add(sky, sky.target);
 const camera = new THREE.PerspectiveCamera(38, 1, .15, 30);
 
 // ---------- Procedural textures (canvas), replaced by Blender bakes later ----------
@@ -301,7 +319,7 @@ const grain = (() => {
 const frameMat = new THREE.MeshPhysicalMaterial({ color: 0x1a1816, roughness: .62, roughnessMap: grain, bumpMap: grain, bumpScale: .6, metalness: 0, clearcoat: .1, clearcoatRoughness: .6, envMapIntensity: .55 });
 const matMat = new THREE.MeshStandardMaterial({ color: 0xf1ece2, roughness: .9 });
 const loader = new THREE.TextureLoader();
-const frames = SLOTS.map((slot, index) => {
+const makeFrame = (slot, index, gallery) => {
     const [w, h] = A[slot.format];
     const margin = slot.format === 'A2' ? .07 : .045;
     const border = .022;
@@ -341,8 +359,13 @@ const frames = SLOTS.map((slot, index) => {
     group.add(shadow, pivot);
     scene.add(group);
     const reach = Math.max(w, h) * 2.4 + .35;
-    return { group, pivot, versoMat, axis, size: [fw, fh], dir: 1, flip: 0, href: null, photoMat, aspect: w / h, stop: { kind: 'frame', index, pos: [slot.x + reach * .3, slot.y - .06, reach * .8], look: [slot.x, slot.y, 0] } };
-});
+    return { group, pivot, versoMat, axis, size: [fw, fh], dir: 1, flip: 0, href: null, photoMat, aspect: w / h, stop: { kind: 'frame', index, gallery, format: slot.format, pos: [slot.x + reach * .3, slot.y - .06, reach * .8], look: [slot.x, slot.y, 0] } };
+};
+const frames = [];
+for (const gallery of GALLERIES) {
+    SLOTS.slice(0, gallery.images.length).forEach((slot) => frames.push(makeFrame({ ...slot, x: slot.x + gallery.x }, frames.length, gallery.index)));
+}
+const framesOf = (gi) => frames.filter((f) => f.stop.gallery === gi);;
 
 const fit = (texture, aspect) => {
     const ia = texture.image.width / texture.image.height;
@@ -393,24 +416,49 @@ const paintVerso = (frame, v, n) => {
     frame.dir = v.kind === 'prod' ? -1 : 1;
     frame.href = v.href;
 };
-const showCollection = (name) => {
-    (VERSO[name] || []).forEach((v, i) => { if (frames[i]) paintVerso(frames[i], v, i); });
-    frames.forEach((frame, i) => { frame.group.visible = i < COLLECTIONS[name].length; });
-    COLLECTIONS[name].forEach((url, i) => {
-        const frame = frames[i];
-        if (!frame) return;
-        loader.load(url, (texture) => {
+// a room loads its pictures the first time the visitor comes near it
+const loaded = new Set();
+const loadGallery = (gi) => {
+    const gallery = GALLERIES[gi];
+    if (!gallery || loaded.has(gi)) return;
+    loaded.add(gi);
+    framesOf(gi).forEach((frame, i) => {
+        paintVerso(frame, gallery.verso[i], i);
+        loader.load(gallery.images[i], (texture) => {
             texture.colorSpace = THREE.SRGBColorSpace;
             texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
             fit(texture, frame.aspect);
-            frame.photoMat.map?.dispose();
             frame.photoMat.map = texture;
             frame.photoMat.color.set(0xc8c8c8);
             frame.photoMat.needsUpdate = true;
         });
     });
-    document.querySelectorAll('[data-collection]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.collection === name)));
 };
+
+// each room: its number and name painted on the wall, a pilaster on its left, its own light
+const pilasterMat = new THREE.MeshStandardMaterial({ color: 0xeef0f2, roughness: .9 });
+for (const gallery of GALLERIES) {
+    const sign = document.createElement('canvas');
+    sign.width = 1024; sign.height = 256;
+    const g = sign.getContext('2d');
+    g.fillStyle = '#c95f12'; g.font = '600 54px system-ui, sans-serif';
+    g.fillText(`${String(gallery.index + 1).padStart(2, '0')} / ${String(GALLERIES.length).padStart(2, '0')}`, 8, 70);
+    g.fillStyle = '#1b1d20'; g.font = '400 128px Anton, Impact, sans-serif';
+    g.fillText(gallery.label.toUpperCase(), 4, 210);
+    const tex = new THREE.CanvasTexture(sign);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.2, .3), new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: .8, depthWrite: false }));
+    plate.position.set(gallery.x - 1.05, 3.45, .003);
+    scene.add(plate);
+    if (gallery.index > 0) {
+        const pilaster = new THREE.Mesh(new THREE.BoxGeometry(.34, 4.4, .22), pilasterMat);
+        pilaster.position.set(gallery.x + ROOM / 2 - .35, 2.2, .11);
+        pilaster.castShadow = pilaster.receiveShadow = true;
+        scene.add(pilaster);
+        spot(gallery.x - .2, 3.3, gallery.x - .2, 2, 16);
+        spot(gallery.x + .9, 3.3, gallery.x + .9, 2, 10);
+    }
+}
 
 // ---------- Boombox on a plinth: door to Horlando Blast ----------
 const plinthMat = new THREE.MeshStandardMaterial({ color: 0xe8e2d6, roughness: .85 });
@@ -521,8 +569,10 @@ scene.add(dust);
 
 // ---------- Stops: the places on the wall ----------
 const STOPS = [
-    { kind: 'wall', pos: [1.75, 1.2, 2.55], look: [.1, 1.95, 0] },
-    ...frames.map((f) => f.stop),
+    ...GALLERIES.flatMap((g) => [
+        { kind: 'wall', gallery: g.index, pos: [g.x + 1.75, 1.2, 2.55], look: [g.x + .1, 1.95, 0] },
+        ...framesOf(g.index).map((f) => f.stop)
+    ]),
     { kind: 'boombox', pos: [2.6, 1.2, 1.9], look: [1.95, .82, .35] },
     { kind: 'toolbox', pos: [3.3, 1, 1.6], look: [2.75, .25, .55] },
     ...placeholderStops
@@ -533,8 +583,8 @@ crate.traverse((o) => { o.userData.stop = STOPS.find((s) => s.kind === 'toolbox'
 plinth.userData.stop = STOPS.find((s) => s.kind === 'boombox');
 
 const nameOf = (stop) => ({
-    wall: t('galerie.place.wall', 'Le mur'),
-    frame: `${t('galerie.place.frame', 'Cadre')} ${SLOTS[stop.index]?.format || ''}`,
+    wall: GALLERIES[stop.gallery]?.label,
+    frame: `${GALLERIES[stop.gallery].label} · ${stop.format}`,
     boombox: t('galerie.place.boombox', 'Horlando Blast'),
     toolbox: t('galerie.place.toolbox', 'La boîte à outils'),
     soon: stop.name
@@ -560,11 +610,20 @@ controls.maxAzimuthAngle = 1.2;
 controls.screenSpacePanning = true;
 controls.zoomToCursor = true;
 controls.update();
-const BOUNDS = new THREE.Box3(new THREE.Vector3(-2.2, .2, 0), new THREE.Vector3(3.5 + PLACEHOLDERS.length, 3.8, 1.2));
+const BOUNDS = new THREE.Box3(new THREE.Vector3(-2.2 - ROOM * (GALLERIES.length - 1), .2, 0), new THREE.Vector3(3.5 + PLACEHOLDERS.length, 3.8, 1.2));
 
 // a glide towards a place; any touch of the visitor cancels it
 const glide = { from: [new THREE.Vector3(), new THREE.Vector3()], to: [new THREE.Vector3(), new THREE.Vector3()], t: 1 };
 controls.addEventListener('start', () => { glide.t = 1; });
+const roomsEl = document.querySelector('.galerie-collections');
+const roomButtons = GALLERIES.map((g) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = `<span class="galerie-room-num">${String(g.index + 1).padStart(2, '0')}</span> ${g.label}`;
+    b.addEventListener('click', () => go(STOPS.findIndex((s) => s.kind === 'wall' && s.gallery === g.index)));
+    roomsEl.append(b);
+    return b;
+});
 let current = 0;
 const go = (index) => {
     current = (index + STOPS.length) % STOPS.length;
@@ -577,6 +636,10 @@ const go = (index) => {
     numEl.textContent = String(current + 1).padStart(2, '0');
     nameEl.textContent = nameOf(stop);
     enterEl.hidden = stop.kind !== 'boombox';
+    // the room the visitor stands in, and its neighbours, get their pictures
+    const room = stop.gallery ?? 0;
+    [room - 1, room, room + 1].forEach(loadGallery);
+    roomButtons.forEach((b, i) => b.setAttribute('aria-pressed', String(stop.gallery === i)));
 };
 
 // ---------- Input ----------
@@ -620,7 +683,7 @@ addEventListener('keydown', (event) => {
     if (event.key === 'Escape') go(0);
     if (event.key === 'Enter' && STOPS[current].kind === 'toolbox') tools.showModal();
 });
-document.querySelectorAll('[data-collection]').forEach((b) => b.addEventListener('click', () => showCollection(b.dataset.collection)));
+
 
 // ---------- Loop ----------
 // ---------- Post: short, strong ambient occlusion, then a pronounced depth of field ----------
@@ -658,6 +721,12 @@ renderer.setAnimationLoop(() => {
         controls.target.lerpVectors(glide.from[1], glide.to[1], k);
     }
     BOUNDS.clampPoint(controls.target, controls.target);
+    // the window light and the dust walk with the visitor from room to room
+    const along = Math.round(controls.target.x / ROOM) * ROOM;
+    sun.position.x += (along - 4.5 - sun.position.x) * Math.min(1, dt * 2);
+    sun.target.position.x = sun.position.x + 4.4;
+    sky.position.x = sun.position.x + 6; sky.target.position.x = sun.position.x + 4.5;
+    dust.position.x = sun.position.x + 4.5;
     controls.update();
     if (STOPS[current].kind === 'boombox') boom.reels.forEach((reel) => { reel.rotation.z -= dt * 3; });
     if (!reduceMotion) dustTime.value += dt;
@@ -677,5 +746,4 @@ renderer.setAnimationLoop(() => {
     composer.render(dt);
 });
 
-showCollection('covers');
 go(0);

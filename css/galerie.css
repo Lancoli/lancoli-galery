@@ -48,7 +48,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .galerie-nav a:hover, .galerie-nav [aria-pressed="true"] { color: var(--g-ink); }
 .galerie-nav button { color: var(--g-ink-60); font-size: 11px; }
 
-.galerie-collections { display: flex; gap: 4px; }
+.galerie-collections { display: flex; gap: 4px; flex-wrap: wrap; }
+.galerie-room-num { color: var(--g-hit); margin-right: 4px; }
 .galerie-collections button {
     font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: 8px 12px;
     color: var(--g-ink-60); border-bottom: 1px solid transparent; transition: color .2s, border-color .2s;
