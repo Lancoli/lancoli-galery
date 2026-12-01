@@ -73,13 +73,23 @@
         </dialog>
 
         <div class="galerie-fallback" hidden>
-            <p data-i18n="galerie.fallback">La galerie a besoin de WebGL. Les œuvres restent accessibles :</p>
+            <p data-i18n="galerie.fallback">La galerie n’a pas pu s’afficher (WebGL ou connexion requis). Les œuvres restent accessibles :</p>
             <ul>
                 <li><a href="leaving-home.html">Leaving home</a></li>
                 <li><a href="horla.html">Horlando Blast</a></li>
                 <li><a href="projets.html" data-i18n="nav.projects">Projets</a></li>
             </ul>
         </div>
+        <noscript>
+            <div class="galerie-fallback">
+                <p>La galerie a besoin de JavaScript. Les œuvres restent accessibles :</p>
+                <ul>
+                    <li><a href="leaving-home.html">Leaving home</a></li>
+                    <li><a href="horla.html">Horlando Blast</a></li>
+                    <li><a href="projets.html">Projets</a></li>
+                </ul>
+            </div>
+        </noscript>
     </main>
 
     <script src="js/i18n/fr.js" defer></script>
@@ -87,6 +97,7 @@
     <script src="js/i18n.js" defer></script>
     <script src="js/galerie/config.js" defer></script>
     <script src="js/scene/boombox.js" defer></script>
+    <script src="js/galerie/secours.js" defer></script>
     <script src="js/analytics.js" defer></script>
     <script type="module" src="js/galerie/galerie.js"></script>
     <!-- retours:debut --><script src="retours/retours-config.js" defer></script><script src="retours/retours.js" defer></script><!-- retours:fin -->
