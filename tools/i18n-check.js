@@ -39,6 +39,8 @@ for (const page of pages) {
             errors.push(`${page}: the text of "${key}" differs from the dictionary\n      page : ${flat(inner)}\n      fr.js: ${flat(fr[key])}`);
         }
     }
+    // page title: data-i18n-title="key", on <html> or any tag, counts as a use of the key
+    for (const match of html.matchAll(/<[^>]*\bdata-i18n-title="([^"]+)"[^>]*>/g)) need(match[1], 'data-i18n-title');
     // attributes: data-i18n-attr="aria-label:key; title:key"
     for (const match of html.matchAll(/<[^>]*\bdata-i18n-attr="([^"]+)"[^>]*>/g)) {
         for (const pair of match[1].split(';')) {
