@@ -199,27 +199,75 @@
     --ls-tight: -.06em;
     --ls-normal: 0;
     --ls-wide: .14em;
+
+    /* Theme tone tokens: values used by scoped overrides (film, dark, lyon…) */
+    --tone-ffe2c2: #ffe2c2;
+    --tone-d8e9ff: #d8e9ff;
+    --tone-f6d5ef: #f6d5ef;
+    --tone-d4f1e4: #d4f1e4;
+    --tone-fff0bd: #fff0bd;
+    --tone-d9f0e7: #d9f0e7;
+    --tone-ffd8cc: #ffd8cc;
+    --tone-e6dcff: #e6dcff;
+    --tone-fde7c4: #fde7c4;
+    --tone-cfe6f7: #cfe6f7;
+    --tone-f0dcff: #f0dcff;
+    --tone-ffe0d1: #ffe0d1;
+    --tone-d2ecf7: #d2ecf7;
+    --tone-ffd3e1: #ffd3e1;
+    --tone-e0f3d6: #e0f3d6;
+    --tone-f3d9e8: #f3d9e8;
+    --tone-d6e4fb: #d6e4fb;
+    --tone-dff1e6: #dff1e6;
+    --tone-f8e2cf: #f8e2cf;
+    --tone-1b1a18: #1b1a18;
+    --tone-6d665b: #6d665b;
+    --tone-9c2b1c: #9c2b1c;
+    --tone-e9e4da: #e9e4da;
+    --tone-ece7df: #ece7df;
+    --tone-9b948a: #9b948a;
+
+    /* Theme tone tokens: values used by scoped overrides (film, dark, lyon…) */
+    --tone-100f0d: #100f0d;
+    --tone-3b2a1b: #3b2a1b;
+    --tone-1b2b30: #1b2b30;
+    --tone-2a301c: #2a301c;
+    --tone-33211b: #33211b;
+    --tone-1c2130: #1c2130;
+    --tone-121314: #121314;
+    --tone-ff8a2a: #ff8a2a;
+    --tone-3d4044: #3d4044;
+    --tone-4a2c28: #4a2c28;
+    --tone-2f3236: #2f3236;
+    --tone-27344a: #27344a;
+    --tone-45433f: #45433f;
+    --tone-141516: #141516;
+    --tone-2b2d30: #2b2d30;
+    --tone-3a3320: #3a3320;
+    --tone-1d3338: #1d3338;
+    --tone-3a1f31: #3a1f31;
+    --tone-26282b: #26282b;
 }
 body[data-chapter="2"] {
-    --aura-1: #ffe2c2;
-    --aura-2: #d8e9ff;
-    --aura-3: #f6d5ef;
-    --aura-4: #d4f1e4;
-    --aura-5: #fff0bd;
+    --aura-1: var(--tone-ffe2c2);
+    --aura-2: var(--tone-d8e9ff);
+    --aura-3: var(--tone-f6d5ef);
+    --aura-4: var(--tone-d4f1e4);
+    --aura-5: var(--tone-fff0bd);
 }
 body[data-chapter="3"] {
-    --aura-1: #d9f0e7;
-    --aura-2: #ffd8cc;
-    --aura-3: #e6dcff;
-    --aura-4: #fde7c4;
-    --aura-5: #cfe6f7;
+    --aura-1: var(--tone-d9f0e7);
+    --aura-2: var(--tone-ffd8cc);
+    --aura-3: var(--tone-e6dcff);
+    --aura-4: var(--tone-fde7c4);
+    --aura-5: var(--tone-cfe6f7);
 }
 body[data-chapter="4"] {
-    --aura-1: #f0dcff;
-    --aura-2: #ffe0d1;
-    --aura-3: #d2ecf7;
-    --aura-4: #ffd3e1;
-    --aura-5: #e0f3d6;
+    --aura-1: var(--tone-f0dcff);
+    --aura-2: var(--tone-ffe0d1);
+    --aura-3: var(--tone-d2ecf7);
+    --aura-4: var(--tone-ffd3e1);
+    --aura-5: var(--tone-e0f3d6);
 }
 /* Home: the focal points take the hues of the covers, softened towards paper
    (Full Circle Revolution orange, La fenêtre dans l'eau blue, Ghostpel red, TMWTV magenta, Ronny yellow) */
@@ -1167,13 +1215,13 @@ a.atelier strong::after {
 
 /* "coming soon" cells that complete the grid */
 .work--soon .work-image {
-    --a: #f3d9e8;
-    --b: #d6e4fb
+    --a: var(--tone-f3d9e8);
+    --b: var(--tone-d6e4fb)
 }
 
 .work--soon:last-child .work-image {
-    --a: #dff1e6;
-    --b: #f8e2cf
+    --a: var(--tone-dff1e6);
+    --b: var(--tone-f8e2cf)
 }
 
 .work--soon .work-image::after {
@@ -1555,19 +1603,19 @@ a.project-card:focus-visible {
 /* ---------- Project page: darkened cinema ---------- */
 
 html.film {
-    --paper: #100f0d;
-    --ink: #ece7df;
-    --muted: #9b948a;
+    --paper: var(--tone-100f0d);
+    --ink: var(--tone-ece7df);
+    --muted: var(--tone-9b948a);
     --line: color-mix(in srgb, var(--ink) 16%, transparent);
     --glass: var(--white-05)
 }
 
 html.film body {
-    --aura-1: #3b2a1b;
-    --aura-2: #1b2b30;
-    --aura-3: #2a301c;
-    --aura-4: #33211b;
-    --aura-5: #1c2130
+    --aura-1: var(--tone-3b2a1b);
+    --aura-2: var(--tone-1b2b30);
+    --aura-3: var(--tone-2a301c);
+    --aura-4: var(--tone-33211b);
+    --aura-5: var(--tone-1c2130)
 }
 
 html.film .aura span {
@@ -1590,17 +1638,17 @@ html.film .chapter-hero p {
 
 /* Horla: concrete at night, one accent per place (--accent set on each element) */
 html.film--horla {
-    --paper: #121314;
-    --accent: #ff8a2a
+    --paper: var(--tone-121314);
+    --accent: var(--tone-ff8a2a)
 }
 
 html.film--horla body {
     /* concrete greys, barely tinted with the blue and red of the bus station */
-    --aura-1: #3d4044;
-    --aura-2: #4a2c28;
-    --aura-3: #2f3236;
-    --aura-4: #27344a;
-    --aura-5: #45433f
+    --aura-1: var(--tone-3d4044);
+    --aura-2: var(--tone-4a2c28);
+    --aura-3: var(--tone-2f3236);
+    --aura-4: var(--tone-27344a);
+    --aura-5: var(--tone-45433f)
 }
 
 html.film--horla .aura span {
@@ -2462,10 +2510,10 @@ html.no-gl .stop {
 /* character sheet: an administrative document, typewritten, laid in the drawer */
 .paper {
     /* the sheet rewrites the theme colours: everything in it turns to ink */
-    --ink: #1b1a18;
-    --muted: #6d665b;
+    --ink: var(--tone-1b1a18);
+    --muted: var(--tone-6d665b);
     --line: color-mix(in srgb, var(--ink) 30%, transparent);
-    --accent: #9c2b1c;
+    --accent: var(--tone-9c2b1c);
     position: relative;
     margin-top: 22px;
     padding: 26px 30px 24px;
@@ -2930,7 +2978,7 @@ html.no-gl .stop {
    --route-x: x position of the line, in the gutter between the text and the shots */
 .journey {
     --route-x: 304px;
-    --route: #e8a25a;
+    --route: var(--warm-tan);
     position: relative;
     margin-top: 96px
 }
@@ -3482,8 +3530,8 @@ html.no-gl .stop {
 }
 
 .micro.micro--wide {
-    --tint-a: #fffefb;
-    --tint-b: #e9e4da
+    --tint-a: var(--brightest-white);
+    --tint-b: var(--tone-e9e4da)
 }
 
 .micro--wide .micro-window {
@@ -3625,7 +3673,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
 /* Light cards: a white sheet with a sharp edge, lifted off the background by a hard shadow, no blur.
    --world (set on each card, projets.html) only appears on hover: the shadow and the button */
 .worlds .project-card:not(.project-card--soon) {
-    --world: #e8a25a;
+    --world: var(--warm-tan);
     gap: 34px;
     padding: 14px;
     position: relative;
@@ -3748,8 +3796,8 @@ html.is-ambient .is-ambient-stage .intro-soon {
 }
 
 .loyalty {
-    --ink: #ece7df;
-    --muted: #9b948a;
+    --ink: var(--tone-ece7df);
+    --muted: var(--tone-9b948a);
     --line: color-mix(in srgb, var(--ink) 16%, transparent);
     color: var(--ink);
     background: var(--very-dark)
@@ -4378,16 +4426,16 @@ html.is-ambient .is-ambient-stage .intro-soon {
 /* ---------- Lyon: asphalt, road markings, three spray colours ---------- */
 
 html.film--lyon {
-    --paper: #141516
+    --paper: var(--tone-141516)
 }
 
 html.film--lyon body {
     /* asphalt greys, barely lifted with yellow, cyan and magenta */
-    --aura-1: #2b2d30;
-    --aura-2: #3a3320;
-    --aura-3: #1d3338;
-    --aura-4: #3a1f31;
-    --aura-5: #26282b
+    --aura-1: var(--tone-2b2d30);
+    --aura-2: var(--tone-3a3320);
+    --aura-3: var(--tone-1d3338);
+    --aura-4: var(--tone-3a1f31);
+    --aura-5: var(--tone-26282b)
 }
 
 html.film--lyon .aura span {
@@ -4446,7 +4494,7 @@ html.film--lyon .act-head .slate {
 
 /* the route becomes a road line: wide dashes, yellow once travelled */
 html.film--lyon .journey {
-    --route: #ffd43b
+    --route: var(--highlight-yellow)
 }
 
 html.film--lyon .journey-map path {
@@ -4530,8 +4578,8 @@ html.film .micro figcaption strong {
 }
 
 .pass-body {
-    --ink: #ece7df;
-    --muted: #9b948a;
+    --ink: var(--tone-ece7df);
+    --muted: var(--tone-9b948a);
     --line: color-mix(in srgb, var(--ink) 16%, transparent);
     position: relative;
     display: flex;
