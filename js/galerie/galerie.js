@@ -536,35 +536,86 @@ const placeholderStops = PLACEHOLDERS.map((p, i) => {
     return stop;
 });
 
-// ---------- Dust in the light (shader from Hal's atelier theme, scaled to the room) ----------
-const DUST = 900;
-const dustPos = new Float32Array(DUST * 3);
-const dustPh = new Float32Array(DUST);
-for (let i = 0; i < DUST; i++) {
-    dustPos.set([-2.6 + rand() * 6, .2 + rand() * 3.4, .1 + rand() * 2.6], i * 3);
-    dustPh[i] = rand() * 100;
-}
-const dustGeo = new THREE.BufferGeometry();
-dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
-dustGeo.setAttribute('aPh', new THREE.BufferAttribute(dustPh, 1));
-const dustTime = { value: 0 };
-const dust = new THREE.Points(dustGeo, new THREE.ShaderMaterial({
-    uniforms: { uT: dustTime, uCol: { value: new THREE.Color(0xfffaf0) } },
-    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    vertexShader: /* glsl */`
-        attribute float aPh; uniform float uT; varying float vA;
-        void main() {
-            vec3 p = position + vec3(sin(uT * .13 + aPh) * .12, sin(uT * .09 + aPh * 1.7) * .1 - mod(uT * .012 + aPh, 1.) * .08, cos(uT * .11 + aPh) * .12);
-            vec4 mv = modelViewMatrix * vec4(p, 1.);
-            gl_Position = projectionMatrix * mv;
-            gl_PointSize = (1. + fract(aPh * 7.3) * 2.4) * 2.2 / -mv.z;
-            vA = (.25 + .75 * pow(.5 + .5 * sin(uT * .7 + aPh * 3.), 3.)) * .55;
-        }`,
-    fragmentShader: /* glsl */`
-        uniform vec3 uCol; varying float vA;
-        void main() { float d = length(gl_PointCoord - .5); gl_FragColor = vec4(uCol, vA * (1. - smoothstep(.1, .5, d))); }`
-}));
-dust.frustumCulled = false;
+// ---------- The air: dust and fibres (dust shader from Hal's atelier theme, grown for the room) ----------
+// Palpable but fine. Motes fall very slowly and drift; a few organic fibres, like hairs, faintly tinted, turn as they
+// float. Depth of field is done in the shader (out of focus = larger, softer, fainter), since the bokeh pass cannot see
+// points that write no depth. The mouse stirs what it brushes, a little, more when it moves fast, and it settles.
+const air = { time: { value: 0 }, focus: { value: 2.5 }, rayO: { value: new THREE.Vector3() }, rayD: { value: new THREE.Vector3(0, 0, -1) }, stir: { value: 0 } };
+const AIR_BOX = { x: [-3, 3.2], y: [.15, 3.6], z: [.08, 2.8] };
+const airLayer = (count, fibre) => {
+    const pos = new Float32Array(count * 3), seed = new Float32Array(count * 4);
+    for (let i = 0; i < count; i++) {
+        pos.set([AIR_BOX.x[0] + rand() * (AIR_BOX.x[1] - AIR_BOX.x[0]), rand(), AIR_BOX.z[0] + rand() * (AIR_BOX.z[1] - AIR_BOX.z[0])], i * 3);
+        // phase, size, angle, tint (0 warm grey, .5 pale rose, 1 cool blue)
+        seed.set([rand() * 100, rand(), rand() * 6.283, rand()], i * 4);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 4));
+    const points = new THREE.Points(geo, new THREE.ShaderMaterial({
+        uniforms: { uT: air.time, uFocus: air.focus, uRayO: air.rayO, uRayD: air.rayD, uStir: air.stir, uFibre: { value: fibre ? 1 : 0 } },
+        transparent: true, depthWrite: false, blending: THREE.NormalBlending,
+        vertexShader: /* glsl */`
+            attribute vec4 aSeed; uniform float uT, uFocus, uStir, uFibre; uniform vec3 uRayO, uRayD;
+            varying float vA, vBlur, vAng, vTint;
+            void main() {
+                float ph = aSeed.x;
+                // a slow fall through the room's height, wrapped, with a lazy drift
+                float h = ${(AIR_BOX.y[1] - AIR_BOX.y[0]).toFixed(2)};
+                float fall = uT * (uFibre > .5 ? .006 : .011) * (.6 + aSeed.y);
+                vec3 p = position;
+                p.y = ${AIR_BOX.y[0].toFixed(2)} + mod(position.y * h - fall + ph, h);
+                p += vec3(sin(uT * .11 + ph) * .16, sin(uT * .07 + ph * 1.7) * .05, cos(uT * .09 + ph * 1.3) * .14);
+                // the mouse: pushed away from the pointer's ray, with a little swirl
+                vec3 wp = (modelMatrix * vec4(p, 1.)).xyz;
+                vec3 toP = wp - uRayO;
+                vec3 off = toP - uRayD * dot(toP, uRayD);
+                float d = length(off);
+                float push = uStir * exp(-d * d / .05);
+                vec3 dir = off / max(d, 1e-4);
+                p += (dir * .22 + cross(uRayD, dir) * .14 + vec3(0., .05, 0.)) * push;
+                vec4 mv = modelViewMatrix * vec4(p, 1.);
+                gl_Position = projectionMatrix * mv;
+                float dist = -mv.z;
+                // circle of confusion
+                vBlur = clamp(abs(dist - uFocus) / max(uFocus, .4) * 1.6, 0., 1.);
+                float base = uFibre > .5 ? 26. + aSeed.y * 30. : 2.2 + aSeed.y * 3.6;
+                gl_PointSize = base * (1. + vBlur * (uFibre > .5 ? .6 : 1.4)) * 2.2 / dist;
+                float twinkle = .35 + .65 * pow(.5 + .5 * sin(uT * .6 + ph * 3.), 2.);
+                vA = (uFibre > .5 ? .8 : twinkle * .8) * (1. - vBlur * .6) * smoothstep(.12, .5, dist);
+                vAng = aSeed.z + uT * (.05 + aSeed.y * .08) * (fract(ph) > .5 ? 1. : -1.) + push * 2.;
+                vTint = aSeed.w;
+            }`,
+        fragmentShader: /* glsl */`
+            uniform float uFibre; varying float vA, vBlur, vAng, vTint;
+            void main() {
+                vec2 q = gl_PointCoord - .5;
+                vec3 col = mix(mix(vec3(1., .97, .92), vec3(1., .9, .92), smoothstep(.3, .6, vTint)), vec3(.88, .93, 1.), smoothstep(.7, 1., vTint));
+                float a;
+                if (uFibre > .5) {
+                    // (linear colour: the output pass tone-maps it, so values sit low to read on the white wall)
+                // a thin curved hair across the sprite, its width growing with the blur
+                    float c = cos(vAng), s = sin(vAng);
+                    vec2 r = vec2(c * q.x - s * q.y, s * q.x + c * q.y);
+                    float curve = r.y - sin(r.x * 5. + vTint * 6.) * .06;
+                    float w = .018 + vBlur * .03;
+                    a = (1. - smoothstep(w, w + .012 + vBlur * .03, abs(curve))) * (1. - smoothstep(.3, .46, abs(r.x)));
+                    col *= .08;
+                } else {
+                    float d = length(q);
+                    a = 1. - smoothstep(.08 + vBlur * .2, .5, d);
+                    // against a white wall, dust reads as a soft dark speck with a lighter core
+                    col = mix(col * .1, col * .3, smoothstep(.25, 0., d));
+                }
+                gl_FragColor = vec4(col, vA * a);
+            }`
+    }));
+    points.frustumCulled = false;
+    scene.add(points);
+    return points;
+};
+const dust = new THREE.Group();
+dust.add(airLayer(1400, false), airLayer(70, true));
 scene.add(dust);
 
 // ---------- Stops: the places on the wall ----------
@@ -656,7 +707,21 @@ const pick = (event) => {
 let hovered = null;
 canvas.addEventListener('pointerleave', () => { hovered = null; });
 canvas.addEventListener('pointerdown', (event) => { downAt = [event.clientX, event.clientY]; });
+let lastMove = null;
 canvas.addEventListener('pointermove', (event) => {
+    if (!reduceMotion) {
+        const rect = canvas.getBoundingClientRect();
+        const m = new THREE.Vector2(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1);
+        ray.setFromCamera(m, camera);
+        air.rayO.value.copy(ray.ray.origin);
+        air.rayD.value.copy(ray.ray.direction);
+        const now = performance.now();
+        if (lastMove) {
+            const speed = Math.hypot(event.clientX - lastMove[0], event.clientY - lastMove[1]) / Math.max(16, now - lastMove[2]);
+            air.stir.value = Math.min(1, air.stir.value + speed * .12);
+        }
+        lastMove = [event.clientX, event.clientY, now];
+    }
     if (event.buttons !== 0) return;
     const stop = pick(event);
     canvas.classList.toggle('is-pointing', Boolean(stop));
@@ -729,7 +794,9 @@ renderer.setAnimationLoop(() => {
     dust.position.x = sun.position.x + 4.5;
     controls.update();
     if (STOPS[current].kind === 'boombox') boom.reels.forEach((reel) => { reel.rotation.z -= dt * 3; });
-    if (!reduceMotion) dustTime.value += dt;
+    if (!reduceMotion) air.time.value += dt;
+    air.focus.value = camera.position.distanceTo(controls.target);
+    air.stir.value *= Math.exp(-dt * 1.6);
     // the hovered frame comes off the wall and turns over; the others settle back
     for (const f of frames) {
         const goal = f === hovered ? 1 : 0;
