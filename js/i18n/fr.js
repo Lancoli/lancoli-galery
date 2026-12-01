@@ -174,6 +174,7 @@ window.LANCOLI_I18N.fr = {
     'galerie.next': 'Suivant',
     'galerie.collections': 'Collections',
     'galerie.col.leaving': 'Leaving home',
+    'galerie.verso.cta': 'Cliquer pour entrer',
     'galerie.col.covers': 'Travaux choisis',
     'galerie.place.wall': 'Le mur',
     'galerie.place.frame': 'Cadre',

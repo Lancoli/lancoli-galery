@@ -38,7 +38,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .galerie-top, .galerie-bar { position: absolute; left: 0; right: 0; z-index: 2; padding: var(--g-pad); display: flex; align-items: center; gap: 24px; }
 .galerie-top { top: 0; justify-content: space-between; }
-.galerie-bar { bottom: 0; justify-content: space-between; flex-wrap: wrap; }
+/* three equal columns: the place picker sits at the true centre whatever the sides hold */
+.galerie-bar { bottom: 0; display: grid; grid-template-columns: 1fr auto 1fr; }
+.galerie-hint { justify-self: end; text-align: right; }
 
 .galerie-brand { text-decoration: none; letter-spacing: .32em; text-transform: uppercase; font-size: 12px; }
 .galerie-nav { display: flex; gap: 20px; align-items: center; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
@@ -77,6 +79,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 @media (max-width: 640px) {
     .galerie-hint { display: none; }
-    .galerie-bar { justify-content: center; }
+    .galerie-bar { grid-template-columns: 1fr; justify-items: center; gap: 12px; }
     .galerie-label { min-width: 140px; }
 }

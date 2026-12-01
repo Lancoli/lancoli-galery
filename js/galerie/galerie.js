@@ -21,6 +21,20 @@ const COLLECTIONS = {
     covers: ['ronny', 'convalescence', 'full-circle-revolution', 'la-fenetre-dans-l-eau', 'tmwtv', 'lls', 'ghostpel']
         .map((n) => `assets/covers/web/${n}.webp`)
 };
+// What the back of each frame tells. kind: 'sortie' (Lancoli's own release) or 'prod' (made for someone):
+// the two turn in opposite directions. Long horizontal frames turn on the horizontal axis instead.
+const VERSO = {
+    covers: [
+        { title: 'Ronny', sub: 'Single · 2025', kind: 'sortie', note: 'Le premier sorti de l’atelier' },
+        { title: 'Convalescence', sub: 'Feather · album · 2025', kind: 'prod', note: 'Pochette pour Feather' },
+        { title: 'Full Circle Revolution', sub: 'Album · clips 2026', kind: 'sortie', note: 'Le cercle, et ses clips' },
+        { title: 'La fenêtre dans l’eau', sub: 'Album', kind: 'sortie', note: 'À écouter fenêtre ouverte' },
+        { title: 'TMWTV', sub: 'Ibwin · album', kind: 'prod', note: 'Pochette pour Ibwin' },
+        { title: 'Lost Last State', sub: 'Album', kind: 'sortie', note: 'Le dernier état, avant la suite' },
+        { title: 'Ghostpel', sub: 'Single', kind: 'sortie', note: 'Un gospel de fantômes' }
+    ].map((v) => ({ ...v, href: 'projets.html#works' })),
+    leaving: LH.map((n) => ({ title: 'Leaving home', sub: `Photographie n° ${n}`, kind: 'sortie', note: 'Une série en cours', href: 'ancien.html' }))
+};
 // A formats in metres (portrait), the frames the owner owns
 const A = { A2: [.42, .594], A4: [.21, .297], A5: [.148, .21] };
 // A salon hang: tight, vertical, four columns climbing the wall. Frames without an image stay hidden.
@@ -314,10 +328,20 @@ const frames = SLOTS.map((slot, index) => {
     glass.position.z = .034;
     outer.castShadow = true;
     shadow.material.opacity = .5;
-    group.add(shadow, outer, mat, photo, glass);
+    // the frame turns on a pivot; its soft shadow stays on the wall
+    const pivot = new THREE.Group();
+    pivot.add(outer, mat, photo, glass);
+    const fw = w + (margin + border) * 2, fh = h + (margin + border) * 2;
+    const versoMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .95 });
+    const verso = new THREE.Mesh(new THREE.PlaneGeometry(fw - .006, fh - .006), versoMat);
+    // landscape frames turn on the horizontal axis, portraits on the vertical one
+    const axis = w > h ? 'x' : 'y';
+    verso.rotation[axis] = Math.PI;
+    pivot.add(verso);
+    group.add(shadow, pivot);
     scene.add(group);
     const reach = Math.max(w, h) * 2.4 + .35;
-    return { group, photoMat, aspect: w / h, stop: { kind: 'frame', index, pos: [slot.x + reach * .3, slot.y - .06, reach * .8], look: [slot.x, slot.y, 0] } };
+    return { group, pivot, versoMat, axis, size: [fw, fh], dir: 1, flip: 0, href: null, photoMat, aspect: w / h, stop: { kind: 'frame', index, pos: [slot.x + reach * .3, slot.y - .06, reach * .8], look: [slot.x, slot.y, 0] } };
 });
 
 const fit = (texture, aspect) => {
@@ -326,7 +350,51 @@ const fit = (texture, aspect) => {
     texture.offset.set(0, 0);
     if (ia > aspect) { texture.repeat.x = aspect / ia; texture.offset.x = (1 - texture.repeat.x) / 2; } else { texture.repeat.y = ia / aspect; texture.offset.y = (1 - texture.repeat.y) / 2; }
 };
+// The back of a frame: kraft paper, a gallery label, a pencil note, a stamp, an invitation to click
+const paintVerso = (frame, v, n) => {
+    const [fw, fh] = frame.size;
+    const W = 640, H = Math.round(W * fh / fw);
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    g.fillStyle = '#c9ab82'; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 2200; i++) { g.fillStyle = `rgba(${rand() < .5 ? '90,60,30' : '255,240,210'},${rand() * .12})`; g.fillRect(rand() * W, rand() * H, 1 + rand() * 3, 1); }
+    g.strokeStyle = '#1a1816'; g.lineWidth = W * .05; g.strokeRect(0, 0, W, H);
+    const pad = W * .11, x = pad * 1.35;
+    const ly = H * .16, lh = H * .46;
+    g.fillStyle = '#f6f3ec'; g.fillRect(pad, ly, W - pad * 2, lh);
+    g.fillStyle = '#c95f12'; g.font = `600 ${W * .045}px system-ui, sans-serif`;
+    g.fillText(`N° ${String(n + 1).padStart(2, '0')} · ${v.kind === 'prod' ? 'PROD' : 'SORTIE'}`, x, ly + lh * .17);
+    g.fillStyle = '#1b1d20';
+    let size = W * .1;
+    const title = v.title.toUpperCase();
+    g.font = `400 ${size}px Anton, Impact, sans-serif`;
+    while (g.measureText(title).width > W - pad * 2.7 && size > 20) { size -= 2; g.font = `400 ${size}px Anton, Impact, sans-serif`; }
+    g.fillText(title, x, ly + lh * .45);
+    g.fillStyle = 'rgba(27,29,32,.65)'; g.font = `400 ${W * .045}px system-ui, sans-serif`;
+    g.fillText(v.sub, x, ly + lh * .62);
+    g.fillStyle = '#1b1d20'; g.fillRect(x, ly + lh * .74, W - pad * 2.7, 2);
+    g.fillStyle = '#c95f12'; g.font = `600 ${W * .048}px system-ui, sans-serif`;
+    g.fillText(t('galerie.verso.cta', 'Cliquer pour entrer') + '  →', x, ly + lh * .9);
+    g.save(); g.translate(pad * 1.1, H * .76); g.rotate(-.04);
+    g.fillStyle = 'rgba(40,30,20,.78)'; g.font = `italic 400 ${W * .052}px Georgia, serif`;
+    g.fillText(v.note, 0, 0); g.restore();
+    g.save(); g.translate(W - pad * 1.9, H * .88); g.rotate(-.18);
+    g.strokeStyle = 'rgba(201,95,18,.75)'; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, W * .1, 0, 7); g.stroke();
+    g.fillStyle = 'rgba(201,95,18,.8)'; g.font = `600 ${W * .03}px system-ui, sans-serif`; g.textAlign = 'center';
+    g.fillText('LANCOLI', 0, -W * .012); g.fillText('GALERIE', 0, W * .03); g.restore();
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    frame.versoMat.map?.dispose();
+    frame.versoMat.map = tex;
+    frame.versoMat.needsUpdate = true;
+    // releases and productions turn in opposite directions
+    frame.dir = v.kind === 'prod' ? -1 : 1;
+    frame.href = v.href;
+};
 const showCollection = (name) => {
+    (VERSO[name] || []).forEach((v, i) => { if (frames[i]) paintVerso(frames[i], v, i); });
     frames.forEach((frame, i) => { frame.group.visible = i < COLLECTIONS[name].length; });
     COLLECTIONS[name].forEach((url, i) => {
         const frame = frames[i];
@@ -522,9 +590,14 @@ const pick = (event) => {
     const hit = ray.intersectObjects(scene.children, true).find((h) => h.object.userData.stop);
     return hit?.object.userData.stop;
 };
+let hovered = null;
+canvas.addEventListener('pointerleave', () => { hovered = null; });
 canvas.addEventListener('pointerdown', (event) => { downAt = [event.clientX, event.clientY]; });
 canvas.addEventListener('pointermove', (event) => {
-    if (event.buttons === 0) canvas.classList.toggle('is-pointing', Boolean(pick(event)));
+    if (event.buttons !== 0) return;
+    const stop = pick(event);
+    canvas.classList.toggle('is-pointing', Boolean(stop));
+    hovered = stop?.kind === 'frame' ? frames[stop.index] : null;
 });
 canvas.addEventListener('click', (event) => {
     // a drag that turned the view is not a click
@@ -533,6 +606,9 @@ canvas.addEventListener('click', (event) => {
     if (!stop) return;
     const index = STOPS.indexOf(stop);
     if (index === current && stop.kind === 'boombox') { location.href = 'horla.html'; return; }
+    // a frame showing its back is a door
+    const turned = stop.kind === 'frame' && frames[stop.index];
+    if (turned && turned.flip > .5 && turned.href) { location.href = turned.href; return; }
     if (stop.kind === 'toolbox') tools.showModal();
     go(index);
 });
@@ -585,6 +661,17 @@ renderer.setAnimationLoop(() => {
     controls.update();
     if (STOPS[current].kind === 'boombox') boom.reels.forEach((reel) => { reel.rotation.z -= dt * 3; });
     if (!reduceMotion) dustTime.value += dt;
+    // the hovered frame comes off the wall and turns over; the others settle back
+    for (const f of frames) {
+        const goal = f === hovered ? 1 : 0;
+        f.flip = reduceMotion ? goal : f.flip + (goal - f.flip) * Math.min(1, dt * 6);
+        const k = f.flip * f.flip * (3 - 2 * f.flip);
+        const angle = Math.PI * k * f.dir;
+        f.pivot.rotation.set(f.axis === 'x' ? angle : 0, f.axis === 'y' ? angle : 0, 0);
+        // lifted off the wall so it turns without cutting through it
+        const half = (f.axis === 'x' ? f.size[1] : f.size[0]) / 2;
+        f.pivot.position.z = Math.sin(Math.PI * k) * (half + .03) + k * .045;
+    }
     // focus on what the visitor looks at
     bokeh.uniforms.focus.value = camera.position.distanceTo(controls.target);
     composer.render(dt);
