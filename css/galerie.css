@@ -7,6 +7,11 @@
     --g-hit: #c95f12;
     --g-font: system-ui, -apple-system, "Segoe UI", sans-serif;
     --g-pad: clamp(16px, 3vw, 36px);
+    /* font sizes: same closed catalogue as the rest of the portfolio */
+    --fs-xs: 10px;
+    --fs-s: 12px;
+    --fs-base: 14px;
+    --fs-m: 16px;
 }
 
 * { box-sizing: border-box; }
@@ -42,16 +47,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .galerie-bar { bottom: 0; display: grid; grid-template-columns: 1fr auto 1fr; }
 .galerie-hint { justify-self: end; text-align: right; }
 
-.galerie-brand { text-decoration: none; letter-spacing: .32em; text-transform: uppercase; font-size: 12px; }
-.galerie-nav { display: flex; gap: 20px; align-items: center; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.galerie-brand { text-decoration: none; letter-spacing: .32em; text-transform: uppercase; font-size: var(--fs-s); }
+.galerie-nav { display: flex; gap: 20px; align-items: center; font-size: var(--fs-s); letter-spacing: .12em; text-transform: uppercase; }
 .galerie-nav a { text-decoration: none; color: var(--g-ink-60); transition: color .2s; }
 .galerie-nav a:hover, .galerie-nav [aria-pressed="true"] { color: var(--g-ink); }
-.galerie-nav button { color: var(--g-ink-60); font-size: 11px; }
+.galerie-nav button { color: var(--g-ink-60); font-size: var(--fs-s); }
 
 .galerie-collections { display: flex; gap: 4px; flex-wrap: wrap; }
 .galerie-room-num { color: var(--g-hit); margin-right: 4px; }
 .galerie-collections button {
-    font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: 8px 12px;
+    font-size: var(--fs-s); letter-spacing: .14em; text-transform: uppercase; padding: 8px 12px;
     color: var(--g-ink-60); border-bottom: 1px solid transparent; transition: color .2s, border-color .2s;
 }
 .galerie-collections button[aria-pressed="true"] { color: var(--g-ink); border-color: var(--g-hit); }
@@ -60,20 +65,20 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .galerie-step { width: 40px; height: 40px; border: 1px solid var(--g-ink-20); border-radius: 50%; transition: border-color .2s; }
 .galerie-step:hover { border-color: var(--g-ink); }
 .galerie-label { margin: 0; min-width: 200px; text-align: center; display: flex; gap: 12px; justify-content: center; align-items: baseline; }
-.galerie-num { font-size: 11px; color: var(--g-hit); letter-spacing: .1em; }
-.galerie-name { font-size: 15px; letter-spacing: .06em; }
-.galerie-enter { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; color: var(--g-hit); }
-.galerie-hint { margin: 0; font-size: 11px; color: var(--g-ink-60); letter-spacing: .08em; }
+.galerie-num { font-size: var(--fs-s); color: var(--g-hit); letter-spacing: .1em; }
+.galerie-name { font-size: var(--fs-m); letter-spacing: .06em; }
+.galerie-enter { font-size: var(--fs-s); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; color: var(--g-hit); }
+.galerie-hint { margin: 0; font-size: var(--fs-s); color: var(--g-ink-60); letter-spacing: .08em; }
 
 .galerie-tools {
     background: #f6f7f8; color: var(--g-ink); border: 1px solid var(--g-ink-20); padding: 28px 32px; min-width: 280px;
 }
 .galerie-tools::backdrop { background: rgba(30, 40, 55, .25); }
-.galerie-tools h2 { margin: 0 0 16px; font-weight: 400; font-size: 13px; letter-spacing: .24em; text-transform: uppercase; }
+.galerie-tools h2 { margin: 0 0 16px; font-weight: 400; font-size: var(--fs-base); letter-spacing: .24em; text-transform: uppercase; }
 .galerie-tools ul { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 10px; }
-.galerie-tools a { text-decoration: none; font-size: 18px; }
+.galerie-tools a { text-decoration: none; font-size: var(--fs-m); }
 .galerie-tools a:hover { color: var(--g-hit); }
-.galerie-tools form button { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--g-ink-60); }
+.galerie-tools form button { font-size: var(--fs-s); letter-spacing: .14em; text-transform: uppercase; color: var(--g-ink-60); }
 
 .galerie-fallback { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: var(--g-pad); }
 .galerie-fallback[hidden] { display: none; }

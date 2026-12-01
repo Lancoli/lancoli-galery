@@ -324,7 +324,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 @media (max-width: 480px) {
     /* 6 tools in 360 px: labels must not run into each other */
     .tools { gap: 0; }
-    .tools button { min-width: 0; padding-inline: 0; letter-spacing: 0; font-size: 10px; }
+    .tools button { min-width: 0; padding-inline: 0; letter-spacing: 0; font-size: var(--fs-xs); }
 }
 @media (max-width: 860px) {
     .stagebox { grid-column: 1; grid-row: 2; border-radius: var(--radius-md); }
