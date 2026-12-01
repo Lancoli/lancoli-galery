@@ -321,7 +321,8 @@ const matMat = new THREE.MeshStandardMaterial({ color: 0xf1ece2, roughness: .9 }
 const loader = new THREE.TextureLoader();
 const makeFrame = (slot, index, gallery) => {
     const [w, h] = A[slot.format];
-    const margin = slot.format === 'A2' ? .07 : .045;
+    // no passe-partout: the picture fills the frame, edge to edge
+    const margin = .002;
     const border = .022;
     const group = new THREE.Group();
     group.position.set(slot.x, slot.y, 0);
