@@ -17,11 +17,9 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LH = ['001', '002', '003', '004', '005', '006', '012', '013', '014', '015', '017', '018'];
 const COLLECTIONS = {
     leaving: LH.map((n) => `assets/projects/leaving_home/LH_${n}.webp`),
-    covers: [
-        'lancoli_self_album_cover_full_circle_revolution.webp', 'lancoli_for_feather_album_cover_convalescence.webp',
-        'lancoli_self_album_cover_la_fenetre_dans_l_eau.webp', 'lancoli_for_ibwin_album_TMWTV.webp',
-        'lancoli_selft_album_cover_LLS.webp', 'Birdy.png.webp', 'lancoli_single_ghostpel.png.webp'
-    ].map((n) => `assets/covers/${n}`)
+    // the selected works of projets.html, same files, same order
+    covers: ['ronny', 'convalescence', 'full-circle-revolution', 'la-fenetre-dans-l-eau', 'tmwtv', 'lls', 'ghostpel']
+        .map((n) => `assets/covers/web/${n}.webp`)
 };
 // A formats in metres (portrait), the frames the owner owns
 const A = { A2: [.42, .594], A4: [.21, .297], A5: [.148, .21] };
@@ -592,5 +590,5 @@ renderer.setAnimationLoop(() => {
     composer.render(dt);
 });
 
-showCollection('leaving');
+showCollection('covers');
 go(0);

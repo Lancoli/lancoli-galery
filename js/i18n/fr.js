@@ -174,7 +174,7 @@ window.LANCOLI_I18N.fr = {
     'galerie.next': 'Suivant',
     'galerie.collections': 'Collections',
     'galerie.col.leaving': 'Leaving home',
-    'galerie.col.covers': 'Pochettes',
+    'galerie.col.covers': 'Travaux choisis',
     'galerie.place.wall': 'Le mur',
     'galerie.place.frame': 'Cadre',
     'galerie.place.boombox': 'Horlando Blast',
