@@ -22,6 +22,8 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Une maison blanche sur un talus, des mélèzes et un ciel de fin de jour — image du film Leaving home">
     <meta name="twitter:card" content="summary_large_image">
+    <!-- perf: early connection to the three.js CDN, preload of the engine and the scene script -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="stylesheet" href="css/galerie.css">
     <script type="importmap">
         {
@@ -31,6 +33,8 @@
             }
         }
     </script>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
+    <link rel="modulepreload" href="js/galerie/galerie.js">
 </head>
 
 <body>
