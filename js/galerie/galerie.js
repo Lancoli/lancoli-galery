@@ -111,7 +111,7 @@ const windowCookie = (() => {
     return tex;
 })();
 const sun = new THREE.SpotLight(0xfff4e6, 70, 20, .42, .35, 1);
-sun.position.set(-4.5, 3.9, 3.4);
+sun.position.set(-4.5, 3.5, 2.1);
 sun.target.position.set(-.1, 1.7, 0);
 sun.map = windowCookie;
 sun.castShadow = true;
@@ -343,7 +343,7 @@ const makeFrame = (slot, index, gallery) => {
     const photoMat = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: .85, envMapIntensity: .2 });
     const photo = new THREE.Mesh(new THREE.PlaneGeometry(w, h), photoMat);
     photo.position.z = .032;
-    const glass = new THREE.Mesh(new THREE.PlaneGeometry(w + margin * 2, h + margin * 2), new THREE.MeshPhysicalMaterial({ transparent: true, opacity: .035, roughness: .02, metalness: 0, clearcoat: 1, color: 0xffffff, envMapIntensity: 1 }));
+    const glass = new THREE.Mesh(new THREE.PlaneGeometry(w + margin * 2, h + margin * 2), new THREE.MeshPhysicalMaterial({ transparent: true, opacity: .035, roughness: .02, metalness: 0, clearcoat: .2, color: 0xffffff, envMapIntensity: .2 }));
     glass.position.z = .034;
     outer.castShadow = true;
     shadow.material.opacity = .5;
@@ -616,7 +616,7 @@ const airLayer = (count, fibre) => {
     return points;
 };
 const dust = new THREE.Group();
-dust.add(airLayer(1400, false), airLayer(70, true));
+dust.add(airLayer(900, false), airLayer(45, true));
 scene.add(dust);
 
 // ---------- Stops: the places on the wall ----------
