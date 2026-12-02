@@ -9,6 +9,7 @@ window.LANCOLI_I18N.fr = {
     'nav.tools': 'Ateliers',
     'nav.contact': 'Contact ↗',
     'nav.lang': 'Langue',
+    'a11y.skip': 'Aller au contenu',
     'footer.credit': '© Lancoli · Artiste indépendant · Dijon',
     'footer.approach': 'Démarche',
     'footer.contact': 'Contact',

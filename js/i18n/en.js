@@ -8,6 +8,7 @@ window.LANCOLI_I18N.en = {
     'nav.tools': 'Workshops',
     'nav.contact': 'Contact ↗',
     'nav.lang': 'Language',
+    'a11y.skip': 'Skip to content',
     'footer.credit': '© Lancoli · Independent artist · Dijon',
     'footer.approach': 'Approach',
     'footer.contact': 'Contact',
