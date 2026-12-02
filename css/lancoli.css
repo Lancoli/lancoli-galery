@@ -13,6 +13,14 @@
     --fs-base: 14px;
     --fs-m: 16px;
     --fs-xl: 24px;
+    --fs-label: 10.5px;
+    --fs-caption: 11px;
+    --fs-stamp: 17px;
+    --fs-h-s: 26px;
+    --fs-h-m: 28px;
+    --fs-h-l: 32px;
+    --fs-stat: 34px;
+    --fs-h-xl: 40px;
 
     /* Base colors */
     --paper: #fbfaf7;
@@ -840,7 +848,7 @@ a.atelier strong::after {
 }
 
 .cta-ring text {
-    font: 400 10.5px var(--font-text);
+    font: 400 var(--fs-label) var(--font-text);
     text-transform: uppercase;
     letter-spacing: .46em;
     fill: var(--ink)
@@ -1041,7 +1049,7 @@ a.atelier strong::after {
 }
 
 .head h2 {
-    font: 600 40px var(--font-display);
+    font: 600 var(--fs-h-xl) var(--font-display);
     letter-spacing: var(--ls-tight);
     margin: 0
 }
@@ -2447,7 +2455,7 @@ html.no-gl .stop {
 }
 
 .file h3 {
-    font: 600 26px/1 var(--font-display);
+    font: 600 var(--fs-h-s)/1 var(--font-display);
     letter-spacing: var(--ls-tight);
     margin: 36px 0 10px
 }
@@ -2564,7 +2572,7 @@ html.no-gl .stop {
     padding: 5px 12px 4px;
     border: 3px double var(--error-color);
     color: var(--error-color);
-    font: 700 17px var(--font-text);
+    font: 700 var(--fs-stamp) var(--font-text);
     letter-spacing: .22em;
     text-transform: uppercase;
     rotate: -9deg;
@@ -2587,7 +2595,7 @@ html.no-gl .stop {
     margin: 26px 0 0;
     padding-bottom: 5px;
     border-bottom: 1px solid var(--ink);
-    font: 700 11px var(--font-text);
+    font: 700 var(--fs-caption) var(--font-text);
     letter-spacing: var(--ls-wide);
     text-transform: uppercase
 }
@@ -2936,7 +2944,7 @@ html.no-gl .stop {
 }
 
 .beats h3 {
-    font: 600 26px/1 var(--font-display);
+    font: 600 var(--fs-h-s)/1 var(--font-display);
     letter-spacing: var(--ls-tight);
     margin: 28px 0 10px
 }
@@ -3119,7 +3127,7 @@ html.no-gl .stop {
 }
 
 .backstage-text h3 {
-    font: 600 28px/1 var(--font-display);
+    font: 600 var(--fs-h-m)/1 var(--font-display);
     letter-spacing: var(--ls-tight);
     margin: 12px 0 14px
 }
@@ -3401,7 +3409,7 @@ html.no-gl .stop {
 /* holo foil and glare (.shiny-*), laid on the mount: the tint stays dominant */
 .micro .shiny-holo,
 .micro .shiny-glare {
-    border-radius: inherit
+    border-radius: 0
 }
 
 .micro .shiny-holo {
@@ -3830,7 +3838,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
 
 .loyalty strong {
     margin-top: auto;
-    font: 600 34px/.9 var(--font-display);
+    font: 600 var(--fs-stat)/.9 var(--font-display);
     letter-spacing: var(--ls-tight)
 }
 
@@ -4159,7 +4167,7 @@ html.is-ambient .is-ambient-stage .intro-soon {
 }
 
 .reel-title {
-    font: 600 32px/1 var(--font-display);
+    font: 600 var(--fs-h-l)/1 var(--font-display);
     letter-spacing: var(--ls-tight);
     margin: 10px 0 0
 }
