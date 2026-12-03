@@ -5143,10 +5143,25 @@ html {
     left: 12px;
     top: -64px;
     z-index: 1000;
-    padding: 10px 16px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
     background: var(--ink);
     color: var(--paper);
     border-radius: 6px
 }
 .skip-link:focus-visible { top: 12px; outline: 2px solid var(--paper); outline-offset: 2px }
 main:focus { outline: none }
+
+/* very narrow phones (360 px): the header bar tightens so the Contact pill ends inside the page */
+@media (max-width: 380px) {
+    .nav,
+    nav {
+        gap: 4px
+    }
+
+    header .pill {
+        padding: 0 10px
+    }
+}

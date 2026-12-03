@@ -96,3 +96,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     .galerie-bar { grid-template-columns: 1fr; justify-items: center; gap: 12px; }
     .galerie-label { min-width: 0; flex: 1; }
 }
+
+/* very narrow phones (360 px): brand and nav share the bar without pushing past the edge */
+@media (max-width: 400px) {
+    .galerie-top { gap: 8px; padding-inline: 12px; }
+    .galerie-brand { letter-spacing: .2em; }
+    .galerie-nav { gap: 8px; letter-spacing: .04em; }
+}
