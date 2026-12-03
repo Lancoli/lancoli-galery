@@ -377,7 +377,7 @@ main.page {
     inset: 0;
     opacity: .22;
     mix-blend-mode: multiply;
-    background-image: url("../assets/textures/grain.png")
+    background-image: url("../assets/textures/grain.png.webp")
 }
 
 /* ---------- Transition curtain between chapters ---------- */
