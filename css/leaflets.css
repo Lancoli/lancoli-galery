@@ -70,3 +70,35 @@
 html.film .leaves {
     --leaf-edge: var(--ink)
 }
+
+/* ---------- Tool controls ≥ 44 px at every width, desktop included (ticket #2314) ---------- */
+.lab input:not([type="checkbox"]),
+.lab select,
+.lab button,
+.desk-row input:not([type="checkbox"]),
+.desk-row select,
+.desk-row button {
+    min-height: 44px
+}
+
+.lab input[type="checkbox"],
+.desk-row input[type="checkbox"],
+.desk-check input[type="checkbox"] {
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    flex: none
+}
+
+.desk-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px
+}
+
+button.pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px
+}

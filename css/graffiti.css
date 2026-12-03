@@ -352,8 +352,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     .export-menu { animation: none; }
 }
 
-/* ── touch targets ≥ 44 px (ticket #1565) ── */
-@media (max-width: 860px), (pointer: coarse) {
+/* ── touch targets ≥ 44 px at every width (tickets #1565, #2314) ── */
+@media all {
     .mur-logo { display: inline-flex; align-items: center; min-height: 44px; }
     .seg button, .ico, .tools button, .wallpick select, .export-menu button { min-height: 44px; min-width: 44px; }
     .swatch { width: 44px; height: 44px; }
@@ -361,6 +361,6 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     .sliders input { min-height: 44px; }
     #exportBtn, #picker, #undo, #redo, #clear { min-height: 44px; min-width: 44px; }
 }
-@media (max-width: 860px), (pointer: coarse) {
+@media all {
     .lang button { min-width: 44px; min-height: 44px; }
 }
