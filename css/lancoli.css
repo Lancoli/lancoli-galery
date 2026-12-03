@@ -4676,13 +4676,14 @@ html.film .micro figcaption strong {
     padding: 14px 16px;
     border-radius: var(--radius-xs);
     background: var(--ink);
-    color: var(--ink);
-    transition: background var(--t-medium) ease
+    color: var(--very-dark);
+    transition: background var(--t-medium) ease, color var(--t-medium) ease
 }
 
 .pass-cta:hover,
 .pass-cta:focus-visible {
-    background: var(--warm-tan)
+    background: var(--warm-tan);
+    color: var(--very-dark)
 }
 
 .pass-cta i {

@@ -155,3 +155,12 @@ Reference: docs/design-system.md section 7
 - Checked: every `outline: none` in `css/lancoli.css` is paired with a visible `:focus-visible` style (border, colour
   or shadow) or sits on a canvas that is not a tab stop. No unlabelled button in the HTML pages.
 - Still open: hardcoded colours → tokens (section 5), screenshots at three widths (not capturable in this headless pass).
+
+## 9. Pass of 2026-11-30
+
+- Motion (section 6) is already covered: a global `@media (prefers-reduced-motion: reduce)` in `css/lancoli.css`
+  disables every animation and transition (reveal, drift, halo, CTA); the section 6 "to add" list is closed.
+- `feuillets.html`: the generated range sliders sit inside a `<label>` (`.desk-row`), so each has an accessible name.
+- `--muted-light` is used for no text (checked), so the 4.5:1 rule holds; text colours go through `--muted`/`--ink`.
+- Still open: hardcoded colours → tokens (section 5, large refactor), tab-order walk-through and screenshots at
+  three widths (not capturable in this headless pass).
