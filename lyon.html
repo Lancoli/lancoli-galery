@@ -105,25 +105,25 @@
     <main id="contenu" tabindex="-1" class="page">
         <section class="chapter-hero">
             <div>
-                <div class="kicker reveal" style="--d:1"><a href="projets.html" data-transition data-label="Projets">← Projets</a> · Projet 03 · Micro edits</div>
+                <div class="kicker reveal" style="--d:1" data-i18n-html="lyon.kicker.html"><a href="projets.html" data-transition data-label="Projets">← Projets</a> · Projet 03 · Micro edits</div>
                 <h1 class="reveal" style="--d:2">Ly<em>on</em></h1>
             </div>
-            <p class="reveal" style="--d:3">La ville vue depuis la planche. Trois edits courts, tournés à hauteur de
+            <p class="reveal" style="--d:3" data-i18n="lyon.intro">La ville vue depuis la planche. Trois edits courts, tournés à hauteur de
                 bitume : la nuit au skatepark, le jour sur les dalles, puis tout ce qui défile quand on ne s’arrête
                 plus.</p>
         </section>
 
         <figure class="film-hero reveal" style="--d:4">
-            <a href="assets/projects/lyon/web/triptyque.webp" data-zoom data-caption="Lyon · Nuit, jour, couleurs">
-                <img fetchpriority="high" src="assets/projects/lyon/web/triptyque.webp" width="1600" height="900" alt="Trois images côte à côte : un skateur dans un bowl couvert de graffitis la nuit, un skateur qui pousse sur un pont en plein jour, un mur de bombes de peinture de toutes les couleurs">
+            <a href="assets/projects/lyon/web/triptyque.webp" data-zoom data-caption="Lyon · Nuit, jour, couleurs" data-i18n-attr="data-caption:lyon.hero.caption">
+                <img fetchpriority="high" src="assets/projects/lyon/web/triptyque.webp" width="1600" height="900" alt="Trois images côte à côte : un skateur dans un bowl couvert de graffitis la nuit, un skateur qui pousse sur un pont en plein jour, un mur de bombes de peinture de toutes les couleurs" data-i18n-attr="alt:lyon.hero.alt">
             </a>
-            <figcaption class="slate">Lyon · Nuit, jour, couleurs</figcaption>
+            <figcaption class="slate" data-i18n="lyon.hero.caption">Lyon · Nuit, jour, couleurs</figcaption>
         </figure>
 
         <dl class="sheet reveal" style="--d:5">
             <div><dt class="slate">Format</dt><dd>Micro edits · 9:16</dd></div>
-            <div><dt class="slate">Ambiance</dt><dd>Skate · Graffiti · Bitume</dd></div>
-            <div><dt class="slate">Lieu</dt><dd>Lyon</dd></div>
+            <div><dt class="slate" data-i18n="lyon.sheet.mood">Ambiance</dt><dd data-i18n="lyon.sheet.moodValue">Skate · Graffiti · Bitume</dd></div>
+            <div><dt class="slate" data-i18n="lyon.sheet.place">Lieu</dt><dd>Lyon</dd></div>
             <div><dt class="slate">Edits</dt><dd>03</dd></div>
         </dl>
 
@@ -132,11 +132,11 @@
         <div class="journey">
             <section class="act scroll-reveal" data-stop style="--tint:#ffd43b">
                 <div class="act-head">
-                    <div class="slate">Edit 01 · La nuit</div>
+                    <div class="slate" data-i18n="lyon.night.slate">Edit 01 · La nuit</div>
                     <h2>Day <em>&amp; Night</em></h2>
-                    <p>Le bowl sous les lampadaires. Des graffs sur toutes les courbes, une planche qui passe
+                    <p data-i18n="lyon.night.p1">Le bowl sous les lampadaires. Des graffs sur toutes les courbes, une planche qui passe
                         dessus.</p>
-                    <p>La lumière est orange, le reste est noir.</p>
+                    <p data-i18n="lyon.night.p2">La lumière est orange, le reste est noir.</p>
                 </div>
                 <div class="wall">
                     <figure class="micro shiny" data-micro style="--tint-a:#fff3a6;--tint-b:#ffd43b">
@@ -147,43 +147,43 @@
                                 <video playsinline loop preload="metadata" controls
                                     poster="assets/projects/lyon/web/nuit-bowl.webp"
                                     src="assets/micro%20edits/PART_DAY_%26_NIGHT_1.mp4#t=0.5"></video>
-                                <button class="micro-play" type="button" aria-label="Lire Day &amp; Night" hidden></button>
+                                <button class="micro-play" type="button" aria-label="Lire Day &amp; Night" data-i18n-attr="aria-label:lyon.night.play" hidden></button>
                             </div>
                             <figcaption class="slate"><span><span class="rec" aria-hidden="true"></span>01</span><strong>Day &amp; Night</strong><span class="micro-dur"></span></figcaption>
                         </div>
                     </figure>
                     <figure class="shot shot--tall">
-                        <a href="assets/projects/lyon/web/nuit-bowl.webp" data-zoom data-caption="Day &amp; Night · Le bowl">
-                            <img loading="lazy" src="assets/projects/lyon/web/nuit-bowl.webp" width="720" height="1280" alt="Un skateur en pleine courbe dans un bowl couvert de graffitis, sous une lumière orange">
+                        <a href="assets/projects/lyon/web/nuit-bowl.webp" data-zoom data-caption="Day &amp; Night · Le bowl" data-i18n-attr="data-caption:lyon.night.bowl.caption">
+                            <img loading="lazy" src="assets/projects/lyon/web/nuit-bowl.webp" width="720" height="1280" alt="Un skateur en pleine courbe dans un bowl couvert de graffitis, sous une lumière orange" data-i18n-attr="alt:lyon.night.bowl.alt">
                         </a>
-                        <figcaption class="slate">Le bowl</figcaption>
+                        <figcaption class="slate" data-i18n="lyon.night.bowl">Le bowl</figcaption>
                     </figure>
                     <figure class="shot shot--tall">
-                        <a href="assets/projects/lyon/web/nuit-graff.webp" data-zoom data-caption="Day &amp; Night · Les murs">
-                            <img loading="lazy" src="assets/projects/lyon/web/nuit-graff.webp" width="720" height="1280" alt="Une silhouette de dos devant un mur de graffitis, des lampadaires au fond">
+                        <a href="assets/projects/lyon/web/nuit-graff.webp" data-zoom data-caption="Day &amp; Night · Les murs" data-i18n-attr="data-caption:lyon.night.walls.caption">
+                            <img loading="lazy" src="assets/projects/lyon/web/nuit-graff.webp" width="720" height="1280" alt="Une silhouette de dos devant un mur de graffitis, des lampadaires au fond" data-i18n-attr="alt:lyon.night.walls.alt">
                         </a>
-                        <figcaption class="slate">Les murs</figcaption>
+                        <figcaption class="slate" data-i18n="lyon.night.walls">Les murs</figcaption>
                     </figure>
                     <figure class="shot shot--tall">
-                        <a href="assets/projects/lyon/web/nuit-file.webp" data-zoom data-caption="Day &amp; Night · Filé">
-                            <img loading="lazy" src="assets/projects/lyon/web/nuit-file.webp" width="720" height="1280" alt="Le skatepark filé par le mouvement, des graffitis flous sous les lampadaires">
+                        <a href="assets/projects/lyon/web/nuit-file.webp" data-zoom data-caption="Day &amp; Night · Filé" data-i18n-attr="data-caption:lyon.night.blur.caption">
+                            <img loading="lazy" src="assets/projects/lyon/web/nuit-file.webp" width="720" height="1280" alt="Le skatepark filé par le mouvement, des graffitis flous sous les lampadaires" data-i18n-attr="alt:lyon.night.blur.alt">
                         </a>
-                        <figcaption class="slate">Filé</figcaption>
+                        <figcaption class="slate" data-i18n="lyon.night.blur">Filé</figcaption>
                     </figure>
                 </div>
             </section>
 
             <div class="leg">
-                <p class="leg-label"><span class="slate">Trajet 01</span>Le jour se lève<small>On remonte sur la planche.</small></p>
+                <p class="leg-label" data-i18n-html="lyon.trip1.html"><span class="slate">Trajet 01</span>Le jour se lève<small>On remonte sur la planche.</small></p>
             </div>
 
             <section class="act scroll-reveal" data-stop style="--tint:#3fd0e6">
                 <div class="act-head">
-                    <div class="slate">Edit 02 · Le jour</div>
+                    <div class="slate" data-i18n="lyon.day.slate">Edit 02 · Le jour</div>
                     <h2>H<em>DV</em></h2>
-                    <p>Un pont, les quais, puis les dalles de l’Hôtel de Ville. On pousse, et la ville passe au ras du
+                    <p data-i18n="lyon.day.p1">Un pont, les quais, puis les dalles de l’Hôtel de Ville. On pousse, et la ville passe au ras du
                         sol.</p>
-                    <p>Ciel bleu, pierre claire, quatre roues.</p>
+                    <p data-i18n="lyon.day.p2">Ciel bleu, pierre claire, quatre roues.</p>
                 </div>
                 <div class="wall">
                     <figure class="micro shiny" data-micro style="--tint-a:#b9f3fb;--tint-b:#3fd0e6">
@@ -200,36 +200,36 @@
                         </div>
                     </figure>
                     <figure class="shot shot--tall">
-                        <a href="assets/projects/lyon/web/jour-pont.webp" data-zoom data-caption="HDV · Le pont">
-                            <img loading="lazy" src="assets/projects/lyon/web/jour-pont.webp" width="720" height="1280" alt="Un skateur de dos, sac sur les épaules, qui pousse sur un pont sous un ciel bleu">
+                        <a href="assets/projects/lyon/web/jour-pont.webp" data-zoom data-caption="HDV · Le pont" data-i18n-attr="data-caption:lyon.day.bridge.caption">
+                            <img loading="lazy" src="assets/projects/lyon/web/jour-pont.webp" width="720" height="1280" alt="Un skateur de dos, sac sur les épaules, qui pousse sur un pont sous un ciel bleu" data-i18n-attr="alt:lyon.day.bridge.alt">
                         </a>
-                        <figcaption class="slate">Le pont</figcaption>
+                        <figcaption class="slate" data-i18n="lyon.day.bridge">Le pont</figcaption>
                     </figure>
                     <figure class="shot shot--tall">
-                        <a href="assets/projects/lyon/web/jour-dalles.webp" data-zoom data-caption="HDV · Les dalles">
-                            <img loading="lazy" src="assets/projects/lyon/web/jour-dalles.webp" width="720" height="1280" alt="Des baskets sur une planche de skate qui roule sur de grandes dalles claires">
+                        <a href="assets/projects/lyon/web/jour-dalles.webp" data-zoom data-caption="HDV · Les dalles" data-i18n-attr="data-caption:lyon.day.slabs.caption">
+                            <img loading="lazy" src="assets/projects/lyon/web/jour-dalles.webp" width="720" height="1280" alt="Des baskets sur une planche de skate qui roule sur de grandes dalles claires" data-i18n-attr="alt:lyon.day.slabs.alt">
                         </a>
-                        <figcaption class="slate">Les dalles</figcaption>
+                        <figcaption class="slate" data-i18n="lyon.day.slabs">Les dalles</figcaption>
                     </figure>
                     <figure class="shot shot--tall">
-                        <a href="assets/projects/lyon/web/jour-opera.webp" data-zoom data-caption="HDV · L’Opéra">
-                            <img loading="lazy" src="assets/projects/lyon/web/jour-opera.webp" width="720" height="1280" alt="La façade à arcades de l’Opéra de Lyon et sa verrière en demi-cylindre">
+                        <a href="assets/projects/lyon/web/jour-opera.webp" data-zoom data-caption="HDV · L’Opéra" data-i18n-attr="data-caption:lyon.day.opera.caption">
+                            <img loading="lazy" src="assets/projects/lyon/web/jour-opera.webp" width="720" height="1280" alt="La façade à arcades de l’Opéra de Lyon et sa verrière en demi-cylindre" data-i18n-attr="alt:lyon.day.opera.alt">
                         </a>
-                        <figcaption class="slate">L’Opéra</figcaption>
+                        <figcaption class="slate" data-i18n="lyon.day.opera">L’Opéra</figcaption>
                     </figure>
                 </div>
             </section>
 
             <div class="leg">
-                <p class="leg-label"><span class="slate">Trajet 02</span>En deuspi<small>Plus vite, sans s’arrêter.</small></p>
+                <p class="leg-label" data-i18n-html="lyon.trip2.html"><span class="slate">Trajet 02</span>En deuspi<small>Plus vite, sans s’arrêter.</small></p>
             </div>
 
             <section class="act scroll-reveal" data-stop style="--tint:#ff4fb0">
                 <div class="act-head">
-                    <div class="slate">Edit 03 · Les couleurs</div>
+                    <div class="slate" data-i18n="lyon.colors.slate">Edit 03 · Les couleurs</div>
                     <h2>Mov<em>ing</em></h2>
-                    <p>Le tunnel, les caténaires, une rue rose. Tout défile, jusqu’au mur de bombes.</p>
-                    <p>Toutes les couleurs sont là, rangées par teinte.</p>
+                    <p data-i18n="lyon.colors.p1">Le tunnel, les caténaires, une rue rose. Tout défile, jusqu’au mur de bombes.</p>
+                    <p data-i18n="lyon.colors.p2">Toutes les couleurs sont là, rangées par teinte.</p>
                 </div>
                 <div class="wall">
                     <figure class="micro shiny" data-micro style="--tint-a:#ffc2e6;--tint-b:#ff4fb0">
@@ -246,36 +246,36 @@
                         </div>
                     </figure>
                     <figure class="shot shot--tall">
-                        <a href="assets/projects/lyon/web/ville-tunnel.webp" data-zoom data-caption="Moving · Le tunnel">
-                            <img loading="lazy" src="assets/projects/lyon/web/ville-tunnel.webp" width="720" height="1280" alt="Une voiture aux feux rouges dans un tunnel éclairé de violet, vue depuis un véhicule">
+                        <a href="assets/projects/lyon/web/ville-tunnel.webp" data-zoom data-caption="Moving · Le tunnel" data-i18n-attr="data-caption:lyon.colors.tunnel.caption">
+                            <img loading="lazy" src="assets/projects/lyon/web/ville-tunnel.webp" width="720" height="1280" alt="Une voiture aux feux rouges dans un tunnel éclairé de violet, vue depuis un véhicule" data-i18n-attr="alt:lyon.colors.tunnel.alt">
                         </a>
-                        <figcaption class="slate">Le tunnel</figcaption>
+                        <figcaption class="slate" data-i18n="lyon.colors.tunnel">Le tunnel</figcaption>
                     </figure>
                     <figure class="shot shot--tall">
-                        <a href="assets/projects/lyon/web/ville-bombes.webp" data-zoom data-caption="Moving · Le mur de bombes">
-                            <img loading="lazy" src="assets/projects/lyon/web/ville-bombes.webp" width="720" height="1280" alt="Un présentoir de bombes de peinture rangées par couleur, du rose au vert">
+                        <a href="assets/projects/lyon/web/ville-bombes.webp" data-zoom data-caption="Moving · Le mur de bombes" data-i18n-attr="data-caption:lyon.colors.cans.caption">
+                            <img loading="lazy" src="assets/projects/lyon/web/ville-bombes.webp" width="720" height="1280" alt="Un présentoir de bombes de peinture rangées par couleur, du rose au vert" data-i18n-attr="alt:lyon.colors.cans.alt">
                         </a>
-                        <figcaption class="slate">Les bombes</figcaption>
+                        <figcaption class="slate" data-i18n="lyon.colors.cans">Les bombes</figcaption>
                     </figure>
                     <figure class="shot shot--tall">
-                        <a href="assets/projects/lyon/web/ville-caps.webp" data-zoom data-caption="Moving · Dans le sac">
-                            <img loading="lazy" src="assets/projects/lyon/web/ville-caps.webp" width="720" height="1280" alt="Deux bombes de peinture dans un sac rouge, une main posée dessus">
+                        <a href="assets/projects/lyon/web/ville-caps.webp" data-zoom data-caption="Moving · Dans le sac" data-i18n-attr="data-caption:lyon.colors.bag.caption">
+                            <img loading="lazy" src="assets/projects/lyon/web/ville-caps.webp" width="720" height="1280" alt="Deux bombes de peinture dans un sac rouge, une main posée dessus" data-i18n-attr="alt:lyon.colors.bag.alt">
                         </a>
-                        <figcaption class="slate">Dans le sac</figcaption>
+                        <figcaption class="slate" data-i18n="lyon.colors.bag">Dans le sac</figcaption>
                     </figure>
                 </div>
             </section>
 
             <section class="epilogue scroll-reveal" data-stop>
-                <div class="slate">À suivre</div>
-                <p>La ville est un terrain. <em>On y roule, on la regarde, on y revient.</em></p>
-                <p class="epilogue-note">Trois edits pour l’instant. Les prochains viendront se ranger ici, à la suite.</p>
+                <div class="slate" data-i18n="lyon.next.slate">À suivre</div>
+                <p data-i18n-html="lyon.epilogue.html">La ville est un terrain. <em>On y roule, on la regarde, on y revient.</em></p>
+                <p class="epilogue-note" data-i18n="lyon.next.note">Trois edits pour l’instant. Les prochains viendront se ranger ici, à la suite.</p>
             </section>
         </div>
 
         <a class="next scroll-reveal" href="projets.html" data-transition data-label="Projets">
-            <span class="tag">Retour · Tous les mondes</span>
-            <span class="next-title"><span>Projets</span><i>↺</i></span>
+            <span class="tag" data-i18n="lyon.back.tag">Retour · Tous les mondes</span>
+            <span class="next-title"><span data-i18n="nav.projects">Projets</span><i>↺</i></span>
         </a>
     </main>
 
