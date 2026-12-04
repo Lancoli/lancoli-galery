@@ -164,3 +164,14 @@ Reference: docs/design-system.md section 7
 - `--muted-light` is used for no text (checked), so the 4.5:1 rule holds; text colours go through `--muted`/`--ink`.
 - Still open: hardcoded colours → tokens (section 5, large refactor), tab-order walk-through and screenshots at
   three widths (not capturable in this headless pass).
+
+## 10. Pass of 2026-12-04 (arc a11y, ticket #2333)
+
+- Static sweep of every HTML page: no `<img>` without `alt`, no empty or unnamed `<button>`, every `input` / `select`
+  in `graffiti.html` and `feuillets.html` sits in a `<label>` or carries an `aria-label`, `lang` set on every page.
+- Wall (`index.html`): the stage is `role="img"` with a translated `aria-label`; the current place is announced through
+  `aria-live="polite"`; the room buttons built by `js/galerie/galerie.js` are real `<button type="button">` with a
+  visible name and `aria-pressed`; arrow keys, Escape and Enter work from the keyboard; `css/galerie.css` has a global
+  `:focus-visible`; reduced motion is honoured (`galerie.css`, `lancoli.css`).
+- Still open (unchanged): hardcoded colours → tokens (section 5), screenshots at three widths and a live tab-order
+  walk-through (need a running page; not capturable in this headless pass).
