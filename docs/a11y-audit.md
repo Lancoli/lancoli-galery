@@ -175,3 +175,12 @@ Reference: docs/design-system.md section 7
   `:focus-visible`; reduced motion is honoured (`galerie.css`, `lancoli.css`).
 - Still open (unchanged): hardcoded colours → tokens (section 5), screenshots at three widths and a live tab-order
   walk-through (need a running page; not capturable in this headless pass).
+
+## 11. Pass of 2026-12-07 (arc a11y, ticket #2401)
+
+- Live Playwright pass (360 / 768 / 1440 px, 10 pages): computed text contrast, unnamed controls, Tab walk (1280 px).
+  No unnamed control; the few sub-4.5:1 hits (`feuillets` panel, `lyon` over video, `projets` view pill) are false
+  positives of the script (translucent panel, video or sliding pseudo-element behind the text), checked on screenshots.
+- Fixed: `.lang button:focus-visible` only changed colour (`outline: none`); it now has a 2 px ring (`css/lancoli.css`).
+  The Horla buttons keep their own visible focus (accent fill / border).
+- Still open: hardcoded colours → tokens (section 5).

@@ -1033,8 +1033,13 @@ a.atelier strong::after {
 
 .lang button:hover,
 .lang button:focus-visible {
-    outline: none;
     color: var(--ink)
+}
+
+/* Visible keyboard focus: a ring, not only a colour change (WCAG 2.4.7) */
+.lang button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px
 }
 
 /* ---------- Chapter II: projects ---------- */
