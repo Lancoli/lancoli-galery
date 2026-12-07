@@ -5170,3 +5170,29 @@ main:focus { outline: none }
         padding: 0 10px
     }
 }
+
+/* desktop: nav links, language buttons and footer links reach 44 px too (same rule as the fingers block) */
+@media (min-width: 901px) and (pointer: fine) {
+    nav a:not(.pill),
+    .foot-links a {
+        display: inline-flex;
+        align-items: center;
+        min-width: 44px;
+        min-height: 44px
+    }
+
+    .pill,
+    .slate,
+    .pass-cta,
+    .book-toggle,
+    .horla-who {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px
+    }
+
+    .lang button {
+        min-width: 44px;
+        min-height: 44px
+    }
+}
