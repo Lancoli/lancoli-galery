@@ -417,5 +417,3 @@ requestAnimationFrame(() => setTimeout(() => {
     requestAnimationFrame(frame);
 }, 30));
 
-// To try the engine from the browser console.
-window.murLibre = { engine, setTool, setColor, setSize, setView };
