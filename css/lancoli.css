@@ -1686,8 +1686,16 @@ html.stage body {
 .world-stage canvas {
     display: block;
     width: 100%;
-    height: 100%;
+    height: 100%
+}
+
+.world-stage canvas:focus:not(:focus-visible) {
     outline: none
+}
+
+.world-stage canvas:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -4px
 }
 
 html.stage header {
@@ -1852,6 +1860,11 @@ main.horla input {
     outline: none;
     color: var(--ink);
     border-color: var(--ink)
+}
+
+.horla-who:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px
 }
 
 /* label hooked to the 3D cassette (placed by horla.js) */
@@ -2250,6 +2263,11 @@ html.horla-live .horla-world {
     outline: none;
     opacity: 1;
     color: var(--ink)
+}
+
+.timeline-chapter:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px
 }
 
 .timeline-time {
@@ -4913,7 +4931,10 @@ html.is-booked {
 }
 
 .book.is-immersive .book-canvas {
-    touch-action: none;
+    touch-action: none
+}
+
+.book.is-immersive .book-canvas:focus:not(:focus-visible) {
     outline: none
 }
 
