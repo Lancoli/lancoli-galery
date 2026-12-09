@@ -589,6 +589,7 @@
                     scratch.project(camera);
                     stop.style.translate = `${(scratch.x * .5 + .5) * width}px ${(-scratch.y * .5 + .5) * height}px`;
                     stop.style.visibility = scratch.z < 1 ? '' : 'hidden';
+                    stop.classList.add('is-placed');
                 });
             }
 

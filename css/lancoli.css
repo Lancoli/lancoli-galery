@@ -1994,6 +1994,11 @@ html.horla-live .horla-world {
     cursor: pointer
 }
 
+/* hidden until horla.js has projected them: otherwise they sit at x=0, half cut, during the entrance */
+html:not(.no-gl) .stop:not(.is-placed) {
+    visibility: hidden
+}
+
 .stop.is-active {
     z-index: var(--z-content)
 }
