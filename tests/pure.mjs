@@ -53,5 +53,22 @@ check(/^User-agent:/mi.test(robots), 'robots.txt declares a User-agent');
 const sm = robots.match(/^Sitemap:\s*\S+\/(\S+)$/mi);
 check(!sm || existsSync(join(ROOT, sm[1])), 'robots.txt Sitemap points at an existing file');
 
+// 4. i18n/fr.json and i18n/en.json: valid JSON, same keys, no empty value
+const flat = (o, p = '') => Object.entries(o).flatMap(([k, v]) =>
+  v && typeof v === 'object' ? flat(v, p + k + '.') : [[p + k, v]]);
+const dicts = {};
+for (const lang of ['fr', 'en']) {
+  let parsed = null;
+  try { parsed = JSON.parse(read(`i18n/${lang}.json`)); } catch { /* reported below */ }
+  check(parsed && typeof parsed === 'object', `i18n/${lang}.json is valid JSON`);
+  dicts[lang] = new Map(parsed ? flat(parsed) : []);
+}
+for (const [a, b] of [['fr', 'en'], ['en', 'fr']]) {
+  for (const k of dicts[a].keys()) check(dicts[b].has(k), `i18n: key "${k}" of ${a}.json exists in ${b}.json`);
+}
+for (const lang of ['fr', 'en']) {
+  for (const [k, v] of dicts[lang]) check(typeof v !== 'string' || v.trim() !== '', `i18n/${lang}.json: "${k}" is not empty`);
+}
+
 if (failed) { console.error(`pure: ${failed} failure(s) out of ${checks} checks`); process.exit(1); }
 console.log(`pure: OK\n  ${checks} checks`);
