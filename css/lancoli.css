@@ -36,7 +36,6 @@
     --ink-18: rgba(23, 23, 23, .18);
     --ink-30: rgba(23, 23, 23, .3);
     --ink-35: rgba(23, 23, 23, .35);
-    --ink-45: rgba(23, 23, 23, .45);
     --ink-50: rgba(23, 23, 23, .5);
     --ink-60: rgba(23, 23, 23, .6);
     --ink-70: rgba(23, 23, 23, .7);
@@ -72,7 +71,6 @@
     /* Accent colors */
     --accent-red: #e5412d;
     --accent-orange: #f58a2e;
-    --accent-orange-dark: #7f2215;
     --accent-blue: #2f9fd4;
     --accent-magenta: #c63f9c;
     --accent-yellow: #f2c12e;
@@ -80,13 +78,9 @@
     /* UI colors */
     --line: var(--ink-12);
     --glass: var(--white-42);
-    --shadow-soft: var(--ink-08);
-    --shadow-medium: var(--ink-30);
-    --shadow-strong: var(--ink-35);
     --disabled-text: #444;
 
     /* Box-shadow scale — depth shadows */
-    --shadow-sm: 0 10px 30px -20px var(--ink-30);
     --shadow-md: 0 18px 40px -18px var(--ink-35);
     --shadow-lg: 0 30px 50px -30px var(--ink-50);
     --shadow-xl: 0 30px 60px -30px var(--ink-60);
