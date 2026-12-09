@@ -130,7 +130,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     padding: 6px 10px; text-transform: none; letter-spacing: 0; font-size: var(--fs-s);
 }
 
-.acts { display: flex; align-items: center; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; max-width: 100%; }
 .ico {
     display: grid; place-items: center;
     width: 36px; height: 36px;
