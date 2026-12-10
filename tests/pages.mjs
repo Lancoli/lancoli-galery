@@ -28,6 +28,19 @@ for (const page of pages) {
   check(/<title>[^<]+<\/title>/.test(html), `${page}: empty or missing <title>`);
   check(/<meta[^>]+name="description"[^>]+content="[^"]+"/.test(html), `${page}: meta description missing`);
 
+  // SEO: indexable pages only (noindex pages are exempt)
+  if (!/name="robots"[^>]+noindex/.test(html)) {
+    const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || '';
+    const desc = (html.match(/name="description"[^>]*content="([^"]*)"/) || [])[1] || '';
+    check([...title].length <= 60, `${page}: title over 60 chars (${[...title].length})`);
+    check([...desc].length <= 155, `${page}: description over 155 chars (${[...desc].length})`);
+    for (const p of ['og:title', 'og:description', 'og:image']) {
+      check(new RegExp(`property="${p}"`).test(html), `${page}: ${p} missing`);
+    }
+    check((html.match(/<h1[\s>]/g) || []).length === 1, `${page}: expected exactly one h1`);
+    check(!/<img(?![^>]*\balt=)[^>]*>/.test(html), `${page}: <img> without alt`);
+  }
+
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
   check(dup.length === 0, `${page}: duplicate ids ${[...new Set(dup)].join(', ')}`);
