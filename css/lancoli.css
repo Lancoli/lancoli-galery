@@ -5216,3 +5216,20 @@ main:focus { outline: none }
         min-height: 44px
     }
 }
+
+/* Accessibility (AA): a keyboard focus ring on every control, even those whose hover style
+   removes the outline. Placed last so it wins over the earlier `outline: none` rules. */
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible,
+a.atelier:focus-visible,
+.horla-start:focus-visible,
+.world-tab:focus-visible,
+.timeline-open:focus-visible,
+.file-close:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px
+}
