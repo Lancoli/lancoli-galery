@@ -3577,16 +3577,6 @@ html.no-gl .stop {
     aspect-ratio: 16 / 9
 }
 
-.intro-soon {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding: 18px 16px;
-    border: 1px dashed var(--ink-30);
-    border-radius: var(--radius-md);
-    color: var(--muted)
-}
-
 /* Intro playing: a black veil over the whole page, and on it the video enlarged and blurred
    (canvas fed by lancoli.js) so that the room takes on its colours */
 .ambient {
@@ -3624,8 +3614,7 @@ html.is-ambient .ambient {
 }
 
 .is-ambient-stage .head,
-.is-ambient-stage .micro,
-.is-ambient-stage .intro-soon {
+.is-ambient-stage .micro {
     transition: opacity var(--t-slow) ease, color var(--t-slow) ease, border-color var(--t-slow) ease
 }
 
@@ -3638,8 +3627,7 @@ html.is-ambient .is-ambient-stage .head span {
     color: var(--film-line-stronger)
 }
 
-html.is-ambient .is-ambient-stage .micro:not(.is-playing),
-html.is-ambient .is-ambient-stage .intro-soon {
+html.is-ambient .is-ambient-stage .micro:not(.is-playing) {
     opacity: .18
 }
 
@@ -3880,43 +3868,6 @@ html.is-ambient .is-ambient-stage .intro-soon {
     color: var(--muted)
 }
 
-.support-body>.slate {
-    color: var(--muted)
-}
-
-.support-body h3 {
-    font: 600 var(--fs-fluid-s) / .95 var(--font-display);
-    letter-spacing: var(--ls-tight);
-    margin: 12px 0 14px
-}
-
-.support-body p {
-    margin: 0;
-    line-height: 1.5;
-    color: var(--disabled-text)
-}
-
-.support-list {
-    margin: 20px 0 24px;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--line)
-}
-
-.support-list li {
-    display: grid;
-    grid-template-columns: 84px 1fr;
-    gap: 12px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--line);
-    line-height: 1.45
-}
-
-.support-list .slate {
-    padding-top: 3px;
-    color: var(--muted)
-}
-
 /* quote: funding for culture, and the hoped-for partners */
 .manifesto {
     margin: 0;
@@ -3943,23 +3894,6 @@ html.is-ambient .is-ambient-stage .intro-soon {
     align-items: center
 }
 
-.partners {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin: 0;
-    padding: 0;
-    list-style: none
-}
-
-.partners li {
-    display: grid;
-    place-items: center;
-    min-height: 64px;
-    border: 1px dashed var(--ink-30);
-    color: var(--muted)
-}
-
 @media (max-width: 760px) {
     .worlds {
         margin-top: 96px
@@ -3983,9 +3917,6 @@ html.is-ambient .is-ambient-stage .intro-soon {
         grid-template-columns: 1fr
     }
 
-    .partners {
-        grid-template-columns: repeat(2, 1fr)
-    }
 }
 
 /* ---------- Intros: video player ---------- */
@@ -4172,29 +4103,6 @@ html.is-ambient .is-ambient-stage .intro-soon {
 .reel-time {
     min-width: 11ch;
     text-align: right
-}
-
-/* side panel: current intro + playlist */
-.reel-side {
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    gap: 18px;
-    min-height: 0;
-    padding: 20px;
-    border: 1px solid var(--white-70);
-    background: var(--glass);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px)
-}
-
-.reel-now .rec {
-    animation-play-state: paused;
-    opacity: .3
-}
-
-.reel.is-playing .reel-now .rec {
-    animation-play-state: running;
-    opacity: 1
 }
 
 .reel-title {
