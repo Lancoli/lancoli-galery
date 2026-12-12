@@ -60,6 +60,17 @@ for (const u of urls) {
 }
 check(new Set(urls).size === urls.length, 'sitemap: duplicate URLs');
 check(/Sitemap:\s*\S+sitemap\.xml/i.test(read('robots.txt')), 'robots.txt: no Sitemap line');
+// sitemap images must exist locally; every indexable page must be listed
+const sitemapFiles = new Set(urls.map((u) => new URL(u).pathname.replace(/^\//, '') || 'index.html'));
+for (const m of read('sitemap.xml').matchAll(/<image:loc>([^<]+)<\/image:loc>/g)) {
+  const f = new URL(m[1]).pathname.replace(/^\//, '');
+  check(existsSync(join(ROOT, f)), `sitemap: image ${m[1]} has no file`);
+}
+for (const page of pages) {
+  const html = read(page);
+  if (/name="robots"[^>]+noindex/.test(html)) continue;
+  check(sitemapFiles.has(page), `sitemap: indexable page ${page} is not listed`);
+}
 console.log(`  ${urls.length} sitemap URLs`);
 
 if (failed) { console.error(`${failed} failure(s)`); process.exit(1); }
