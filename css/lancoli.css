@@ -1058,6 +1058,15 @@ a.atelier strong::after {
     font-size: var(--fs-xs)
 }
 
+/* Touch targets: 44 px minimum at every width, not only on small screens (mobile arc) */
+.threshold-bottom a,
+.kicker a,
+.view-switch button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px
+}
+
 /* View switch */
 .view-switch {
     position: relative;
