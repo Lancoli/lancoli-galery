@@ -94,17 +94,13 @@
 
 ## 5. Colour tokens (Design System)
 
-### 🔄 In progress (263 hardcoded colours to replace)
+### ✅ Done (ticket #3066)
 
-**Current state:**
-- 145 hex colours outside `:root`
-- 87 hardcoded `rgba(...)`
-- Total: ~263 occurrences
-
-**Next steps:**
-1. Extract all colours to `:root`
-2. Replace `rgba(...)` with `color-mix(in srgb, var(--token) X%, ...)`
-3. Check that all tokens meet AA (4.5:1)
+**State measured on 2026-12-12** (`node tools/design-lint.mjs Lancoli`):
+- 0 hex colours outside `:root`, 0 distinct colours, 0 hardcoded `rgba(...)` in `css/*.css`
+- The ~263 figure above was stale: the CSS already uses tokens. Baseline lowered to 0 for these three measures.
+- Remaining hex values are per-element custom properties set inline (`--accent`, `--tint`, `--world` in `horla.html`, `lyon.html`, `projets.html`): data, not styles.
+- Contrast of the tokens (>= 4.5:1) and the 3-width screenshots: see ticket #3067.
 
 Reference: docs/design-system.md section 7
 
@@ -184,3 +180,11 @@ Reference: docs/design-system.md section 7
 - Fixed: `.lang button:focus-visible` only changed colour (`outline: none`); it now has a 2 px ring (`css/lancoli.css`).
   The Horla buttons keep their own visible focus (accent fill / border).
 - Still open: hardcoded colours → tokens (section 5).
+
+## 12. Pass of 2026-12-11 (arc a11y, ticket #2985)
+
+- Skip link (WCAG 2.4.1) added to `index.html` and `graffiti.html`, the two pages that had none (key `a11y.skip`,
+  style in `css/galerie.css` / `css/graffiti.css` with the page tokens, visible ring on focus). The `<main>` is the
+  target (`id="contenu"`, `tabindex="-1"`).
+- Re-checked statically: lang on every page, no unnamed button or input, no `<img>` without `alt`, no positive tabindex.
+- Still open: hardcoded colours → tokens (section 5); screenshots at three widths (not capturable headless).
