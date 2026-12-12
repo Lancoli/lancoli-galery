@@ -236,8 +236,10 @@ for (const color of COLORS) {
     b.type = 'button';
     b.className = 'swatch';
     b.setAttribute('role', 'radio');
-    b.setAttribute('aria-label', color);
-    b.title = color;
+    // readable colour name (not the hex code) for screen readers and the tooltip
+    const colorName = window.lancoliT ? window.lancoliT('mur.color.' + color.slice(1)) : color;
+    b.setAttribute('aria-label', colorName);
+    b.title = colorName;
     b.dataset.color = color;
     b.style.setProperty('--c', color);
     b.addEventListener('click', () => setColor(color));
