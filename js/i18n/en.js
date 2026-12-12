@@ -130,6 +130,7 @@ window.LANCOLI_I18N.en = {
     'ui.pause': 'Pause',
     'ui.play': 'Play',
     'ui.mute': 'Mute',
+    'ui.videoError': 'This video will not load. Check your connection, then reload the page.',
     'ui.sound': 'Sound',
     // --- 404 page ---
     'notfound.title': 'Page not found | Lancoli',

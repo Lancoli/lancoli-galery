@@ -131,6 +131,7 @@ window.LANCOLI_I18N.fr = {
     'ui.pause': 'Pause',
     'ui.play': 'Lire',
     'ui.mute': 'Muet',
+    'ui.videoError': 'Cette vidéo ne se charge pas. Vérifie ta connexion, puis recharge la page.',
     'ui.sound': 'Son',
     // --- 404 page ---
     'notfound.title': 'Page introuvable | Lancoli',

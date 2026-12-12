@@ -5242,3 +5242,15 @@ a.atelier:focus-visible,
     outline: 2px solid var(--ink);
     outline-offset: 2px
 }
+
+/* Video error state: short message over the frame, in the page's own palette */
+.media-error {
+    position: absolute;
+    inset: auto 0 0 0;
+    margin: 0;
+    padding: .75rem 1rem;
+    background: var(--deepest-dark);
+    color: var(--pure-white);
+    font-size: .9rem;
+    text-align: center;
+}

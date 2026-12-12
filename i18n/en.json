@@ -116,6 +116,7 @@
   "ui.pause": "Pause",
   "ui.play": "Play",
   "ui.mute": "Mute",
+  "ui.videoError": "This video will not load. Check your connection, then reload the page.",
   "ui.sound": "Sound",
   "notfound.title": "Page not found | Lancoli",
   "notfound.description": "This page does not exist (any more). Back to the gallery of Lancoli, committed visual artist and musician.",

@@ -542,6 +542,18 @@
         });
     });
 
+    // Video error state: a source that does not load says so, instead of a silent black frame
+    const watchVideoError = (video, host) => {
+        video.addEventListener('error', () => {
+            if (host.querySelector('.media-error')) return;
+            const note = document.createElement('p');
+            note.className = 'media-error';
+            note.setAttribute('role', 'status');
+            note.textContent = (window.lancoliT || ((k) => k))('ui.videoError');
+            host.appendChild(note);
+        });
+    };
+
     // Intros: home-made video player, with a playlist
     document.querySelectorAll('[data-reel]').forEach((reel) => {
         const screen = reel.querySelector('.reel-screen');
@@ -557,6 +569,7 @@
         let current = Math.max(0, items.findIndex((item) => item.hasAttribute('aria-current')));
 
         video.removeAttribute('controls');
+        watchVideoError(video, screen);
         ui.hidden = false;
         big.hidden = false;
         reel.querySelector('.reel-nav').hidden = items.length < 2;
@@ -655,6 +668,7 @@
         const label = button.getAttribute('aria-label');
 
         video.removeAttribute('controls');
+        watchVideoError(video, mount);
         button.hidden = false;
 
         const t = window.lancoliT || ((k) => k);
