@@ -32,12 +32,12 @@ Check: `node tools/i18n-check.js` (same keys on both sides, every key used exist
 ## Layout
 
 - Pages at the root (`index.html`, `ancien.html`, `demarche.html`, `projets.html`, `feuillets.html`, `graffiti.html`, `horla.html`, `leaving-home.html`, `lyon.html`, `contact.html`, `404.html`).
-- `css/` styles · `js/` scripts (`js/galerie/` the home wall, `js/scene/` scene objects such as the boombox, `js/graffiti/` the graffiti wall engine, `js/i18n/` dictionaries) · `assets/` media.
-- `docs/` product, design system, audits, operations · `tests/` · `tools/` (i18n check and export, `fresque.mjs`) · `retours/` feedback widget (shared copy, do not edit here).
+- `css/` styles · `js/` scripts (`js/galerie/` the home wall, `js/scene/` scene objects such as the boombox, `js/graffiti/` the graffiti wall engine, `js/i18n/` dictionaries) · `assets/` media (heavy sources moved to `sources/`).
+- `docs/` product, design system, audits, operations · `tests/` · `tools/` (i18n check and export, `fresque.mjs`, `medias-orphelins.mjs` which lists unused media) · `retours/` feedback widget (shared copy, do not edit here).
 
 ## Tests
 
-`npm test` runs `tests/smoke.mjs`, `links.mjs`, `assets.mjs`, `pages.mjs`, `galerie.mjs`, `markup.mjs`, `i18n-runtime.mjs`, `tools/i18n-check.test.js` and `tools/i18n-check.js`. `node tests/e2e.mjs` runs the critical path in a browser (needs the portfolio folder around it).
+`npm test` runs `tests/smoke.mjs`, `links.mjs`, `assets.mjs`, `pages.mjs`, `galerie.mjs`, `wall.mjs`, `markup.mjs`, `pure.mjs`, `i18n-runtime.mjs`, `tools/i18n-check.test.js` and `tools/i18n-check.js`. `node tests/e2e.mjs` runs the critical path in a browser (needs the portfolio folder around it).
 
 ## Quality
 

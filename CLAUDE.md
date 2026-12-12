@@ -17,7 +17,7 @@ Mur libre, stories and pochette are **a toolbox**, not displayed pages. Full bri
   collaboration, figure or quote that does not come from David.
 - **Sound no longer lives here**: everything music lives in LancoliStudio.
 - **Sunset colour**: `--hit #f58a2e` (Full Circle Revolution cover), gradient towards `#7f2215`. Never fluorescent green again.
-- **On hover, nothing moves**: no translate, rotate or tilt on cards or their children (18 cases to fix,
+- **On hover, nothing moves**: no translate, rotate or tilt on cards or their children (baseline at 0,
   see `docs/design-baseline.json`).
 - **Languages**: code, comments and docs in English. Every visitor sentence goes into both `js/i18n/fr.js` and
   `js/i18n/en.js` (same key); `node tools/i18n-check.js` must stay at 0 errors. View ids and DOM ids that are still
