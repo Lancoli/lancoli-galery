@@ -188,3 +188,12 @@ Reference: docs/design-system.md section 7
   target (`id="contenu"`, `tabindex="-1"`).
 - Re-checked statically: lang on every page, no unnamed button or input, no `<img>` without `alt`, no positive tabindex.
 - Still open: hardcoded colours → tokens (section 5); screenshots at three widths (not capturable headless).
+
+## 13. Pass of 2026-12-13 (arc a11y, ticket #3177)
+
+- Static re-check: every HTML page carries a skip link, no positive `tabindex`, no `<img>` without `alt`; the only
+  unlabelled `input` is the range slider generated inside a `<label>` in `feuillets.html`.
+- Tokens: `design-lint` shows no regression and 0 hard-coded colours; the only named offences are the `.skip-link`
+  corner radii (6 px), a rounding matter, not an accessibility one.
+- Screenshots at 390 / 768 / 1280 px for all ten pages are in `captures/a11y-3067/` (ticket #3067).
+- Nothing new to fix on the AA criteria listed above.
