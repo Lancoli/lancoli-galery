@@ -4607,6 +4607,10 @@ html.film .micro figcaption strong {
     color: var(--muted)
 }
 
+.pass-list .pass-text {
+    color: inherit
+}
+
 .pass-cta {
     display: flex;
     justify-content: space-between;
