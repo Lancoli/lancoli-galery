@@ -2246,6 +2246,7 @@ html:not(.no-gl) .stop:not(.is-placed) {
     height: 100%;
     padding: 5px 4px 0 0;
     overflow: hidden;
+    text-overflow: ellipsis;
     border: 0;
     border-top: 2px solid var(--accent);
     border-right: 3px solid transparent;
