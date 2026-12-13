@@ -20,6 +20,8 @@ const keysOf = (f) => new Set([...read(f).matchAll(/['"]([\w.-]+)['"]\s*:/g)].ma
 const fr = keysOf('js/i18n/fr.js');
 const en = keysOf('js/i18n/en.js');
 
+const seenTitles = new Map();
+const seenDescs = new Map();
 const pages = readdirSync(ROOT).filter((f) => f.endsWith('.html'));
 for (const page of pages) {
   const html = read(page).replace(/<!--[\s\S]*?-->/g, '');
@@ -32,6 +34,10 @@ for (const page of pages) {
   if (!/name="robots"[^>]+noindex/.test(html)) {
     const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || '';
     const desc = (html.match(/name="description"[^>]*content="([^"]*)"/) || [])[1] || '';
+    check(!seenTitles.has(title), `${page}: title duplicates ${seenTitles.get(title)}`);
+    check(!seenDescs.has(desc), `${page}: description duplicates ${seenDescs.get(desc)}`);
+    seenTitles.set(title, page);
+    seenDescs.set(desc, page);
     check([...title].length <= 60, `${page}: title over 60 chars (${[...title].length})`);
     check([...desc].length <= 155, `${page}: description over 155 chars (${[...desc].length})`);
     for (const p of ['og:title', 'og:description', 'og:image']) {
