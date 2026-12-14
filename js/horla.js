@@ -5,15 +5,16 @@
     // Chapters of the audio storyboard. PROVISIONAL timecodes, set on the dips of the sound:
     // to replace with the real cut. `at` = position of the place in the town (x, z).
     const CHAPTERS = [
-        { id: 'barres', title: 'Les barres', start: 0, color: '#f2c14e', at: [-52, -10] },
-        { id: 'lotissement', title: 'Le lotissement', start: 58.6, color: '#c79bf2', at: [-25, 3] },
-        { id: 'chambre', title: 'La chambre', start: 115.3, color: '#58c7e0', at: [1, -15] },
-        { id: 'terminus', title: 'Le terminus', start: 155, color: '#ff4d3d', at: [28, 1] },
-        { id: 'poste', title: 'Le poste', start: 213.8, color: '#ff8a2a', at: [54, -12] }
+        { id: 'barres', key: 'horla.stop.bars', start: 0, color: '#f2c14e', at: [-52, -10] },
+        { id: 'lotissement', key: 'horla.stop.estate', start: 58.6, color: '#c79bf2', at: [-25, 3] },
+        { id: 'chambre', key: 'horla.stop.room', start: 115.3, color: '#58c7e0', at: [1, -15] },
+        { id: 'terminus', key: 'horla.stop.terminus', start: 155, color: '#ff4d3d', at: [28, 1] },
+        { id: 'poste', key: 'horla.stop.radio', start: 213.8, color: '#ff8a2a', at: [54, -12] }
     ];
     // Models supplied later: a .glb path replaces the mock-up (local server required).
     const MODELS = { boombox: null, cassette: null };
 
+    const t = window.lancoliT || ((k) => k);
     const root = document.documentElement;
     const stage = document.querySelector('.world-stage');
     const audio = document.getElementById('horla-audio');
@@ -62,7 +63,7 @@
         const chapter = CHAPTERS[index];
         timeline.style.setProperty('--accent', chapter.color);
         numLabel.textContent = `Lieu 0${index + 1} / 0${CHAPTERS.length}`;
-        titleLabel.textContent = chapter.title;
+        titleLabel.textContent = t(chapter.key);
         stops.forEach((stop, i) => stop.classList.toggle('is-active', i === index));
         CHAPTERS.forEach((c, i) => c.button.classList.toggle('is-active', i === index));
     };
@@ -83,9 +84,8 @@
         button.style.setProperty('--accent', chapter.color);
         button.style.left = `${(chapter.start / envelope.duration) * 100}%`;
         button.style.width = `${((end - chapter.start) / envelope.duration) * 100}%`;
-        const t = window.lancoliT || ((k) => k);
-        button.innerHTML = `<i>0${i + 1}</i><span>${chapter.title}</span>`;
-        button.setAttribute('aria-label', `${t('ui.goTo')}: ${chapter.title}`);
+        button.innerHTML = `<i>0${i + 1}</i><span>${t(chapter.key)}</span>`;
+        button.setAttribute('aria-label', `${t('ui.goTo')}: ${t(chapter.key)}`);
         button.addEventListener('click', () => {
             audio.currentTime = chapter.start;
             pendingTime = chapter.start;
