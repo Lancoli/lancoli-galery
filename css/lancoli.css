@@ -5096,7 +5096,7 @@ html {
     padding: 0 16px;
     background: var(--ink);
     color: var(--paper);
-    border-radius: 6px
+    border-radius: 0
 }
 .skip-link:focus-visible { top: 12px; outline: 2px solid var(--paper); outline-offset: 2px }
 main:focus { outline: none }

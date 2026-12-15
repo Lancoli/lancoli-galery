@@ -197,3 +197,10 @@ Reference: docs/design-system.md section 7
   corner radii (6 px), a rounding matter, not an accessibility one.
 - Screenshots at 390 / 768 / 1280 px for all ten pages are in `captures/a11y-3067/` (ticket #3067).
 - Nothing new to fix on the AA criteria listed above.
+
+## 14. Pass of 2026-12-15 (arc a11y, ticket #3384)
+
+- Static re-check: skip link on every page, no positive `tabindex`, no `<img>` without `alt`, `i18n-check` at 0 errors.
+- Fixed: the `.skip-link` corners (6 px) were the only named design-lint offence; now square (`css/lancoli.css`; the
+  copies in `galerie.css` / `graffiti.css` are edited too but still uncommitted in the shared tree).
+- Contrast, focus and names: nothing new since sections 10-13; screenshots stay in `captures/a11y-3067/`.
