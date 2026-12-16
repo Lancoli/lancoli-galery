@@ -4510,6 +4510,9 @@ html.film .micro figcaption strong {
         gap: 10px
     }
 
+    /* straight stickers: a tilted corner would slide under its neighbour's caption */
+    .wall .shot:nth-child(n) { rotate: none }
+
     .wall .micro {
         grid-column: 1 / -1;
         width: min(320px, 100%);
@@ -5170,4 +5173,14 @@ a.atelier:focus-visible,
     color: var(--pure-white);
     font-size: .9rem;
     text-align: center;
+}
+
+/* Narrow screens: the caption goes under the picture, so the zoom link no longer covers it (overlaps audit) */
+@media (max-width: 760px) {
+    .shot figcaption,
+    .film-hero figcaption {
+        position: static;
+        padding: 8px 10px;
+        border-radius: 0
+    }
 }

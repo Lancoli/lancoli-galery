@@ -261,7 +261,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 }
 .palette {
     display: grid;
-    grid-template-columns: repeat(16, 22px);
+    grid-template-columns: repeat(16, 44px);
     gap: 4px;
     flex: none;
 }
@@ -302,7 +302,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 /* ── narrow screens ── */
 @media (max-width: 1180px) {
     .free { display: none; }
-    .palette { grid-template-columns: repeat(8, 22px); }
+    .palette { grid-template-columns: repeat(8, 44px); }
 }
 @media (max-width: 860px) {
     .mur {
@@ -335,8 +335,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
         padding: 10px 12px;
         border-radius: var(--radius-lg);
     }
-    .palette { grid-template-columns: none; grid-auto-flow: column; overflow-x: auto; max-width: calc(100% - 92px); padding: 4px 2px; scrollbar-width: none; }
-    .palette::-webkit-scrollbar { display: none; }
+    /* wraps instead of scrolling: no swatch hides under its neighbours (overlaps audit) */
+    .palette { grid-template-columns: repeat(auto-fill, 44px); flex: 1 1 100%; justify-content: start; }
     .sliders { flex-basis: 100%; gap: 10px; }
     .export-menu { position: fixed; left: 8px; right: 8px; top: 96px; width: auto; max-width: none; }
 }
