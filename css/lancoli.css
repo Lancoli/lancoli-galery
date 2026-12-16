@@ -4496,8 +4496,12 @@ html.film--lyon .leg-label small {
 }
 
 /* the slide card is light: its label stays dark, even on a film page */
+html.film .micro figcaption {
+    color: var(--tone-1b1a18)
+}
+
 html.film .micro figcaption strong {
-    color: var(--ink)
+    color: var(--tone-1b1a18)
 }
 
 @media (max-width: 760px) {
