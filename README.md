@@ -37,7 +37,7 @@ Check: `node tools/i18n-check.js` (same keys on both sides, every key used exist
 
 ## Tests
 
-`npm test` runs `tests/smoke.mjs`, `syntax.mjs`, `links.mjs`, `assets.mjs`, `pages.mjs`, `galerie.mjs`, `wall.mjs`, `markup.mjs`, `pure.mjs`, `leaflets.mjs`, `data.mjs`, `analytics.mjs`, `i18n-runtime.mjs`, `tools/i18n-check.test.js` and `tools/i18n-check.js`. `node tests/e2e.mjs` runs the critical path in a browser (needs the portfolio folder around it).
+`npm test` runs `tests/smoke.mjs`, `syntax.mjs`, `links.mjs`, `assets.mjs`, `pages.mjs`, `galerie.mjs`, `wall.mjs`, `markup.mjs`, `pure.mjs`, `orphans.mjs`, `leaflets.mjs`, `data.mjs`, `analytics.mjs`, `i18n-runtime.mjs`, `tools/i18n-check.test.js` and `tools/i18n-check.js`. `node tests/e2e.mjs` runs the critical path in a browser (needs the portfolio folder around it).
 
 ## Quality
 
