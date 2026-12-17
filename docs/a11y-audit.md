@@ -204,3 +204,11 @@ Reference: docs/design-system.md section 7
 - Fixed: the `.skip-link` corners (6 px) were the only named design-lint offence; now square (`css/lancoli.css`; the
   copies in `galerie.css` / `graffiti.css` are edited too but still uncommitted in the shared tree).
 - Contrast, focus and names: nothing new since sections 10-13; screenshots stay in `captures/a11y-3067/`.
+
+## 14. Pass of 2026-12-17 (arc a11y, ticket #3585)
+
+- `node tools/contrast.mjs` (1280 px, live): `index.html` and `graffiti.html` 0 below AA. `projets.html`: 2 hits, both
+  false positives: `.book-prev` is `:disabled` (exempt from WCAG 1.4.3) and the active "Bandeaux" pill is read over its
+  sliding pseudo-element, as noted in section 11.
+- `design-lint`: no regression, 0 hard-coded colours. Skip links, labels, names and focus rings unchanged since section 13.
+- Nothing new to fix on the AA criteria; no code touched.
