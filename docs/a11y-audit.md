@@ -212,3 +212,10 @@ Reference: docs/design-system.md section 7
   sliding pseudo-element, as noted in section 11.
 - `design-lint`: no regression, 0 hard-coded colours. Skip links, labels, names and focus rings unchanged since section 13.
 - Nothing new to fix on the AA criteria; no code touched.
+
+## 15. Pass of 2026-12-19 (arc a11y, ticket #3647)
+
+- Static re-check: skip link on every HTML page, no positive `tabindex`, `i18n-check` at 0 errors, `design-lint` no
+  regression (0 hard-coded colours, 0 hover movers).
+- Contrast, focus rings, labels and names unchanged since sections 11-14; screenshots stay in `captures/a11y-3067/`.
+- Nothing new to fix on the AA criteria; no code touched.
