@@ -219,3 +219,11 @@ Reference: docs/design-system.md section 7
   regression (0 hard-coded colours, 0 hover movers).
 - Contrast, focus rings, labels and names unchanged since sections 11-14; screenshots stay in `captures/a11y-3067/`.
 - Nothing new to fix on the AA criteria; no code touched.
+
+## 16. Pass of 2026-12-20 (arc a11y, ticket #3729)
+
+- `node tools/contrast.mjs` (1280 px, live): `index.html` and `graffiti.html` 0 below AA. `i18n-check` at 0 errors,
+  `design-lint` no regression (0 hard-coded colours, 0 hover movers).
+- Static re-check: no positive `tabindex`, no `<img>` without `alt`, skip link, labels and names unchanged since
+  sections 12-15.
+- Nothing new to fix on the AA criteria; no code touched. Screenshots stay in `captures/a11y-3067/`.
