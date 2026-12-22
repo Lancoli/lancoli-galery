@@ -38,8 +38,10 @@
 </head>
 
 <body>
-    <main class="galerie">
+    <a class="skip-link" href="#contenu" data-i18n="a11y.skip">Aller au contenu</a>
+    <main class="galerie" id="contenu" tabindex="-1">
         <div class="galerie-stage" role="img" aria-label="Le mur de la galerie" data-i18n-attr="aria-label:galerie.world.aria"></div>
+        <p class="galerie-loading" role="status" data-i18n="galerie.loading">Le mur se prépare…</p>
         <div class="galerie-grain" aria-hidden="true"></div>
 
         <header class="galerie-top">
@@ -72,7 +74,9 @@
             <form method="dialog"><button data-i18n="galerie.tools.close">Fermer</button></form>
         </dialog>
 
-        <div class="galerie-fallback" hidden>
+        <p class="galerie-note" role="status" data-i18n="galerie.photoerror" hidden>Certaines photos n’ont pas pu se charger. Vérifie ta connexion : elles reviendront en t’approchant de la salle.</p>
+
+        <div class="galerie-fallback" role="alert" hidden>
             <p data-i18n="galerie.fallback">La galerie n’a pas pu s’afficher (WebGL ou connexion requis). Les œuvres restent accessibles :</p>
             <ul>
                 <li><a href="leaving-home.html">Leaving home</a></li>
@@ -82,7 +86,6 @@
         </div>
         <noscript>
             <div class="galerie-fallback">
-                <p>La galerie a besoin de JavaScript. Les œuvres restent accessibles :</p>
                 <ul>
                     <li><a href="leaving-home.html">Leaving home</a></li>
                     <li><a href="horla.html">Horlando Blast</a></li>
