@@ -447,7 +447,7 @@
         const t = window.lancoliT || ((k) => k);
         const box = document.createElement('dialog');
         box.className = 'lightbox';
-        box.innerHTML = '<img alt=""><div class="slate" aria-live="polite"></div>'
+        box.innerHTML = '<img alt="" decoding="async"><div class="slate" aria-live="polite"></div>'
             + `<button type="button" class="lightbox-close" aria-label="${t('ui.close')}">✕</button>`
             + `<button type="button" class="lightbox-prev" aria-label="${t('ui.previous')}">←</button>`
             + `<button type="button" class="lightbox-next" aria-label="${t('ui.next')}">→</button>`;
