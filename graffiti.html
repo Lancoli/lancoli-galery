@@ -37,8 +37,12 @@
         "creator": { "@id": "https://lancoli.fr/#lancoli" }
     }
     </script>
+    <!-- perf: the spray typeface (default of the lettering) and the 3D engine start downloading before the script runs -->
+    <link rel="preload" href="assets/fonts/rubik-spray-paint.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
     <link rel="stylesheet" href="assets/fonts/fonts.css">
     <link rel="stylesheet" href="css/graffiti.css">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <script type="importmap">
         {
             "imports": {
@@ -50,6 +54,7 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#contenu" data-i18n="a11y.skip">Aller au contenu</a>
     <div class="mur" id="app" data-view="atelier" data-tool="spray">
 
         <header class="mur-top">
@@ -148,7 +153,7 @@
             </button>
         </nav>
 
-        <main class="stagebox">
+        <main class="stagebox" id="contenu" tabindex="-1">
             <section class="view view--flat" id="atelier">
                 <div class="stage" id="stage" role="img" aria-label="Mur à peindre" data-i18n-attr="aria-label:mur.canvas"></div>
                 <div class="ring" id="ring" aria-hidden="true"></div>

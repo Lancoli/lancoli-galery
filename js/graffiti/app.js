@@ -289,7 +289,7 @@ $('#wallKind').addEventListener('change', (e) => {
     state.wall = e.target.value;
     $('#loading').hidden = false;
     // let the message show before the calculation, which blocks for a moment
-    requestAnimationFrame(() => setTimeout(() => { applyWall(); $('#loading').hidden = true; }, 30));
+    requestAnimationFrame(() => requestAnimationFrame(() => { applyWall(); $('#loading').hidden = true; }));
 });
 
 // ───────── export ─────────
@@ -412,10 +412,10 @@ setColor(state.color);
 setSize(state.size);
 engine.set({ flow: state.flow, drips: state.drips });
 refreshHistory();
-requestAnimationFrame(() => setTimeout(() => {
+requestAnimationFrame(() => requestAnimationFrame(() => {
     applyWall();
     $('#loading').hidden = true;
     fit();
     requestAnimationFrame(frame);
-}, 30));
+}));
 
