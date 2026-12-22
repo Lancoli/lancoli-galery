@@ -7,7 +7,7 @@
     "test": "tests"
   },
   "scripts": {
-    "test": "node tests/smoke.mjs && node tests/syntax.mjs && node tests/links.mjs && node tests/assets.mjs && node tests/pages.mjs && node tests/galerie.mjs && node tests/wall.mjs && node tests/markup.mjs && node tests/perf.mjs && node tests/pure.mjs && node tests/orphans.mjs && node tests/canonical.mjs && node tests/robots.mjs && node tests/book.mjs && node tests/leaflets.mjs && node tests/data.mjs && node tests/analytics.mjs && node tests/i18n-runtime.mjs && node tools/i18n-check.test.js && node tools/i18n-check.js"
+    "test": "node tests/smoke.mjs && node tests/syntax.mjs && node tests/json.mjs && node tests/links.mjs && node tests/assets.mjs && node tests/pages.mjs && node tests/galerie.mjs && node tests/wall.mjs && node tests/markup.mjs && node tests/perf.mjs && node tests/pure.mjs && node tests/orphans.mjs && node tests/canonical.mjs && node tests/robots.mjs && node tests/book.mjs && node tests/leaflets.mjs && node tests/data.mjs && node tests/analytics.mjs && node tests/i18n-runtime.mjs && node tools/i18n-check.test.js && node tools/i18n-check.js"
   },
   "repository": {
     "type": "git",
