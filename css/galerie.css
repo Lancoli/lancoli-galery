@@ -87,8 +87,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .galerie-tools a:hover { color: var(--g-hit-text); }
 .galerie-tools form button { min-height: var(--g-touch); padding: 0 12px; font-size: var(--fs-s); letter-spacing: .14em; text-transform: uppercase; color: var(--g-ink-60); }
 
+.galerie-note { position: absolute; inset: auto var(--g-pad) var(--g-pad); margin: 0; padding: 8px 12px; border: 1px solid var(--g-ink-60); background: color-mix(in srgb, var(--g-ink-60) 12%, transparent); font-size: var(--fs-s); text-align: center; }
+.galerie-note[hidden] { display: none; }
 .galerie-fallback { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: var(--g-pad); }
 .galerie-fallback[hidden] { display: none; }
+.galerie-loading { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; font-size: var(--fs-s); letter-spacing: .14em; text-transform: uppercase; color: var(--g-ink-60); pointer-events: none; }
+.galerie-stage:has(canvas) ~ .galerie-loading, .galerie-loading[hidden] { display: none; } /* the wall is up, or the fallback took over */
 .galerie-bar[hidden] { display: none; } /* display:grid would otherwise defeat [hidden] and keep dead controls in the Tab order */
 
 @media (max-width: 640px) {
