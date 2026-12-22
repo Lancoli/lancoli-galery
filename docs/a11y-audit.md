@@ -235,3 +235,11 @@ Reference: docs/design-system.md section 7
 - `i18n-check` at 0 errors, `design-lint` no regression (0 hard-coded colours, 0 hover movers); no positive
   `tabindex`, no `<img>` without `alt`, skip link on every page.
 - Nothing new to fix on the AA criteria; no code touched. Screenshots stay in `captures/a11y-3067/`.
+
+## 18. Pass of 2026-12-22 (arc a11y, ticket #3876)
+
+- `node tools/contrast.mjs` (1280 px): `index.html` and `graffiti.html` 0 below AA. `projets.html`: same 2 false
+  positives as section 14 (disabled `.book-prev`, active "Bandeaux" pill over its pseudo-element).
+- `i18n-check` at 0 errors, `design-lint` no regression (0 hard-coded colours, 0 hover movers); no positive
+  `tabindex`, no `<img>` without `alt`, skip link on every page.
+- Nothing new to fix on the AA criteria; no code touched. Screenshots stay in `captures/a11y-3067/`.
